@@ -478,7 +478,7 @@ export const MoveOutInspectionChecklistScreen: React.FC<MoveOutInspectionCheckli
                 value={newItem}
                 onChangeText={setNewItem}
                 placeholder="e.g. Broken tile, Window curtain rod"
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={colors.placeholder}
               />
 
               <Text style={styles.fieldLabel}>Estimated Deduction Amount ({currencySymbol})</Text>
@@ -495,7 +495,7 @@ export const MoveOutInspectionChecklistScreen: React.FC<MoveOutInspectionCheckli
                 value={newNotes}
                 onChangeText={setNewNotes}
                 placeholder="Description of wear or fault..."
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={colors.placeholder}
               />
 
               <TouchableOpacity

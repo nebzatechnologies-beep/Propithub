@@ -203,6 +203,12 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
       .sort((a, b) => a.price - b.price);
   }, [state.plans]);
 
+  const currentTier = useMemo(
+    () => commercialPlans.find((p) => currentPlan?.name && p.name.toLowerCase() === currentPlan.name.toLowerCase()) || null,
+    [commercialPlans, currentPlan?.name],
+  );
+  const otherTiers = useMemo(() => commercialPlans.filter((p) => p !== currentTier), [commercialPlans, currentTier]);
+
   // Owner's platform invoices
   const myInvoices = useMemo(() => {
     return (state.platformInvoices || []).filter(
@@ -1056,6 +1062,101 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
   const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
 
 
+  const renderTierCard = (plan: (typeof commercialPlans)[number]) => {
+              const isCurrent = currentPlan?.name.toLowerCase() === plan.name.toLowerCase();
+              const currentPrice = Number(currentPlan?.price) || 0;
+              const relation: 'current' | 'upgrade' | 'downgrade' = isCurrent ? 'current' : (Number(plan.price) || 0) > currentPrice ? 'upgrade' : 'downgrade';
+              const fitsUsage =
+                plan.properties >= usage.properties.used &&
+                plan.units >= usage.units.used &&
+                plan.tenants >= usage.tenants.used &&
+                (plan.managers ?? 0) >= usage.managers.used &&
+                (plan.staff ?? 0) >= usage.staff.used;
+              return (
+                <View
+                  key={plan.id}
+                  style={[
+                    styles.tierCard,
+                    { backgroundColor: colors.surface, borderColor: colors.line },
+                    isCurrent && {
+                      borderColor: '#10B981',
+                      backgroundColor: isDark ? 'rgba(16, 185, 129, 0.12)' : '#F0FDF4',
+                    },
+                  ]}
+                >
+                  <View style={styles.tierHeader}>
+                    <View>
+                      <Text style={[styles.tierName, { color: isCurrent && !isDark ? '#0F172A' : colors.navy }]}>{plan.name}</Text>
+                      <Text style={styles.tierPricing}>
+                        ${plan.price}
+                        <Text style={[styles.tierPeriod, { color: isCurrent && !isDark ? '#475569' : colors.inkSoft }]}> / month</Text>
+                      </Text>
+                      {!isCurrent && (
+                        <View style={{ flexDirection: 'row', gap: 6, marginTop: 8, flexWrap: 'wrap' }}>
+                          <View style={[styles.tierChip, { backgroundColor: relation === 'upgrade' ? 'rgba(16,185,129,0.15)' : 'rgba(245,158,11,0.15)' }]}>
+                            <Text style={[styles.tierChipText, { color: relation === 'upgrade' ? '#059669' : '#B45309' }]}>{relation === 'upgrade' ? '↑ UPGRADE' : '↓ DOWNGRADE'}</Text>
+                          </View>
+                          <View style={[styles.tierChip, { backgroundColor: fitsUsage ? 'rgba(59,130,246,0.14)' : 'rgba(239,68,68,0.14)' }]}>
+                            <Text style={[styles.tierChipText, { color: fitsUsage ? '#2563EB' : '#DC2626' }]}>{fitsUsage ? 'FITS YOUR USAGE' : 'BELOW YOUR USAGE'}</Text>
+                          </View>
+                        </View>
+                      )}
+                    </View>
+                    {isCurrent ? (
+                      <View style={[styles.currentTierPill, isDark && { backgroundColor: 'rgba(16, 185, 129, 0.25)', borderColor: 'rgba(16, 185, 129, 0.4)' }]}>
+                        <Text style={[styles.currentTierPillText, isDark && { color: '#34D399' }]}>Current Plan</Text>
+                      </View>
+                    ) : (
+                      <TouchableOpacity
+                        style={styles.tierSelectBtn}
+                        onPress={() => {
+                          setSelectedPlanName(plan.name);
+                          setIsChangeModalOpen(true);
+                        }}
+                        activeOpacity={0.85}
+                      >
+                        <Text style={styles.tierSelectBtnText}>{relation === 'upgrade' ? 'Upgrade' : 'Downgrade'}</Text>
+                      </TouchableOpacity>
+                    )}
+                  </View>
+
+                  <View style={[styles.tierLimitsGrid, { borderTopColor: isCurrent && !isDark ? '#BBF7D0' : colors.line }]}>
+                    <View style={styles.tierLimitsRow}>
+                      <View style={styles.tierLimitItem}>
+                        <Text style={[styles.tierLimitValue, { color: isCurrent && !isDark ? '#0F172A' : colors.navy }]} numberOfLines={1}>
+                          {plan.properties >= 999 ? 'Unlimited' : plan.properties}
+                        </Text>
+                        <Text style={[styles.tierLimitLabel, { color: isCurrent && !isDark ? '#475569' : colors.inkSoft }]} numberOfLines={1}>Properties</Text>
+                      </View>
+                      <View style={styles.tierLimitItem}>
+                        <Text style={[styles.tierLimitValue, { color: isCurrent && !isDark ? '#0F172A' : colors.navy }]} numberOfLines={1}>
+                          {plan.units >= 9999 ? 'Unlimited' : plan.units}
+                        </Text>
+                        <Text style={[styles.tierLimitLabel, { color: isCurrent && !isDark ? '#475569' : colors.inkSoft }]} numberOfLines={1}>Units</Text>
+                      </View>
+                      <View style={styles.tierLimitItem}>
+                        <Text style={[styles.tierLimitValue, { color: isCurrent && !isDark ? '#0F172A' : colors.navy }]} numberOfLines={1}>
+                          {plan.tenants >= 9999 ? 'Unlimited' : plan.tenants}
+                        </Text>
+                        <Text style={[styles.tierLimitLabel, { color: isCurrent && !isDark ? '#475569' : colors.inkSoft }]} numberOfLines={1}>Tenants</Text>
+                      </View>
+                    </View>
+
+                    <View style={[styles.tierLimitsRow, { marginTop: 10 }]}>
+                      <View style={styles.tierLimitItem}>
+                        <Text style={[styles.tierLimitValue, { color: isCurrent && !isDark ? '#0F172A' : colors.navy }]} numberOfLines={1}>{plan.managers ?? 0}</Text>
+                        <Text style={[styles.tierLimitLabel, { color: isCurrent && !isDark ? '#475569' : colors.inkSoft }]} numberOfLines={1}>Managers</Text>
+                      </View>
+                      <View style={styles.tierLimitItem}>
+                        <Text style={[styles.tierLimitValue, { color: isCurrent && !isDark ? '#0F172A' : colors.navy }]} numberOfLines={1}>{plan.staff ?? 0}</Text>
+                        <Text style={[styles.tierLimitLabel, { color: isCurrent && !isDark ? '#475569' : colors.inkSoft }]} numberOfLines={1}>Tech Staff</Text>
+                      </View>
+                    </View>
+                  </View>
+                </View>
+              );
+  };
+
   return (
     <ScreenContainer
       scrollable
@@ -1356,7 +1457,19 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
 
         {activeTab === 'plans' ? (
           <>
-            {/* Resource Quota & Live Capacity Gauges */}
+            {/* 1 · Your current plan */}
+            <Text style={[styles.sectionHeading, { color: colors.inkSoft }]}>1 · YOUR CURRENT PLAN</Text>
+            {currentTier ? (
+              renderTierCard(currentTier)
+            ) : (
+              <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.line }]}>
+                <Text style={[styles.cardTitle, { color: colors.navy }]}>{isTrial ? 'You are on the Free Trial' : 'No paid plan yet'}</Text>
+                <Text style={{ color: colors.inkSoft, fontSize: 12.5, marginTop: 6 }}>Pick a plan below to keep your properties and tenants after the trial.</Text>
+              </View>
+            )}
+
+            {/* 2 · Usage against that plan */}
+            <Text style={[styles.sectionHeading, { color: colors.inkSoft }]}>2 · YOUR USAGE</Text>
             <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.line }]}>
               <View style={styles.cardHeader}>
                 <Text style={[styles.cardTitle, { color: colors.navy }]} numberOfLines={1}>Resource Quota &amp; Usage</Text>
@@ -1406,85 +1519,12 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
               />
             </View>
 
-            {/* Commercial Subscription Tiers */}
-            <Text style={[styles.sectionHeading, { color: colors.inkSoft }]}>AVAILABLE SUBSCRIPTION TIERS</Text>
 
-            {commercialPlans.map((plan) => {
-              const isCurrent = currentPlan?.name.toLowerCase() === plan.name.toLowerCase();
-              return (
-                <View
-                  key={plan.id}
-                  style={[
-                    styles.tierCard,
-                    { backgroundColor: colors.surface, borderColor: colors.line },
-                    isCurrent && {
-                      borderColor: '#10B981',
-                      backgroundColor: isDark ? 'rgba(16, 185, 129, 0.12)' : '#F0FDF4',
-                    },
-                  ]}
-                >
-                  <View style={styles.tierHeader}>
-                    <View>
-                      <Text style={[styles.tierName, { color: isCurrent && !isDark ? '#0F172A' : colors.navy }]}>{plan.name}</Text>
-                      <Text style={styles.tierPricing}>
-                        ${plan.price}
-                        <Text style={[styles.tierPeriod, { color: isCurrent && !isDark ? '#475569' : colors.inkSoft }]}> / month</Text>
-                      </Text>
-                    </View>
-                    {isCurrent ? (
-                      <View style={[styles.currentTierPill, isDark && { backgroundColor: 'rgba(16, 185, 129, 0.25)', borderColor: 'rgba(16, 185, 129, 0.4)' }]}>
-                        <Text style={[styles.currentTierPillText, isDark && { color: '#34D399' }]}>Current Plan</Text>
-                      </View>
-                    ) : (
-                      <TouchableOpacity
-                        style={styles.tierSelectBtn}
-                        onPress={() => {
-                          setSelectedPlanName(plan.name);
-                          setIsChangeModalOpen(true);
-                        }}
-                        activeOpacity={0.85}
-                      >
-                        <Text style={styles.tierSelectBtnText}>Select</Text>
-                      </TouchableOpacity>
-                    )}
-                  </View>
-
-                  <View style={[styles.tierLimitsGrid, { borderTopColor: isCurrent && !isDark ? '#BBF7D0' : colors.line }]}>
-                    <View style={styles.tierLimitsRow}>
-                      <View style={styles.tierLimitItem}>
-                        <Text style={[styles.tierLimitValue, { color: isCurrent && !isDark ? '#0F172A' : colors.navy }]} numberOfLines={1}>
-                          {plan.properties >= 999 ? 'Unlimited' : plan.properties}
-                        </Text>
-                        <Text style={[styles.tierLimitLabel, { color: isCurrent && !isDark ? '#475569' : colors.inkSoft }]} numberOfLines={1}>Properties</Text>
-                      </View>
-                      <View style={styles.tierLimitItem}>
-                        <Text style={[styles.tierLimitValue, { color: isCurrent && !isDark ? '#0F172A' : colors.navy }]} numberOfLines={1}>
-                          {plan.units >= 9999 ? 'Unlimited' : plan.units}
-                        </Text>
-                        <Text style={[styles.tierLimitLabel, { color: isCurrent && !isDark ? '#475569' : colors.inkSoft }]} numberOfLines={1}>Units</Text>
-                      </View>
-                      <View style={styles.tierLimitItem}>
-                        <Text style={[styles.tierLimitValue, { color: isCurrent && !isDark ? '#0F172A' : colors.navy }]} numberOfLines={1}>
-                          {plan.tenants >= 9999 ? 'Unlimited' : plan.tenants}
-                        </Text>
-                        <Text style={[styles.tierLimitLabel, { color: isCurrent && !isDark ? '#475569' : colors.inkSoft }]} numberOfLines={1}>Tenants</Text>
-                      </View>
-                    </View>
-
-                    <View style={[styles.tierLimitsRow, { marginTop: 10 }]}>
-                      <View style={styles.tierLimitItem}>
-                        <Text style={[styles.tierLimitValue, { color: isCurrent && !isDark ? '#0F172A' : colors.navy }]} numberOfLines={1}>{plan.managers ?? 0}</Text>
-                        <Text style={[styles.tierLimitLabel, { color: isCurrent && !isDark ? '#475569' : colors.inkSoft }]} numberOfLines={1}>Managers</Text>
-                      </View>
-                      <View style={styles.tierLimitItem}>
-                        <Text style={[styles.tierLimitValue, { color: isCurrent && !isDark ? '#0F172A' : colors.navy }]} numberOfLines={1}>{plan.staff ?? 0}</Text>
-                        <Text style={[styles.tierLimitLabel, { color: isCurrent && !isDark ? '#475569' : colors.inkSoft }]} numberOfLines={1}>Tech Staff</Text>
-                      </View>
-                    </View>
-                  </View>
-                </View>
-              );
-            })}
+            {/* 3 · Compare and change */}
+            <Text style={[styles.sectionHeading, { color: colors.inkSoft }]}>3 · COMPARE &amp; CHANGE PLAN</Text>
+            {otherTiers.map((plan) => (
+              <React.Fragment key={plan.id}>{renderTierCard(plan)}</React.Fragment>
+            ))}
 
             {/* Popular Listing Boost Plans Section */}
             <View style={{ marginTop: 24, marginBottom: 8 }}>
@@ -2171,7 +2211,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                           <TextInput
                             style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink }}
                             placeholder="Optional UPI ID (e.g. owner@okhdfcbank)"
-                            placeholderTextColor={colors.inkSoft}
+                            placeholderTextColor={colors.placeholder}
                             autoCapitalize="none"
                             value={mandateUpiId}
                             onChangeText={setMandateUpiId}
@@ -2186,7 +2226,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                         <TextInput
                           style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink }}
                           placeholder="Optional Account Number Label"
-                          placeholderTextColor={colors.inkSoft}
+                          placeholderTextColor={colors.placeholder}
                           keyboardType="numeric"
                           value={mandateAccountNum}
                           onChangeText={setMandateAccountNum}
@@ -2200,7 +2240,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                         <TextInput
                           style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink }}
                           placeholder="owner@example.com"
-                          placeholderTextColor={colors.inkSoft}
+                          placeholderTextColor={colors.placeholder}
                           autoCapitalize="none"
                           keyboardType="email-address"
                           value={mandatePaypalEmail}
@@ -2817,6 +2857,16 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: '#15803D',
       fontSize: 11,
       fontWeight: '700',
+    },
+    tierChip: {
+      paddingHorizontal: 8,
+      paddingVertical: 3,
+      borderRadius: 6,
+    },
+    tierChipText: {
+      fontSize: 9.5,
+      fontWeight: '800',
+      letterSpacing: 0.4,
     },
     tierSelectBtn: {
       backgroundColor: '#10B981',

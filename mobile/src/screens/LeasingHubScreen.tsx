@@ -1835,7 +1835,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                         ? 'Search draft resident or unit...'
                         : 'Search tenant or unit...'
                 }
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
                 autoCapitalize="none"
               />
               {search.length > 0 && (
@@ -3378,7 +3378,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                 multiline
                 numberOfLines={3}
                 placeholder="e.g., Signature missing on page 2, unclear scan, or incomplete document."
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={colors.placeholder}
                 value={rejectReasonText}
                 onChangeText={setRejectReasonText}
               />
@@ -3477,7 +3477,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                     value={renewalPercentText}
                     onChangeText={handleRenewalPercentInput}
                     placeholder="e.g. 8"
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                     keyboardType="numeric"
                   />
                 </View>
@@ -3488,7 +3488,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                     value={renewalProposedRentText}
                     onChangeText={handleRenewalProposedRentInput}
                     placeholder="0"
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                     keyboardType="numeric"
                   />
                 </View>
@@ -3560,7 +3560,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                     value={renewalStartDate}
                     onChangeText={setRenewalStartDate}
                     placeholder="YYYY-MM-DD"
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                   />
                 </View>
                 <View style={{ flex: 1, minWidth: 0 }}>
@@ -3570,7 +3570,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                     value={renewalEndDate}
                     onChangeText={setRenewalEndDate}
                     placeholder="YYYY-MM-DD"
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                   />
                 </View>
               </View>
@@ -3632,7 +3632,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                 value={renewalOwnerNotes}
                 onChangeText={setRenewalOwnerNotes}
                 placeholder="Standard annual escalation per rental clause..."
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={colors.placeholder}
                 multiline
               />
             </ScrollView>
@@ -3919,7 +3919,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                         value={uploadTenantName}
                         onChangeText={setUploadTenantName}
                         placeholder="e.g. Rahul Sharma"
-                        placeholderTextColor={colors.inkSoft}
+                        placeholderTextColor={colors.placeholder}
                       />
 
                       <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -3930,7 +3930,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                             value={uploadTenantEmail}
                             onChangeText={setUploadTenantEmail}
                             placeholder="resident@gmail.com"
-                            placeholderTextColor={colors.inkSoft}
+                            placeholderTextColor={colors.placeholder}
                             keyboardType="email-address"
                             autoCapitalize="none"
                           />
@@ -3942,7 +3942,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                             value={uploadTenantPhone}
                             onChangeText={setUploadTenantPhone}
                             placeholder="+91 98765 43210"
-                            placeholderTextColor={colors.inkSoft}
+                            placeholderTextColor={colors.placeholder}
                             keyboardType="phone-pad"
                           />
                         </View>
@@ -3954,7 +3954,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                         value={uploadTenantPassword}
                         onChangeText={setUploadTenantPassword}
                         placeholder="Leave blank for a random one"
-                        placeholderTextColor={colors.inkSoft}
+                        placeholderTextColor={colors.placeholder}
                       />
 
                       <TouchableOpacity
@@ -4164,7 +4164,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                           }}
                           onFocus={() => setShowTenantDropdown(true)}
                           placeholder="Type tenant name, email, or phone..."
-                          placeholderTextColor={colors.inkSoft}
+                          placeholderTextColor={colors.placeholder}
                           autoCapitalize="none"
                           onSubmitEditing={() => {
                             const trimmed = uploadTenantName.trim();
@@ -4461,7 +4461,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                         value={uploadRent}
                         onChangeText={setUploadRent}
                         placeholder="0"
-                        placeholderTextColor={colors.inkSoft}
+                        placeholderTextColor={colors.placeholder}
                         keyboardType="numeric"
                       />
                     </View>
@@ -4472,7 +4472,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                         value={uploadDeposit}
                         onChangeText={setUploadDeposit}
                         placeholder="0"
-                        placeholderTextColor={colors.inkSoft}
+                        placeholderTextColor={colors.placeholder}
                         keyboardType="numeric"
                       />
                     </View>
@@ -4483,7 +4483,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                         value={uploadDueDay}
                         onChangeText={setUploadDueDay}
                         placeholder="1"
-                        placeholderTextColor={colors.inkSoft}
+                        placeholderTextColor={colors.placeholder}
                         keyboardType="numeric"
                       />
                     </View>
@@ -4597,7 +4597,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                             }
                           }}
                           placeholder="YYYY-MM-DD"
-                          placeholderTextColor={colors.inkSoft}
+                          placeholderTextColor={colors.placeholder}
                         />
                       </View>
                       <View style={{ flex: 1 }}>
@@ -4610,7 +4610,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                             setSelectedDurationLabel('Custom');
                           }}
                           placeholder="YYYY-MM-DD"
-                          placeholderTextColor={colors.inkSoft}
+                          placeholderTextColor={colors.placeholder}
                         />
                       </View>
                     </View>
@@ -4699,7 +4699,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                             value={offlineDepositRef}
                             onChangeText={setOfflineDepositRef}
                             placeholder="e.g. Bank Wire / UPI Ref / Cash Settled"
-                            placeholderTextColor={colors.inkSoft}
+                            placeholderTextColor={colors.placeholder}
                           />
                         </View>
                       )}
@@ -5002,7 +5002,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                                 style={[styles.modalInput, { flex: 1, marginBottom: 0, paddingVertical: 6, fontSize: 12.5 }]}
                                 value={item.name}
                                 placeholder="e.g. Passport, Aadhaar, Driving License"
-                                placeholderTextColor="#94A3B8"
+                                placeholderTextColor={colors.placeholder}
                                 onChangeText={(txt) => {
                                   const updated = [...uploadIdList];
                                   updated[idx].name = txt;
@@ -5249,7 +5249,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                 value={vacateDate}
                 onChangeText={setVacateDate}
                 placeholder="YYYY-MM-DD"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
               />
 
               <Text style={styles.modalFieldLabel}>Reason for Notice</Text>
@@ -5258,7 +5258,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                 value={terminateReason}
                 onChangeText={setTerminateReason}
                 placeholder="e.g. Relocating for employment"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
               />
 
               <TouchableOpacity
@@ -5309,7 +5309,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                 value={templateTitle}
                 onChangeText={setTemplateTitle}
                 placeholder="e.g. Master Residential Lease Agreement 2026"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
               />
 
               {/* Associated Property */}

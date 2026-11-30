@@ -539,7 +539,7 @@ export const AccountSettingsScreen: React.FC<AccountSettingsProps> = ({
                 value={displayName}
                 onChangeText={setDisplayName}
                 placeholder="e.g. Full Name"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
               />
 
               <Text style={[styles.fieldLabel, { color: colors.inkSoft }]}>Email Address (Read-only)</Text>
@@ -553,7 +553,7 @@ export const AccountSettingsScreen: React.FC<AccountSettingsProps> = ({
                 value={phone}
                 onChangeText={setPhone}
                 placeholder="+1 555 019 2834"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
                 keyboardType="phone-pad"
               />
 
@@ -731,7 +731,7 @@ export const AccountSettingsScreen: React.FC<AccountSettingsProps> = ({
                 value={currentPassword}
                 onChangeText={setCurrentPassword}
                 placeholder="Enter current password"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
                 secureTextEntry={!showCurrent}
               />
               <TouchableOpacity onPress={() => setShowCurrent(!showCurrent)} style={styles.eyeBtn}>
@@ -746,7 +746,7 @@ export const AccountSettingsScreen: React.FC<AccountSettingsProps> = ({
                 value={newPassword}
                 onChangeText={setNewPassword}
                 placeholder="Minimum 6 characters"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
                 secureTextEntry={!showNew}
               />
               <TouchableOpacity onPress={() => setShowNew(!showNew)} style={styles.eyeBtn}>
@@ -761,7 +761,7 @@ export const AccountSettingsScreen: React.FC<AccountSettingsProps> = ({
                 value={confirmPassword}
                 onChangeText={setConfirmPassword}
                 placeholder="Re-type new password"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
                 secureTextEntry={!showConfirm}
               />
               <TouchableOpacity onPress={() => setShowConfirm(!showConfirm)} style={styles.eyeBtn}>
@@ -1019,7 +1019,7 @@ export const AccountSettingsScreen: React.FC<AccountSettingsProps> = ({
                       }}
                       keyboardType="numeric"
                       placeholder="e.g. 10"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
 
                     {/* Active summary preview note */}

@@ -1494,7 +1494,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                 <TextInput
                   style={[styles.rentDueSearchInput, { color: colors.navy }]}
                   placeholder="Search tenant or unit..."
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                   value={rentDueSearch}
                   onChangeText={setRentDueSearch}
                   autoCapitalize="none"
@@ -1925,7 +1925,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                   value={txnSearchQuery}
                   onChangeText={setTxnSearchQuery}
                   placeholder="Search by ref, tenant, or unit..."
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                   autoCapitalize="none"
                 />
                 {txnSearchQuery.length > 0 && (
@@ -2114,8 +2114,8 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                           </View>
                         ) : (
                           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                            <Feather name="file-text" size={13} color="#64748B" />
-                            <Text style={styles.viewVoucherLink}>Digital Receipt →</Text>
+                            <Feather name="file-text" size={13} color={isDark ? '#F8FAFC' : '#475569'} />
+                            <Text style={[styles.viewVoucherLink, { color: isDark ? '#F8FAFC' : '#0F172A', fontSize: 12, fontWeight: '600' }]}>Digital Receipt →</Text>
                           </View>
                         )}
                       </View>
@@ -2153,7 +2153,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                 <TextInput
                   style={[styles.rentDueSearchInput, { color: colors.navy }]}
                   placeholder="Search invoice, tenant, or unit..."
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                   value={invoiceSearch}
                   onChangeText={setInvoiceSearch}
                   autoCapitalize="none"
@@ -2402,7 +2402,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                 <TextInput
                   style={[styles.rentDueSearchInput, { color: colors.navy }]}
                   placeholder="Search voucher, tenant, unit..."
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                   value={depositSearch}
                   onChangeText={setDepositSearch}
                   autoCapitalize="none"
@@ -2603,7 +2603,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.razorpay?.keyId || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, razorpay: { ...methodsConfig.razorpay!, mode: 'live', keyId: val } })}
-                            placeholder="rzp_live_..."
+                            placeholder="rzp_live_..." placeholderTextColor={colors.placeholder}
                             autoCapitalize="none"
                           />
 
@@ -2612,7 +2612,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.razorpay?.keySecret || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, razorpay: { ...methodsConfig.razorpay!, mode: 'live', keySecret: val } })}
-                            placeholder="Key Secret"
+                            placeholder="Key Secret" placeholderTextColor={colors.placeholder}
                             secureTextEntry
                             autoCapitalize="none"
                           />
@@ -2697,7 +2697,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.stripe?.pubKey || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, stripe: { ...methodsConfig.stripe!, mode: 'live', pubKey: val } })}
-                            placeholder="pk_live_..."
+                            placeholder="pk_live_..." placeholderTextColor={colors.placeholder}
                             autoCapitalize="none"
                           />
 
@@ -2706,7 +2706,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.stripe?.secretKey || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, stripe: { ...methodsConfig.stripe!, mode: 'live', secretKey: val } })}
-                            placeholder="sk_live_..."
+                            placeholder="sk_live_..." placeholderTextColor={colors.placeholder}
                             secureTextEntry
                             autoCapitalize="none"
                           />
@@ -2716,7 +2716,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.stripe?.webhookSecret || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, stripe: { ...methodsConfig.stripe!, webhookSecret: val } })}
-                            placeholder="whsec_..."
+                            placeholder="whsec_..." placeholderTextColor={colors.placeholder}
                             autoCapitalize="none"
                           />
 
@@ -2801,7 +2801,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.paypal?.email || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, paypal: { ...methodsConfig.paypal!, mode: 'live', email: val } })}
-                            placeholder="landlord@business.com"
+                            placeholder="landlord@business.com" placeholderTextColor={colors.placeholder}
                             keyboardType="email-address"
                             autoCapitalize="none"
                           />
@@ -2811,7 +2811,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.paypal?.clientId || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, paypal: { ...methodsConfig.paypal!, mode: 'live', clientId: val } })}
-                            placeholder="Client ID"
+                            placeholder="Client ID" placeholderTextColor={colors.placeholder}
                             autoCapitalize="none"
                           />
 
@@ -2820,7 +2820,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.paypal?.secret || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, paypal: { ...methodsConfig.paypal!, mode: 'live', secret: val } })}
-                            placeholder="Secret"
+                            placeholder="Secret" placeholderTextColor={colors.placeholder}
                             secureTextEntry
                             autoCapitalize="none"
                           />
@@ -2906,7 +2906,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.easebuzz?.merchantKey || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, easebuzz: { ...methodsConfig.easebuzz, merchantKey: val } })}
-                            placeholder="e.g. 2PBPXXXXXX"
+                            placeholder="e.g. 2PBPXXXXXX" placeholderTextColor={colors.placeholder}
                             autoCapitalize="none"
                           />
 
@@ -2915,7 +2915,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.easebuzz?.salt || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, easebuzz: { ...methodsConfig.easebuzz, salt: val } })}
-                            placeholder="Merchant Salt"
+                            placeholder="Merchant Salt" placeholderTextColor={colors.placeholder}
                             secureTextEntry
                             autoCapitalize="none"
                           />
@@ -2925,7 +2925,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.easebuzz?.subMerchantId || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, easebuzz: { ...methodsConfig.easebuzz, subMerchantId: val } })}
-                            placeholder="Optional Sub-Merchant ID"
+                            placeholder="Optional Sub-Merchant ID" placeholderTextColor={colors.placeholder}
                             autoCapitalize="none"
                           />
 
@@ -3044,7 +3044,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.upi?.upiId || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, upi: { ...methodsConfig.upi!, upiId: val } })}
-                            placeholder="e.g. name@upi"
+                            placeholder="e.g. name@upi" placeholderTextColor={colors.placeholder}
                             autoCapitalize="none"
                           />
 
@@ -3053,7 +3053,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.upi?.merchantName || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, upi: { ...methodsConfig.upi!, merchantName: val } })}
-                            placeholder="e.g. Property Name"
+                            placeholder="e.g. Property Name" placeholderTextColor={colors.placeholder}
                           />
 
                           <View style={styles.gatewayBtnRow}>
@@ -3164,7 +3164,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.bank?.accountName || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, bank: { ...methodsConfig.bank!, accountName: val } })}
-                            placeholder="Account Holder"
+                            placeholder="Account Holder" placeholderTextColor={colors.placeholder}
                           />
 
                           <Text style={styles.fieldLabel}>Bank Name</Text>
@@ -3172,7 +3172,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.bank?.bankName || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, bank: { ...methodsConfig.bank!, bankName: val } })}
-                            placeholder="Bank Name"
+                            placeholder="Bank Name" placeholderTextColor={colors.placeholder}
                           />
 
                           <Text style={styles.fieldLabel}>Account Number / IBAN</Text>
@@ -3180,7 +3180,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.bank?.accountNumber || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, bank: { ...methodsConfig.bank!, accountNumber: val } })}
-                            placeholder="Account Number"
+                            placeholder="Account Number" placeholderTextColor={colors.placeholder}
                             keyboardType="numeric"
                           />
 
@@ -3189,7 +3189,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.bank?.routing || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, bank: { ...methodsConfig.bank!, routing: val } })}
-                            placeholder="Routing or IFSC"
+                            placeholder="Routing or IFSC" placeholderTextColor={colors.placeholder}
                             autoCapitalize="characters"
                           />
 
@@ -3198,7 +3198,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={methodsConfig.bank?.country || selectedProperty?.country || 'United States'}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, bank: { ...methodsConfig.bank!, country: val } })}
-                            placeholder="Country"
+                            placeholder="Country" placeholderTextColor={colors.placeholder}
                           />
 
                           <View style={styles.gatewayBtnRow}>
@@ -3267,7 +3267,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={[styles.input, { minHeight: 60, textAlignVertical: 'top' }]}
                             value={methodsConfig.cash?.instructions || ''}
                             onChangeText={(val) => setMethodsConfig({ ...methodsConfig, cash: { ...methodsConfig.cash!, instructions: val } })}
-                            placeholder="e.g. Pay directly at the property management office."
+                            placeholder="e.g. Pay directly at the property management office." placeholderTextColor={colors.placeholder}
                             multiline
                           />
 
@@ -3426,7 +3426,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={tmplIssuerName}
                             onChangeText={setTmplIssuerName}
-                            placeholder="e.g. Acme Properties"
+                            placeholder="e.g. Acme Properties" placeholderTextColor={colors.placeholder}
                           />
 
                           <View style={{ flexDirection: 'row', gap: 10 }}>
@@ -3436,7 +3436,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                 style={styles.input}
                                 value={tmplIssuerPhone}
                                 onChangeText={setTmplIssuerPhone}
-                                placeholder="+1 555-019-2834"
+                                placeholder="+1 555-019-2834" placeholderTextColor={colors.placeholder}
                                 keyboardType="phone-pad"
                               />
                             </View>
@@ -3446,7 +3446,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                 style={styles.input}
                                 value={tmplIssuerEmail}
                                 onChangeText={setTmplIssuerEmail}
-                                placeholder="billing@acme.com"
+                                placeholder="billing@acme.com" placeholderTextColor={colors.placeholder}
                                 keyboardType="email-address"
                                 autoCapitalize="none"
                               />
@@ -3458,7 +3458,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={[styles.input, { minHeight: 48, textAlignVertical: 'top' }]}
                             value={tmplIssuerAddress}
                             onChangeText={setTmplIssuerAddress}
-                            placeholder="e.g. 100 Main St, Suite 400"
+                            placeholder="e.g. 100 Main St, Suite 400" placeholderTextColor={colors.placeholder}
                             multiline
                           />
 
@@ -3469,7 +3469,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                 style={styles.input}
                                 value={tmplTaxLabel}
                                 onChangeText={setTmplTaxLabel}
-                                placeholder="GST / VAT / Sales Tax"
+                                placeholder="GST / VAT / Sales Tax" placeholderTextColor={colors.placeholder}
                               />
                             </View>
                             <View style={{ flex: 1 }}>
@@ -3478,7 +3478,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                 style={styles.input}
                                 value={tmplTaxPercent}
                                 onChangeText={setTmplTaxPercent}
-                                placeholder="0"
+                                placeholder="0" placeholderTextColor={colors.placeholder}
                                 keyboardType="numeric"
                               />
                             </View>
@@ -3504,7 +3504,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={tmplBankName}
                             onChangeText={setTmplBankName}
-                            placeholder="e.g. Chase Bank / HDFC"
+                            placeholder="e.g. Chase Bank / HDFC" placeholderTextColor={colors.placeholder}
                           />
 
                           <Text style={styles.fieldLabel}>Account Beneficiary Name</Text>
@@ -3512,7 +3512,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={tmplAccountName}
                             onChangeText={setTmplAccountName}
-                            placeholder="Acme Properties LLC"
+                            placeholder="Acme Properties LLC" placeholderTextColor={colors.placeholder}
                           />
 
                           <View style={{ flexDirection: 'row', gap: 10 }}>
@@ -3522,7 +3522,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                 style={styles.input}
                                 value={tmplAccountNumber}
                                 onChangeText={setTmplAccountNumber}
-                                placeholder="1234567890"
+                                placeholder="1234567890" placeholderTextColor={colors.placeholder}
                                 keyboardType="numeric"
                               />
                             </View>
@@ -3532,7 +3532,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                 style={styles.input}
                                 value={tmplIfsc}
                                 onChangeText={setTmplIfsc}
-                                placeholder="ROUTING1234"
+                                placeholder="ROUTING1234" placeholderTextColor={colors.placeholder}
                                 autoCapitalize="characters"
                               />
                             </View>
@@ -3543,7 +3543,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={tmplUpiId}
                             onChangeText={setTmplUpiId}
-                            placeholder="pay@upi / VPA"
+                            placeholder="pay@upi / VPA" placeholderTextColor={colors.placeholder}
                             autoCapitalize="none"
                           />
                         </View>
@@ -3574,7 +3574,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                               style={styles.input}
                               value={tmplIssuerTaxNo}
                               onChangeText={setTmplIssuerTaxNo}
-                              placeholder="e.g. GSTIN: 36AAACP1234F1Z8"
+                              placeholder="e.g. GSTIN: 36AAACP1234F1Z8" placeholderTextColor={colors.placeholder}
                               autoCapitalize="characters"
                             />
 
@@ -3585,7 +3585,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                   style={styles.input}
                                   value={tmplSignatory}
                                   onChangeText={setTmplSignatory}
-                                  placeholder="Authorized Property Manager"
+                                  placeholder="Authorized Property Manager" placeholderTextColor={colors.placeholder}
                                 />
                               </View>
                               <View style={{ flex: 1 }}>
@@ -3594,7 +3594,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                   style={styles.input}
                                   value={tmplNotes}
                                   onChangeText={setTmplNotes}
-                                  placeholder="Thank you for your tenancy"
+                                  placeholder="Thank you for your tenancy" placeholderTextColor={colors.placeholder}
                                 />
                               </View>
                             </View>
@@ -3615,7 +3615,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                               style={[styles.input, { minHeight: 80, textAlignVertical: 'top' }]}
                               value={tmplTerms}
                               onChangeText={setTmplTerms}
-                              placeholder="Terms & Conditions (one per line)"
+                              placeholder="Terms & Conditions (one per line)" placeholderTextColor={colors.placeholder}
                               multiline
                             />
 
@@ -3844,7 +3844,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={depTmplIssuerName}
                             onChangeText={setDepTmplIssuerName}
-                            placeholder="e.g. Acme Properties"
+                            placeholder="e.g. Acme Properties" placeholderTextColor={colors.placeholder}
                           />
 
                           <View style={{ flexDirection: 'row', gap: 10 }}>
@@ -3854,7 +3854,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                 style={styles.input}
                                 value={depTmplIssuerPhone}
                                 onChangeText={setDepTmplIssuerPhone}
-                                placeholder="+1 555-019-2834"
+                                placeholder="+1 555-019-2834" placeholderTextColor={colors.placeholder}
                                 keyboardType="phone-pad"
                               />
                             </View>
@@ -3864,7 +3864,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                 style={styles.input}
                                 value={depTmplIssuerEmail}
                                 onChangeText={setDepTmplIssuerEmail}
-                                placeholder="billing@acme.com"
+                                placeholder="billing@acme.com" placeholderTextColor={colors.placeholder}
                                 keyboardType="email-address"
                                 autoCapitalize="none"
                               />
@@ -3876,7 +3876,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={[styles.input, { minHeight: 48, textAlignVertical: 'top' }]}
                             value={depTmplIssuerAddress}
                             onChangeText={setDepTmplIssuerAddress}
-                            placeholder="e.g. 100 Main St, Suite 400"
+                            placeholder="e.g. 100 Main St, Suite 400" placeholderTextColor={colors.placeholder}
                             multiline
                           />
 
@@ -3888,7 +3888,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                               const val = parseInt(text.replace(/[^0-9]/g, ''), 10);
                               setDepTmplRefundTimeline(isNaN(val) ? 0 : val);
                             }}
-                            placeholder="14"
+                            placeholder="14" placeholderTextColor={colors.placeholder}
                             keyboardType="number-pad"
                           />
                         </View>
@@ -3912,7 +3912,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={depTmplBankName}
                             onChangeText={setDepTmplBankName}
-                            placeholder="e.g. Chase Bank / HDFC"
+                            placeholder="e.g. Chase Bank / HDFC" placeholderTextColor={colors.placeholder}
                           />
 
                           <Text style={styles.fieldLabel}>Beneficiary Account Name</Text>
@@ -3920,7 +3920,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={depTmplAccountName}
                             onChangeText={setDepTmplAccountName}
-                            placeholder="Acme Properties LLC - Trust A/C"
+                            placeholder="Acme Properties LLC - Trust A/C" placeholderTextColor={colors.placeholder}
                           />
 
                           <View style={{ flexDirection: 'row', gap: 10 }}>
@@ -3930,7 +3930,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                 style={styles.input}
                                 value={depTmplAccountNumber}
                                 onChangeText={setDepTmplAccountNumber}
-                                placeholder="1234567890"
+                                placeholder="1234567890" placeholderTextColor={colors.placeholder}
                                 keyboardType="numeric"
                               />
                             </View>
@@ -3940,7 +3940,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                 style={styles.input}
                                 value={depTmplIfsc}
                                 onChangeText={setDepTmplIfsc}
-                                placeholder="ROUTING1234"
+                                placeholder="ROUTING1234" placeholderTextColor={colors.placeholder}
                                 autoCapitalize="characters"
                               />
                             </View>
@@ -3951,7 +3951,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             style={styles.input}
                             value={depTmplUpiId}
                             onChangeText={setDepTmplUpiId}
-                            placeholder="deposit@upi / VPA"
+                            placeholder="deposit@upi / VPA" placeholderTextColor={colors.placeholder}
                             autoCapitalize="none"
                           />
                         </View>
@@ -3982,7 +3982,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                               style={styles.input}
                               value={depTmplIssuerTaxNo}
                               onChangeText={setDepTmplIssuerTaxNo}
-                              placeholder="e.g. PAN or GSTIN"
+                              placeholder="e.g. PAN or GSTIN" placeholderTextColor={colors.placeholder}
                               autoCapitalize="characters"
                             />
 
@@ -3991,7 +3991,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                               style={styles.input}
                               value={depTmplTitle}
                               onChangeText={setDepTmplTitle}
-                              placeholder="SECURITY DEPOSIT CUSTODY VOUCHER"
+                              placeholder="SECURITY DEPOSIT CUSTODY VOUCHER" placeholderTextColor={colors.placeholder}
                             />
 
                             <Text style={styles.fieldLabel}>Custody Mechanism</Text>
@@ -3999,7 +3999,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                               style={styles.input}
                               value={depTmplCustodyMechanism}
                               onChangeText={setDepTmplCustodyMechanism}
-                              placeholder="Held in Landlord Trust Ledger"
+                              placeholder="Held in Landlord Trust Ledger" placeholderTextColor={colors.placeholder}
                             />
 
                             <View style={{ flexDirection: 'row', gap: 10 }}>
@@ -4009,7 +4009,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                   style={styles.input}
                                   value={depTmplSignatory}
                                   onChangeText={setDepTmplSignatory}
-                                  placeholder="Authorized Custodian"
+                                  placeholder="Authorized Custodian" placeholderTextColor={colors.placeholder}
                                 />
                               </View>
                               <View style={{ flex: 1 }}>
@@ -4018,7 +4018,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                   style={styles.input}
                                   value={depTmplNotes}
                                   onChangeText={setDepTmplNotes}
-                                  placeholder="Held in landlord trust ledger until move-out"
+                                  placeholder="Held in landlord trust ledger until move-out" placeholderTextColor={colors.placeholder}
                                 />
                               </View>
                             </View>
@@ -4039,7 +4039,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                               style={[styles.input, { minHeight: 80, textAlignVertical: 'top' }]}
                               value={depTmplTerms}
                               onChangeText={setDepTmplTerms}
-                              placeholder="Deposit Terms & Conditions (one per line)"
+                              placeholder="Deposit Terms & Conditions (one per line)" placeholderTextColor={colors.placeholder}
                               multiline
                             />
                           </View>
@@ -4285,7 +4285,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                           value={lateFeeValue}
                           onChangeText={setLateFeeValue}
                           keyboardType="numeric"
-                          placeholder="5"
+                          placeholder="5" placeholderTextColor={colors.placeholder}
                         />
                       </View>
                       <View style={{ flex: 1 }}>
@@ -4295,7 +4295,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                           value={lateFeeGrace}
                           onChangeText={setLateFeeGrace}
                           keyboardType="numeric"
-                          placeholder="3"
+                          placeholder="3" placeholderTextColor={colors.placeholder}
                         />
                       </View>
                       <View style={{ flex: 1 }}>
@@ -4305,7 +4305,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                           value={lateFeeCap}
                           onChangeText={setLateFeeCap}
                           keyboardType="numeric"
-                          placeholder="1000"
+                          placeholder="1000" placeholderTextColor={colors.placeholder}
                         />
                       </View>
                     </View>
@@ -4389,7 +4389,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                     value={rejectReason}
                     onChangeText={setRejectReason}
                     placeholder="e.g. Transaction reference not reflected in bank statement"
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                   />
                 </View>
               )}
@@ -4478,7 +4478,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                 value={offlineDate}
                 onChangeText={setOfflineDate}
                 placeholder="2026-10-01"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
               />
 
               <Text style={[styles.fieldLabel, { color: colors.ink }]}>Amount Settled ({dominantRentCurrency}) *</Text>
@@ -4488,7 +4488,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                 onChangeText={setOfflineAmount}
                 keyboardType="numeric"
                 placeholder="2500"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
               />
 
               <Text style={[styles.fieldLabel, { color: colors.ink }]}>Payment Rail / Method *</Text>
@@ -4660,7 +4660,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                 value={offlineRef}
                 onChangeText={setOfflineRef}
                 placeholder="e.g. UTR-982103445"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
                 autoCapitalize="characters"
               />
 
@@ -4670,7 +4670,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                 value={offlineNotes}
                 onChangeText={setOfflineNotes}
                 placeholder="e.g. Monthly rent settled via bank transfer"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
               />
 
               <View style={{ height: 16 }} />

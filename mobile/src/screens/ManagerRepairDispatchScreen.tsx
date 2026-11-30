@@ -642,7 +642,7 @@ export const ManagerRepairDispatchScreen: React.FC<ManagerRepairDispatchScreenPr
                   onChangeText={setAssignFee}
                   keyboardType="numeric"
                   placeholder="500"
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                 />
               </View>
 
@@ -676,7 +676,7 @@ export const ManagerRepairDispatchScreen: React.FC<ManagerRepairDispatchScreenPr
                   value={newStaffName}
                   onChangeText={setNewStaffName}
                   placeholder="e.g. Ramesh Kumar"
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                 />
               </View>
 
@@ -687,7 +687,7 @@ export const ManagerRepairDispatchScreen: React.FC<ManagerRepairDispatchScreenPr
                   value={newStaffRole}
                   onChangeText={setNewStaffRole}
                   placeholder="Plumber, Electrician, HVAC..."
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                 />
               </View>
 
@@ -701,7 +701,7 @@ export const ManagerRepairDispatchScreen: React.FC<ManagerRepairDispatchScreenPr
                     keyboardType="email-address"
                     autoCapitalize="none"
                     placeholder="staff@example.com"
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                   />
                 </View>
                 <View style={[styles.inputGroup, { flex: 1 }]}>
@@ -712,7 +712,7 @@ export const ManagerRepairDispatchScreen: React.FC<ManagerRepairDispatchScreenPr
                     onChangeText={setNewStaffPhone}
                     keyboardType="phone-pad"
                     placeholder="+91 98765 43210"
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                   />
                 </View>
               </View>
@@ -725,7 +725,7 @@ export const ManagerRepairDispatchScreen: React.FC<ManagerRepairDispatchScreenPr
                   onChangeText={setNewStaffPassword}
                   secureTextEntry
                   placeholder="Min. 6 characters (leave blank for a random one)"
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                 />
               </View>
 

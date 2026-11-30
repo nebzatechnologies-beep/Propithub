@@ -103,7 +103,7 @@ export const ManagerPaymentApprovalsScreen: React.FC<Props> = ({ onProfilePress,
         <TextInput
           style={[styles.input, { borderColor: colors.line, color: colors.navy }]}
           placeholder="Reason (e.g. cash not received)"
-          placeholderTextColor={colors.inkSoft}
+          placeholderTextColor={colors.placeholder}
           value={reason}
           onChangeText={setReason}
         />

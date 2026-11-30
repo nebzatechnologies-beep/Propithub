@@ -1466,7 +1466,7 @@ export const TenantDashboardScreen: React.FC<TenantDashboardScreenProps> = ({
               {payoutMethod === 'upi' && (
                 <TextInput
                   style={styles.modalInput}
-                  placeholder="Enter UPI VPA ID (e.g. resident@okhdfcbank)"
+                  placeholder="Enter UPI VPA ID (e.g. resident@okhdfcbank)" placeholderTextColor={colors.placeholder}
                   value={payoutUpiId}
                   onChangeText={setPayoutUpiId}
                   autoCapitalize="none"
@@ -1477,14 +1477,14 @@ export const TenantDashboardScreen: React.FC<TenantDashboardScreenProps> = ({
                 <>
                   <TextInput
                     style={styles.modalInput}
-                    placeholder="Account Number"
+                    placeholder="Account Number" placeholderTextColor={colors.placeholder}
                     value={payoutAccount}
                     onChangeText={setPayoutAccount}
                     keyboardType="numeric"
                   />
                   <TextInput
                     style={styles.modalInput}
-                    placeholder="IFSC Code (e.g. HDFC0001234)"
+                    placeholder="IFSC Code (e.g. HDFC0001234)" placeholderTextColor={colors.placeholder}
                     value={payoutIfsc}
                     onChangeText={setPayoutIfsc}
                     autoCapitalize="characters"

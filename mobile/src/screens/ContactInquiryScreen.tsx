@@ -192,7 +192,7 @@ export const ContactInquiryScreen: React.FC<{ onBack?: () => void }> = ({ onBack
             value={name}
             onChangeText={setName}
             placeholder="John Doe"
-            placeholderTextColor={colors.inkMuted}
+            placeholderTextColor={colors.placeholder}
           />
 
           <Text style={styles.inputLabel}>Email Address</Text>
@@ -201,7 +201,7 @@ export const ContactInquiryScreen: React.FC<{ onBack?: () => void }> = ({ onBack
             value={email}
             onChangeText={setEmail}
             placeholder="john@example.com"
-            placeholderTextColor={colors.inkMuted}
+            placeholderTextColor={colors.placeholder}
             keyboardType="email-address"
             autoCapitalize="none"
           />
@@ -212,7 +212,7 @@ export const ContactInquiryScreen: React.FC<{ onBack?: () => void }> = ({ onBack
             value={subject}
             onChangeText={setSubject}
             placeholder="e.g. Billing question, Technical support"
-            placeholderTextColor={colors.inkMuted}
+            placeholderTextColor={colors.placeholder}
           />
 
           <Text style={styles.inputLabel}>Inquiry Message</Text>
@@ -221,7 +221,7 @@ export const ContactInquiryScreen: React.FC<{ onBack?: () => void }> = ({ onBack
             value={message}
             onChangeText={setMessage}
             placeholder="Describe your inquiry, billing question, or technical request..."
-            placeholderTextColor={colors.inkMuted}
+            placeholderTextColor={colors.placeholder}
             multiline
           />
 

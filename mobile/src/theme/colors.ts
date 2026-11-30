@@ -16,6 +16,7 @@ export interface ThemePalette {
   ink: string;        // Body & Primary Text
   inkSoft: string;    // Subtitles, Captions & Muted Text
   inkMuted: string;   // Extra soft hints
+  placeholder: string; // Placeholder text inside inputs (deliberately lighter than inkSoft)
   
   // Border Tokens
   border: string;     // Standard Border alias
@@ -65,6 +66,7 @@ export const LightColors: ThemePalette = {
   ink: '#1E293B',
   inkSoft: '#64748B',
   inkMuted: '#94A3B8',
+  placeholder: '#B3BBC7',
 
   border: '#E2E8F0',
   line: '#E2E8F0',
@@ -109,6 +111,7 @@ export const DarkColors: ThemePalette = {
   ink: '#F1F5F9',
   inkSoft: '#94A3B8',
   inkMuted: '#64748B',
+  placeholder: '#667385',
 
   border: '#1E293B',
   line: '#1E293B',

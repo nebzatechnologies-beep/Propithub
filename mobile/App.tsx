@@ -1,6 +1,7 @@
 import './src/lib/polyfills';
 import React, { useEffect, useRef, useCallback } from 'react';
 import { StatusBar } from 'expo-status-bar';
+import { KeyboardInsetView } from './src/components/KeyboardInsetView';
 import { Platform, View, ActivityIndicator } from 'react-native';
 import { AppErrorBoundary, installGlobalErrorHandler } from './src/components/AppErrorBoundary';
 import { SafeAreaProvider, SafeAreaInsetsContext } from 'react-native-safe-area-context';
@@ -51,7 +52,7 @@ function ThemedApp() {
   }, []);
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background }}>
+    <KeyboardInsetView style={{ backgroundColor: colors.background }}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
       <MobileToastProvider>
         <MobileAlertProvider>
@@ -68,7 +69,7 @@ function ThemedApp() {
           </MobileAuthProvider>
         </MobileAlertProvider>
       </MobileToastProvider>
-    </View>
+    </KeyboardInsetView>
   );
 }
 

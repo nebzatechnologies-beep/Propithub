@@ -3086,7 +3086,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                       value={offlineUtr}
                       onChangeText={setOfflineUtr}
                       placeholder="e.g. 12-digit UPI Ref / UTR (optional)"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                 )}
@@ -3172,7 +3172,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                       value={offlineUtr}
                       onChangeText={setOfflineUtr}
                       placeholder="e.g. UTR1234567890 (optional)"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                 )}
@@ -3190,7 +3190,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                       value={cashRecipientName}
                       onChangeText={setCashRecipientName}
                       placeholder="Recipient Name"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                     <Text style={[styles.modalInputLabel, { color: colors.ink }]}>Handover Date</Text>
                     <TextInput
@@ -3198,7 +3198,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                       value={cashHandoverDate}
                       onChangeText={setCashHandoverDate}
                       placeholder="YYYY-MM-DD"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                 )}
@@ -3432,7 +3432,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                             value={upiId}
                             onChangeText={setUpiId}
                             placeholder="e.g. resident@okhdfcbank"
-                            placeholderTextColor={colors.inkSoft}
+                            placeholderTextColor={colors.placeholder}
                           />
                         </>
                       )}
@@ -3445,7 +3445,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                             value={bankAccNumber}
                             onChangeText={setBankAccNumber}
                             placeholder="e.g. 1029384756"
-                            placeholderTextColor={colors.inkSoft}
+                            placeholderTextColor={colors.placeholder}
                             keyboardType="numeric"
                           />
                           <Text style={[styles.modalInputLabel, { color: colors.ink }]}>IFSC Code</Text>
@@ -3454,7 +3454,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                             value={bankIfsc}
                             onChangeText={setBankIfsc}
                             placeholder="e.g. HDFC0001234"
-                            placeholderTextColor={colors.inkSoft}
+                            placeholderTextColor={colors.placeholder}
                             autoCapitalize="characters"
                           />
                         </>
@@ -3468,7 +3468,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                             value={paypalEmail}
                             onChangeText={setPaypalEmail}
                             placeholder="user@paypal.me"
-                            placeholderTextColor={colors.inkSoft}
+                            placeholderTextColor={colors.placeholder}
                             keyboardType="email-address"
                           />
                         </>
@@ -3482,7 +3482,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                         value={contestReason}
                         onChangeText={setContestReason}
                         placeholder="Explain discrepancy in deductions or repair charges..."
-                        placeholderTextColor={colors.inkSoft}
+                        placeholderTextColor={colors.placeholder}
                         multiline
                       />
                     </>
@@ -3603,14 +3603,14 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                     <TextInput
                       style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink }}
                       placeholder="Name on Card"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                       value={mandateCardName}
                       onChangeText={setMandateCardName}
                     />
                     <TextInput
                       style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink, letterSpacing: 1 }}
                       placeholder="Card Number"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                       keyboardType="numeric"
                       maxLength={19}
                       value={mandateCardNumber}
@@ -3624,7 +3624,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                       <TextInput
                         style={{ flex: 1, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink }}
                         placeholder="MM/YY"
-                        placeholderTextColor={colors.inkSoft}
+                        placeholderTextColor={colors.placeholder}
                         maxLength={5}
                         value={mandateCardExpiry}
                         onChangeText={(val) => {
@@ -3636,7 +3636,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                       <TextInput
                         style={{ flex: 1, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink }}
                         placeholder="CVV"
-                        placeholderTextColor={colors.inkSoft}
+                        placeholderTextColor={colors.placeholder}
                         secureTextEntry
                         keyboardType="numeric"
                         maxLength={4}
@@ -3685,7 +3685,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                         <TextInput
                           style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink }}
                           placeholder="UPI ID (e.g. mobile@okhdfcbank)"
-                          placeholderTextColor={colors.inkSoft}
+                          placeholderTextColor={colors.placeholder}
                           autoCapitalize="none"
                           value={mandateUpiId}
                           onChangeText={setMandateUpiId}
@@ -3710,7 +3710,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                         <TextInput
                           style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink }}
                           placeholder="Card Number"
-                          placeholderTextColor={colors.inkSoft}
+                          placeholderTextColor={colors.placeholder}
                           keyboardType="numeric"
                           maxLength={19}
                           value={mandateCardNumber}
@@ -3720,7 +3720,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                           <TextInput
                             style={{ flex: 1, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink }}
                             placeholder="MM/YY"
-                            placeholderTextColor={colors.inkSoft}
+                            placeholderTextColor={colors.placeholder}
                             maxLength={5}
                             value={mandateCardExpiry}
                             onChangeText={setMandateCardExpiry}
@@ -3728,7 +3728,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                           <TextInput
                             style={{ flex: 1, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink }}
                             placeholder="CVV"
-                            placeholderTextColor={colors.inkSoft}
+                            placeholderTextColor={colors.placeholder}
                             secureTextEntry
                             maxLength={4}
                             value={mandateCardCvv}
@@ -3746,7 +3746,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                     <TextInput
                       style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink }}
                       placeholder="Savings Account Number"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                       keyboardType="numeric"
                       value={mandateAccountNum}
                       onChangeText={setMandateAccountNum}
@@ -3760,7 +3760,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                     <TextInput
                       style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink }}
                       placeholder="user@example.com"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                       autoCapitalize="none"
                       value={mandatePaypalEmail}
                       onChangeText={setMandatePaypalEmail}

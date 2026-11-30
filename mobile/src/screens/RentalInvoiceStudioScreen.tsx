@@ -543,7 +543,7 @@ export const RentalInvoiceStudioScreen: React.FC<{
                 <TextInput
                   style={styles.input}
                   placeholder="e.g. Move-in Cleaning, Wi-Fi"
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                   value={newDesc}
                   onChangeText={setNewDesc}
                 />
@@ -552,7 +552,7 @@ export const RentalInvoiceStudioScreen: React.FC<{
                 <TextInput
                   style={styles.input}
                   placeholder="Amount"
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                   value={newAmt}
                   onChangeText={setNewAmt}
                   keyboardType="numeric"
@@ -574,7 +574,7 @@ export const RentalInvoiceStudioScreen: React.FC<{
                   onChangeText={setTaxPercent}
                   keyboardType="numeric"
                   placeholder="0"
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                 />
               </View>
               <View style={{ flex: 1 }}>
@@ -585,7 +585,7 @@ export const RentalInvoiceStudioScreen: React.FC<{
                   onChangeText={setDiscountAmt}
                   keyboardType="numeric"
                   placeholder="0"
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                 />
               </View>
             </View>

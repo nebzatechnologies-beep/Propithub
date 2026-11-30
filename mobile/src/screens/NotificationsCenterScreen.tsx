@@ -335,7 +335,7 @@ export const NotificationsCenterScreen: React.FC<NotificationsCenterScreenProps>
               value={declineReason}
               onChangeText={setDeclineReason}
               placeholder="Enter reason..."
-              placeholderTextColor={colors.inkMuted}
+              placeholderTextColor={colors.placeholder}
               multiline
             />
             <View style={styles.modalBtnRow}>
