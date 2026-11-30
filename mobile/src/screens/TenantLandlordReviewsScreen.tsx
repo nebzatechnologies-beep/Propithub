@@ -412,7 +412,7 @@ export const TenantLandlordReviewsScreen: React.FC<TenantLandlordReviewsScreenPr
                 value={newComment}
                 onChangeText={setNewComment}
                 placeholder="Share your experience regarding responsiveness, maintenance turnaround, and deposit fairness..."
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
                 multiline
               />
 

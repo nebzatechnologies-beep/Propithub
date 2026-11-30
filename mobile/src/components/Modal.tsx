@@ -1,6 +1,7 @@
 import React from 'react';
 import { Modal as RNModal, ModalProps, Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { KeyboardInsetView } from './KeyboardInsetView';
 
 const DIM = 'rgba(15, 23, 42, 0.5)';
 
@@ -18,9 +19,9 @@ export const Modal: React.FC<ModalProps> = ({ children, transparent, ...rest }) 
       navigationBarTranslucent={Platform.OS === 'android'}
       {...rest}
     >
-      <View style={[styles.fill, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
+      <KeyboardInsetView style={{ paddingTop: insets.top }} restingPaddingBottom={insets.bottom}>
         {children}
-      </View>
+      </KeyboardInsetView>
       {insets.top > 0 && <View pointerEvents="none" style={[styles.band, { top: 0, height: insets.top, backgroundColor: dim }]} />}
       {insets.bottom > 0 && <View pointerEvents="none" style={[styles.band, { bottom: 0, height: insets.bottom, backgroundColor: dim }]} />}
     </RNModal>

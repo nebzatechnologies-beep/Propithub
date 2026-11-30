@@ -343,7 +343,7 @@ export const OwnerHelpdeskScreen: React.FC<OwnerHelpdeskScreenProps> = ({
             placeholder="Search tickets or ID..."
             value={searchTerm}
             onChangeText={setSearchTerm}
-            placeholderTextColor={colors.inkSoft}
+            placeholderTextColor={colors.placeholder}
             autoCapitalize="none"
           />
           {searchTerm.length > 0 && (
@@ -662,7 +662,7 @@ export const OwnerHelpdeskScreen: React.FC<OwnerHelpdeskScreenProps> = ({
                 placeholder="e.g. Issue verified fixed. Thank you for the prompt assistance."
                 value={closingNotes}
                 onChangeText={setClosingNotes}
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
                 multiline
                 numberOfLines={3}
               />
@@ -738,7 +738,7 @@ export const OwnerHelpdeskScreen: React.FC<OwnerHelpdeskScreenProps> = ({
                 placeholder="e.g. Settlement delay or tenant invite issue"
                 value={topic}
                 onChangeText={setTopic}
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
               />
 
               <Text style={[styles.inputLabel, { color: colors.inkSoft }]}>Category</Text>
@@ -917,7 +917,7 @@ export const OwnerHelpdeskScreen: React.FC<OwnerHelpdeskScreenProps> = ({
                 placeholder="Explain what happened, relevant property/unit details, or steps to reproduce..."
                 value={detail}
                 onChangeText={setDetail}
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
                 multiline
                 numberOfLines={4}
               />

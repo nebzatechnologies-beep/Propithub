@@ -303,7 +303,7 @@ export const AuthGatewayScreen: React.FC<AuthGatewayProps> = ({ onLoginSuccess }
                       onFocus={() => setFocusedField('name')}
                       onBlur={() => setFocusedField(null)}
                       placeholder="e.g. John Doe"
-                      placeholderTextColor="#94A3B8"
+                      placeholderTextColor={colors.placeholder}
                       autoCapitalize="words"
                       cursorColor="#10B981"
                       selectionColor="#10B981"
@@ -367,7 +367,7 @@ export const AuthGatewayScreen: React.FC<AuthGatewayProps> = ({ onLoginSuccess }
                       onFocus={() => setFocusedField('phone')}
                       onBlur={() => setFocusedField(null)}
                       placeholder="+91 98765 43210"
-                      placeholderTextColor="#94A3B8"
+                      placeholderTextColor={colors.placeholder}
                       keyboardType="phone-pad"
                       cursorColor="#10B981"
                       selectionColor="#10B981"
@@ -407,7 +407,7 @@ export const AuthGatewayScreen: React.FC<AuthGatewayProps> = ({ onLoginSuccess }
                   onFocus={() => setFocusedField('email')}
                   onBlur={() => setFocusedField(null)}
                   placeholder="name@example.com"
-                  placeholderTextColor="#94A3B8"
+                  placeholderTextColor={colors.placeholder}
                   keyboardType="email-address"
                   autoCapitalize="none"
                   cursorColor="#10B981"
@@ -446,7 +446,7 @@ export const AuthGatewayScreen: React.FC<AuthGatewayProps> = ({ onLoginSuccess }
                   onFocus={() => setFocusedField('password')}
                   onBlur={() => setFocusedField(null)}
                   placeholder="••••••••••••"
-                  placeholderTextColor="#94A3B8"
+                  placeholderTextColor={colors.placeholder}
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"
                   cursorColor="#10B981"

@@ -275,7 +275,7 @@ export const OwnerDisputesReviewsScreen: React.FC<OwnerDisputesReviewsScreenProp
                       },
                     ]}
                     placeholder="Write a public response..."
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                     value={replyDraft}
                     onChangeText={setReplyDraft}
                     multiline

@@ -295,7 +295,7 @@ export const CreateMaintenanceTicketScreen: React.FC<{ onBack?: () => void; onSu
             value={issueDescription}
             onChangeText={setIssueDescription}
             placeholder="Describe what is broken, leaking, or malfunctioning..."
-            placeholderTextColor={colors.inkSoft}
+            placeholderTextColor={colors.placeholder}
             multiline
           />
 
@@ -305,7 +305,7 @@ export const CreateMaintenanceTicketScreen: React.FC<{ onBack?: () => void; onSu
             value={preferredSlot}
             onChangeText={setPreferredSlot}
             placeholder="e.g. Tomorrow Afternoon (2 PM - 5 PM)"
-            placeholderTextColor={colors.inkSoft}
+            placeholderTextColor={colors.placeholder}
           />
 
           {/* Photo Attachment Row */}

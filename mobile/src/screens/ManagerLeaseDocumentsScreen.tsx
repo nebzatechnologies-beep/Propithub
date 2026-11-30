@@ -697,7 +697,7 @@ export const ManagerLeaseDocumentsScreen: React.FC<ManagerLeaseDocumentsScreenPr
                   value={search}
                   onChangeText={setSearch}
                   placeholder="Search resident, unit, or ID..."
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                 />
                 {Boolean(search) && (
                   <TouchableOpacity onPress={() => setSearch('')}>
@@ -1654,7 +1654,7 @@ export const ManagerLeaseDocumentsScreen: React.FC<ManagerLeaseDocumentsScreenPr
             <TextInput
               style={[styles.textInput, { minHeight: 76, textAlignVertical: 'top', marginBottom: 12 }]}
               placeholder="Reason for revision..."
-              placeholderTextColor={colors.inkSoft}
+              placeholderTextColor={colors.placeholder}
               multiline
               value={rejectReason}
               onChangeText={setRejectReason}
@@ -1718,7 +1718,7 @@ export const ManagerLeaseDocumentsScreen: React.FC<ManagerLeaseDocumentsScreenPr
                     value={renewalStartDate}
                     onChangeText={setRenewalStartDate}
                     placeholder="YYYY-MM-DD"
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                   />
                 </View>
                 <View style={[styles.inputGroup, { flex: 1 }]}>
@@ -1728,7 +1728,7 @@ export const ManagerLeaseDocumentsScreen: React.FC<ManagerLeaseDocumentsScreenPr
                     value={renewalEndDate}
                     onChangeText={setRenewalEndDate}
                     placeholder="YYYY-MM-DD"
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                   />
                 </View>
               </View>
@@ -1740,7 +1740,7 @@ export const ManagerLeaseDocumentsScreen: React.FC<ManagerLeaseDocumentsScreenPr
                   value={renewalNotes}
                   onChangeText={setRenewalNotes}
                   placeholder="Optional renewal terms..."
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                   multiline
                 />
               </View>
@@ -1809,7 +1809,7 @@ export const ManagerLeaseDocumentsScreen: React.FC<ManagerLeaseDocumentsScreenPr
                 <TextInput
                   style={styles.textInput}
                   placeholder="e.g. 11-Month Residential Lease"
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                   value={tmplTitle}
                   onChangeText={setTmplTitle}
                 />
@@ -1859,7 +1859,7 @@ export const ManagerLeaseDocumentsScreen: React.FC<ManagerLeaseDocumentsScreenPr
                 <TextInput
                   style={[styles.textInput, { minHeight: 56, textAlignVertical: 'top' }]}
                   placeholder="Optional description..."
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                   multiline
                   value={tmplDesc}
                   onChangeText={setTmplDesc}

@@ -784,7 +784,7 @@ export const StaffJobQueueScreen: React.FC<StaffJobQueueScreenProps> = ({
                 value={completionNotes}
                 onChangeText={setCompletionNotes}
                 placeholder="What was done…"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
               />
 
               <Text style={[styles.fieldLabel, { color: colors.inkSoft }]}>Photo proof</Text>

@@ -682,7 +682,7 @@ export const OwnerMessagesScreen: React.FC<OwnerMessagesScreenProps> = ({
           <TextInput
             style={[styles.searchInput, { color: colors.navy }]}
             placeholder="Search notices..."
-            placeholderTextColor={colors.inkSoft}
+            placeholderTextColor={colors.placeholder}
             value={searchQuery}
             onChangeText={setSearchQuery}
             autoCapitalize="none"
@@ -1001,7 +1001,7 @@ export const OwnerMessagesScreen: React.FC<OwnerMessagesScreenProps> = ({
                 value={title}
                 onChangeText={setTitle}
                 placeholder="e.g. Scheduled Lift Maintenance"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
               />
 
               <Text style={[styles.fieldLabel, { color: colors.ink }]}>Category</Text>
@@ -1145,7 +1145,7 @@ export const OwnerMessagesScreen: React.FC<OwnerMessagesScreenProps> = ({
                     value={recipientSearchQuery}
                     onChangeText={setRecipientSearchQuery}
                     placeholder="Search tenant, staff, unit..."
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                   />
 
                   <ScrollView style={{ maxHeight: 160 }} nestedScrollEnabled>
@@ -1197,7 +1197,7 @@ export const OwnerMessagesScreen: React.FC<OwnerMessagesScreenProps> = ({
                 value={body}
                 onChangeText={setBody}
                 placeholder="Write the full announcement details..."
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
                 multiline
               />
 
@@ -1250,7 +1250,7 @@ export const OwnerMessagesScreen: React.FC<OwnerMessagesScreenProps> = ({
                     value={scheduledDateInput}
                     onChangeText={setScheduledDateInput}
                     placeholder="e.g. 2026-11-25 09:00"
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                     autoCapitalize="none"
                   />
                 </>
@@ -1264,7 +1264,7 @@ export const OwnerMessagesScreen: React.FC<OwnerMessagesScreenProps> = ({
                 value={expiresDateInput}
                 onChangeText={setExpiresDateInput}
                 placeholder="e.g. 2026-12-01 23:59"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
                 autoCapitalize="none"
               />
 

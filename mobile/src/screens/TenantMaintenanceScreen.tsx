@@ -379,7 +379,7 @@ export const TenantMaintenanceScreen: React.FC<TenantMaintenanceScreenProps> = (
                       style={styles.feedbackInput}
                       value={feedback}
                       onChangeText={setFeedback}
-                      placeholder="Optional feedback on repair quality..."
+                      placeholder="Optional feedback on repair quality..." placeholderTextColor={colors.placeholder}
                       multiline
                     />
                     <TouchableOpacity
@@ -432,7 +432,7 @@ export const TenantMaintenanceScreen: React.FC<TenantMaintenanceScreenProps> = (
                 style={styles.modalInput}
                 value={ticketIssue}
                 onChangeText={setTicketIssue}
-                placeholder="e.g. Bathroom sink water leakage"
+                placeholder="e.g. Bathroom sink water leakage" placeholderTextColor={colors.placeholder}
               />
 
               <Text style={styles.modalInputLabel}>Category</Text>
@@ -488,7 +488,7 @@ export const TenantMaintenanceScreen: React.FC<TenantMaintenanceScreenProps> = (
                 style={[styles.modalInput, { height: 70, textAlignVertical: 'top' }]}
                 value={ticketNotes}
                 onChangeText={setTicketNotes}
-                placeholder="Describe exact location or issue symptoms..."
+                placeholder="Describe exact location or issue symptoms..." placeholderTextColor={colors.placeholder}
                 multiline
               />
 

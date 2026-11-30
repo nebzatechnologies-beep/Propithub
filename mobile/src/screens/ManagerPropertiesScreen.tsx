@@ -621,7 +621,7 @@ export const ManagerPropertiesScreen: React.FC<ManagerPropertiesScreenProps> = (
               value={searchQuery}
               onChangeText={setSearchQuery}
               placeholder="Search property, unit, or resident..."
-              placeholderTextColor={colors.inkSoft}
+              placeholderTextColor={colors.placeholder}
             />
             {Boolean(searchQuery) && (
               <TouchableOpacity onPress={() => setSearchQuery('')}>
@@ -1122,7 +1122,7 @@ export const ManagerPropertiesScreen: React.FC<ManagerPropertiesScreenProps> = (
                     value={newUnitNumber}
                     onChangeText={setNewUnitNumber}
                     placeholder="e.g. 201"
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                   />
                 </View>
                 <View style={[styles.inputGroup, { flex: 1 }]}>
@@ -1132,7 +1132,7 @@ export const ManagerPropertiesScreen: React.FC<ManagerPropertiesScreenProps> = (
                     value={newUnitFloor}
                     onChangeText={setNewUnitFloor}
                     placeholder="1st Floor"
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                   />
                 </View>
               </View>
@@ -1363,7 +1363,7 @@ export const ManagerPropertiesScreen: React.FC<ManagerPropertiesScreenProps> = (
                   value={editWaterMeter}
                   onChangeText={setEditWaterMeter}
                   placeholder="Optional"
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                 />
               </View>
 
@@ -1620,7 +1620,7 @@ export const ManagerPropertiesScreen: React.FC<ManagerPropertiesScreenProps> = (
                   value={customAmenity}
                   onChangeText={setCustomAmenity}
                   placeholder="Add custom amenity..."
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                 />
                 <TouchableOpacity style={styles.addPropBtn} onPress={handleAddCustomAmenity}>
                   <Text style={styles.addPropBtnText}>Add</Text>
@@ -1698,7 +1698,7 @@ export const ManagerPropertiesScreen: React.FC<ManagerPropertiesScreenProps> = (
                   value={inspDate}
                   onChangeText={setInspDate}
                   placeholder="YYYY-MM-DD"
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                 />
               </View>
 
@@ -1741,7 +1741,7 @@ export const ManagerPropertiesScreen: React.FC<ManagerPropertiesScreenProps> = (
                   value={inspNotes}
                   onChangeText={setInspNotes}
                   placeholder="Observations on fixtures, paint, plumbing..."
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                   multiline
                 />
               </View>

@@ -2010,7 +2010,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                 style={styles.modalInput}
                 value={noticeUnitSelection || activeUnit?.unitNumber || primaryAgreement?.unit || ''}
                 onChangeText={setNoticeUnitSelection}
-                placeholder="Unit Number"
+                placeholder="Unit Number" placeholderTextColor={colors.placeholder}
               />
 
               <Text style={styles.modalInputLabel}>Effective Move-Out Date</Text>
@@ -2018,7 +2018,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                 style={styles.modalInput}
                 value={noticeMoveOutDate}
                 onChangeText={setNoticeMoveOutDate}
-                placeholder="YYYY-MM-DD"
+                placeholder="YYYY-MM-DD" placeholderTextColor={colors.placeholder}
               />
 
               <View style={styles.noticeInfoBox}>
@@ -2323,7 +2323,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                 value={renewalNote}
                 onChangeText={setRenewalNote}
                 placeholder="Add any notes or comments for your landlord regarding renewal..."
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={colors.placeholder}
                 multiline
               />
 
@@ -2605,7 +2605,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                 style={[styles.modalInput, { height: 75, textAlignVertical: 'top' }]}
                 value={declineReasonText}
                 onChangeText={setDeclineReasonText}
-                placeholder="Optional notes or counter-proposals..."
+                placeholder="Optional notes or counter-proposals..." placeholderTextColor={colors.placeholder}
                 multiline
               />
 
@@ -2788,7 +2788,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                         style={styles.modalInput}
                         value={settlementAccountHolder}
                         onChangeText={setSettlementAccountHolder}
-                        placeholder="Full legal name"
+                        placeholder="Full legal name" placeholderTextColor={colors.placeholder}
                       />
 
                       {settlementPayoutRail === 'upi' && (
@@ -2798,7 +2798,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                             style={styles.modalInput}
                             value={settlementUpiId}
                             onChangeText={setSettlementUpiId}
-                            placeholder="e.g. resident@okhdfcbank"
+                            placeholder="e.g. resident@okhdfcbank" placeholderTextColor={colors.placeholder}
                             autoCapitalize="none"
                           />
                         </>
@@ -2811,7 +2811,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                             style={styles.modalInput}
                             value={settlementBankAccNumber}
                             onChangeText={setSettlementBankAccNumber}
-                            placeholder="Bank account number"
+                            placeholder="Bank account number" placeholderTextColor={colors.placeholder}
                             keyboardType="numeric"
                           />
                           <Text style={styles.modalInputLabel}>IFSC Code</Text>
@@ -2819,7 +2819,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                             style={styles.modalInput}
                             value={settlementBankIfsc}
                             onChangeText={setSettlementBankIfsc}
-                            placeholder="e.g. HDFC0001234"
+                            placeholder="e.g. HDFC0001234" placeholderTextColor={colors.placeholder}
                             autoCapitalize="characters"
                           />
                         </>
@@ -2832,7 +2832,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                             style={styles.modalInput}
                             value={settlementPaypalEmail}
                             onChangeText={setSettlementPaypalEmail}
-                            placeholder="name@email.com"
+                            placeholder="name@email.com" placeholderTextColor={colors.placeholder}
                             keyboardType="email-address"
                             autoCapitalize="none"
                           />
@@ -2867,7 +2867,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                         style={[styles.modalInput, { height: 90, textAlignVertical: 'top' }]}
                         value={settlementContestReason}
                         onChangeText={setSettlementContestReason}
-                        placeholder="Specify why you contest these deductions (e.g., normal wear and tear, pre-existing damages)..."
+                        placeholder="Specify why you contest these deductions (e.g., normal wear and tear, pre-existing damages)..." placeholderTextColor={colors.placeholder}
                         multiline
                       />
 

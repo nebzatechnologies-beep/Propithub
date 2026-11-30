@@ -844,7 +844,7 @@ export const PropertyCreateWizardScreen: React.FC<PropertyCreateWizardScreenProp
                 }
               }}
               placeholder="e.g. Maple Heights Residency, Tower A"
-              placeholderTextColor={colors.inkSoft}
+              placeholderTextColor={colors.placeholder}
             />
             {!!(fieldErrors.propName) && (
               <Text style={styles.errorText}>⚠️ {fieldErrors.propName}</Text>
@@ -1145,7 +1145,7 @@ export const PropertyCreateWizardScreen: React.FC<PropertyCreateWizardScreenProp
                   }}
                   onFocus={() => setIsPlacesDropdownOpen(true)}
                   placeholder="Search street, city, or landmark (Google Maps)..."
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                   autoCapitalize="none"
                 />
                 {isPlacesLoading && <ActivityIndicator size="small" color="#059669" style={{ marginRight: 6 }} />}
@@ -1232,7 +1232,7 @@ export const PropertyCreateWizardScreen: React.FC<PropertyCreateWizardScreenProp
                   onChangeText={setFloorsCount}
                   keyboardType="numeric"
                   placeholder="4"
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                 />
               </View>
               <View style={{ flex: 1 }}>
@@ -1243,7 +1243,7 @@ export const PropertyCreateWizardScreen: React.FC<PropertyCreateWizardScreenProp
                   onChangeText={setYearBuilt}
                   keyboardType="numeric"
                   placeholder="e.g. 2022"
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                 />
               </View>
             </View>
@@ -1305,7 +1305,7 @@ export const PropertyCreateWizardScreen: React.FC<PropertyCreateWizardScreenProp
                           <Feather name="search" size={14} color={colors.inkSoft} style={{ marginRight: 6 }} />
                           <TextInput
                             placeholder="Search by currency code, country, or symbol..."
-                            placeholderTextColor={colors.inkSoft}
+                            placeholderTextColor={colors.placeholder}
                             value={currencySearchQuery}
                             onChangeText={setCurrencySearchQuery}
                             style={{ flex: 1, paddingVertical: 6, fontSize: 13, color: colors.ink }}
@@ -1494,7 +1494,7 @@ export const PropertyCreateWizardScreen: React.FC<PropertyCreateWizardScreenProp
                   value={customAmenityInput}
                   onChangeText={setCustomAmenityInput}
                   placeholder="Add custom amenity (e.g. Badminton Court, Co-Working Lounge)"
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                 />
                 <TouchableOpacity
                   style={styles.addAmenityBtn}
@@ -1626,7 +1626,7 @@ export const PropertyCreateWizardScreen: React.FC<PropertyCreateWizardScreenProp
                       value={singleUnitLabel}
                       onChangeText={setSingleUnitLabel}
                       placeholder="e.g. Entire House, Main Villa"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                 </View>
@@ -1641,7 +1641,7 @@ export const PropertyCreateWizardScreen: React.FC<PropertyCreateWizardScreenProp
                       onChangeText={(val) => setSingleUnitRent(parseInt(val, 10) || 0)}
                       keyboardType="numeric"
                       placeholder="35000"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                   <View style={{ flex: 1 }}>
@@ -1652,7 +1652,7 @@ export const PropertyCreateWizardScreen: React.FC<PropertyCreateWizardScreenProp
                       onChangeText={(val) => setSingleUnitDeposit(parseInt(val, 10) || 0)}
                       keyboardType="numeric"
                       placeholder="70000"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                 </View>
@@ -1667,7 +1667,7 @@ export const PropertyCreateWizardScreen: React.FC<PropertyCreateWizardScreenProp
                       onChangeText={(val) => setSingleUnitAreaSqFt(parseInt(val, 10) || 0)}
                       keyboardType="numeric"
                       placeholder="2200"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                   <View style={{ flex: 1 }}>
@@ -1697,7 +1697,7 @@ export const PropertyCreateWizardScreen: React.FC<PropertyCreateWizardScreenProp
                       value={singleUnitElectricityMeter}
                       onChangeText={setSingleUnitElectricityMeter}
                       placeholder="e.g. EB-887711"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                   <View style={{ flex: 1 }}>
@@ -1707,7 +1707,7 @@ export const PropertyCreateWizardScreen: React.FC<PropertyCreateWizardScreenProp
                       value={singleUnitWaterMeter}
                       onChangeText={setSingleUnitWaterMeter}
                       placeholder="e.g. WTR-4422"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                 </View>
@@ -2026,7 +2026,7 @@ export const PropertyCreateWizardScreen: React.FC<PropertyCreateWizardScreenProp
                               <TextInput
                                 style={styles.smallInput}
                                 value={u.electricityMeter || ''}
-                                placeholder="Meter"
+                                placeholder="Meter" placeholderTextColor={colors.placeholder}
                                 onChangeText={(val) => {
                                   setInitialUnits(
                                     initialUnits.map((item, i) => (i === idx ? { ...item, electricityMeter: val } : item))

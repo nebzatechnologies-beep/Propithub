@@ -545,7 +545,7 @@ export const OwnerMaintenanceDispatchScreen: React.FC<OwnerMaintenanceDispatchSc
                 onChangeText={setAssignFee}
                 keyboardType="numeric"
                 placeholder="e.g. 650"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
               />
 
               <TouchableOpacity
@@ -580,7 +580,7 @@ export const OwnerMaintenanceDispatchScreen: React.FC<OwnerMaintenanceDispatchSc
                 value={newTechName}
                 onChangeText={setNewTechName}
                 placeholder="e.g. Ramesh Kumar"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
               />
 
               <Text style={styles.fieldLabel}>Phone Number *</Text>
@@ -590,7 +590,7 @@ export const OwnerMaintenanceDispatchScreen: React.FC<OwnerMaintenanceDispatchSc
                 onChangeText={setNewTechPhone}
                 placeholder="+91 98765 43210"
                 keyboardType="phone-pad"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
               />
 
               <Text style={styles.fieldLabel}>Email Address</Text>
@@ -600,7 +600,7 @@ export const OwnerMaintenanceDispatchScreen: React.FC<OwnerMaintenanceDispatchSc
                 onChangeText={setNewTechEmail}
                 placeholder="ramesh.tech@propithub.com"
                 autoCapitalize="none"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
               />
 
               <Text style={styles.fieldLabel}>Specialization</Text>
@@ -609,7 +609,7 @@ export const OwnerMaintenanceDispatchScreen: React.FC<OwnerMaintenanceDispatchSc
                 value={newTechRole}
                 onChangeText={setNewTechRole}
                 placeholder="Electrician, Plumber, General..."
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
               />
 
               <Text style={styles.fieldLabel}>Initial Login Password</Text>
@@ -618,7 +618,7 @@ export const OwnerMaintenanceDispatchScreen: React.FC<OwnerMaintenanceDispatchSc
                 value={newTechPassword}
                 onChangeText={setNewTechPassword}
                 placeholder="Temporary login password"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
               />
 
               <TouchableOpacity

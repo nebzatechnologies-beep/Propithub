@@ -604,7 +604,7 @@ export const VacatesMoveoutScreen: React.FC<VacatesMoveoutScreenProps> = ({
                 style={styles.input}
                 value={vacateDate}
                 onChangeText={setVacateDate}
-                placeholder="YYYY-MM-DD"
+                placeholder="YYYY-MM-DD" placeholderTextColor={colors.placeholder}
               />
 
               <Text style={styles.fieldLabel}>Reason for Leaving</Text>
@@ -612,7 +612,7 @@ export const VacatesMoveoutScreen: React.FC<VacatesMoveoutScreenProps> = ({
                 style={styles.input}
                 value={vacateReason}
                 onChangeText={setVacateReason}
-                placeholder="e.g. Job transfer, Purchased new house"
+                placeholder="e.g. Job transfer, Purchased new house" placeholderTextColor={colors.placeholder}
               />
 
               <Text style={styles.fieldLabel}>Forwarding Address for Communications</Text>
@@ -620,7 +620,7 @@ export const VacatesMoveoutScreen: React.FC<VacatesMoveoutScreenProps> = ({
                 style={styles.input}
                 value={forwardingAddress}
                 onChangeText={setForwardingAddress}
-                placeholder="New address"
+                placeholder="New address" placeholderTextColor={colors.placeholder}
               />
 
               <TouchableOpacity
@@ -657,7 +657,7 @@ export const VacatesMoveoutScreen: React.FC<VacatesMoveoutScreenProps> = ({
                 style={styles.input}
                 value={scheduleInspectDate}
                 onChangeText={setScheduleInspectDate}
-                placeholder="YYYY-MM-DD"
+                placeholder="YYYY-MM-DD" placeholderTextColor={colors.placeholder}
               />
 
               <Text style={styles.fieldLabel}>Estimated Deposit Refund Target Date</Text>
@@ -665,7 +665,7 @@ export const VacatesMoveoutScreen: React.FC<VacatesMoveoutScreenProps> = ({
                 style={styles.input}
                 value={scheduleRefundDate}
                 onChangeText={setScheduleRefundDate}
-                placeholder="YYYY-MM-DD"
+                placeholder="YYYY-MM-DD" placeholderTextColor={colors.placeholder}
               />
 
               <View style={styles.scheduleTipBox}>
@@ -755,7 +755,7 @@ export const VacatesMoveoutScreen: React.FC<VacatesMoveoutScreenProps> = ({
                 style={styles.input}
                 value={payoutRef}
                 onChangeText={setPayoutRef}
-                placeholder="e.g. UTR-982187391"
+                placeholder="e.g. UTR-982187391" placeholderTextColor={colors.placeholder}
               />
 
               <Text style={styles.fieldLabel}>Tenant Departure Rating</Text>
@@ -829,7 +829,7 @@ export const VacatesMoveoutScreen: React.FC<VacatesMoveoutScreenProps> = ({
                 style={[styles.input, { height: 70, textAlignVertical: 'top' }]}
                 value={revisionNotes}
                 onChangeText={setRevisionNotes}
-                placeholder="Clarify waived or reduced repair items..."
+                placeholder="Clarify waived or reduced repair items..." placeholderTextColor={colors.placeholder}
                 multiline
               />
 

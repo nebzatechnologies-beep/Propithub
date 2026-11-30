@@ -720,7 +720,7 @@ export const OwnerTeamManagersScreen: React.FC<OwnerTeamManagersScreenProps> = (
                 value={name}
                 onChangeText={setName}
                 placeholder="e.g. Rahul Sharma"
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={colors.placeholder}
               />
 
               <Text style={styles.fieldLabel}>Work Email Address *</Text>
@@ -729,7 +729,7 @@ export const OwnerTeamManagersScreen: React.FC<OwnerTeamManagersScreenProps> = (
                 value={email}
                 onChangeText={setEmail}
                 placeholder="rahul@company.com"
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={colors.placeholder}
                 keyboardType="email-address"
                 autoCapitalize="none"
               />
@@ -740,7 +740,7 @@ export const OwnerTeamManagersScreen: React.FC<OwnerTeamManagersScreenProps> = (
                 value={phone}
                 onChangeText={setPhone}
                 placeholder="+91 98765 43210"
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={colors.placeholder}
                 keyboardType="phone-pad"
               />
 
@@ -775,7 +775,7 @@ export const OwnerTeamManagersScreen: React.FC<OwnerTeamManagersScreenProps> = (
                   onChangeText={setPassword}
                   secureTextEntry={!showPassword}
                   placeholder="Manager#1234"
-                  placeholderTextColor="#94A3B8"
+                  placeholderTextColor={colors.placeholder}
                 />
                 <TouchableOpacity
                   style={styles.passToggleBtn}
@@ -971,7 +971,7 @@ export const OwnerTeamManagersScreen: React.FC<OwnerTeamManagersScreenProps> = (
                 value={payUtr}
                 onChangeText={setPayUtr}
                 placeholder="UTR-987654321"
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={colors.placeholder}
               />
 
               <Text style={styles.fieldLabel}>Memo / Notes</Text>

@@ -911,7 +911,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                     value={search}
                     onChangeText={setSearch}
                     placeholder="Search residents or unit..."
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                     autoCapitalize="none"
                   />
                   {search.length > 0 && (
@@ -1230,7 +1230,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                 value={newName}
                 onChangeText={setNewName}
                 placeholder="e.g. Vikram Malhotra"
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={colors.placeholder}
               />
 
               <Text style={styles.fieldLabel}>Email Address *</Text>
@@ -1239,7 +1239,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                 value={newEmail}
                 onChangeText={setNewEmail}
                 placeholder="e.g. vikram@example.com"
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={colors.placeholder}
                 keyboardType="email-address"
                 autoCapitalize="none"
               />
@@ -1250,7 +1250,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                 value={newPhone}
                 onChangeText={setNewPhone}
                 placeholder="e.g. +91 98765 43210"
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={colors.placeholder}
                 keyboardType="phone-pad"
               />
 
@@ -1260,7 +1260,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                 value={newPassword}
                 onChangeText={setNewPassword}
                 placeholder="Temporary Password"
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={colors.placeholder}
               />
 
               <Text style={styles.fieldLabel}>Select Unit Assignment</Text>
@@ -1599,7 +1599,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                             setNewIdList(updated);
                           }}
                           placeholder="e.g. Voter ID, Aadhaar Card, Passport"
-                          placeholderTextColor="#94A3B8"
+                          placeholderTextColor={colors.placeholder}
                         />
                         <TouchableOpacity
                           onPress={() => setNewIdList(newIdList.filter((_, i) => i !== idx))}
@@ -1616,7 +1616,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                         value={newCustomInput}
                         onChangeText={setNewCustomInput}
                         placeholder="Type custom document requirement..."
-                        placeholderTextColor="#94A3B8"
+                        placeholderTextColor={colors.placeholder}
                       />
                       <TouchableOpacity
                         onPress={() => {
@@ -1708,7 +1708,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                       value={candidateSearch}
                       onChangeText={setCandidateSearch}
                       placeholder="Type name, email, or phone to search..."
-                      placeholderTextColor="#94A3B8"
+                      placeholderTextColor={colors.placeholder}
                     />
                     {candidateSearch.length > 0 && (
                       <TouchableOpacity onPress={() => setCandidateSearch('')}>
@@ -1906,7 +1906,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                     style={styles.input}
                     value={reqStart}
                     onChangeText={setReqStart}
-                    placeholder="YYYY-MM-DD"
+                    placeholder="YYYY-MM-DD" placeholderTextColor={colors.placeholder}
                   />
                 </View>
                 <View style={{ flex: 1 }}>
@@ -1915,7 +1915,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                     style={styles.input}
                     value={reqEnd}
                     onChangeText={setReqEnd}
-                    placeholder="YYYY-MM-DD"
+                    placeholder="YYYY-MM-DD" placeholderTextColor={colors.placeholder}
                   />
                 </View>
               </View>
@@ -2143,7 +2143,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                           </View>
                           <TextInput
                             style={[styles.input, { flex: 1, height: 38, fontSize: 12, marginBottom: 0 }]}
-                            placeholder="e.g. Voter ID, Aadhaar Card, Passport..."
+                            placeholder="e.g. Voter ID, Aadhaar Card, Passport..." placeholderTextColor={colors.placeholder}
                             value={item.name}
                             onChangeText={(text) => {
                               const updated = [...reqIdList];

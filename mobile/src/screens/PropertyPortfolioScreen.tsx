@@ -630,7 +630,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
               value={searchQuery}
               onChangeText={setSearchQuery}
               placeholder={activeTab === 'properties' ? 'Search by name or address...' : 'Search by unit or tenant...'}
-              placeholderTextColor={colors.inkSoft}
+              placeholderTextColor={colors.placeholder}
               autoCapitalize="none"
             />
             {searchQuery.length > 0 && (
@@ -1240,7 +1240,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                   value={newUnitNumber}
                   onChangeText={setNewUnitNumber}
                   placeholder="e.g. 302, B-4"
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                 />
 
                 <View style={styles.grid2}>
@@ -1292,7 +1292,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                       style={styles.modalInput}
                       value={newUnitFloor}
                       onChangeText={setNewUnitFloor}
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                 </View>
@@ -1305,7 +1305,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                       value={newUnitRent}
                       onChangeText={setNewUnitRent}
                       keyboardType="numeric"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                   <View style={{ flex: 1 }}>
@@ -1315,7 +1315,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                       value={newUnitDeposit}
                       onChangeText={setNewUnitDeposit}
                       keyboardType="numeric"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                 </View>
@@ -1326,7 +1326,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                   value={newUnitMeter}
                   onChangeText={setNewUnitMeter}
                   placeholder="e.g. MTR-302"
-                  placeholderTextColor={colors.inkSoft}
+                  placeholderTextColor={colors.placeholder}
                 />
 
                 <View style={styles.modalBtnRow}>
@@ -1393,7 +1393,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                       value={editUnitNumber}
                       onChangeText={setEditUnitNumber}
                       placeholder="e.g. 101, A-302"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                   <View style={{ flex: 1 }}>
@@ -1403,7 +1403,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                       value={editFloor}
                       onChangeText={setEditFloor}
                       placeholder="e.g. 1st Floor"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                 </View>
@@ -1472,7 +1472,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                       onChangeText={setEditAreaSqFt}
                       keyboardType="numeric"
                       placeholder="1000"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                   <View style={{ flex: 1 }} />
@@ -1545,7 +1545,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                       onChangeText={(t) => setEditRent(t.replace(/^0+(?=\d)/, ''))}
                       keyboardType="numeric"
                       placeholder="0"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                   <View style={{ flex: 1 }}>
@@ -1558,7 +1558,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                       onChangeText={(t) => setEditDeposit(t.replace(/^0+(?=\d)/, ''))}
                       keyboardType="numeric"
                       placeholder="0"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                 </View>
@@ -1732,7 +1732,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                       value={editElectricityMeter}
                       onChangeText={setEditElectricityMeter}
                       placeholder="e.g. EM-8821"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                   <View style={{ flex: 1 }}>
@@ -1742,7 +1742,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                       value={editWaterMeter}
                       onChangeText={setEditWaterMeter}
                       placeholder="e.g. WM-4019"
-                      placeholderTextColor={colors.inkSoft}
+                      placeholderTextColor={colors.placeholder}
                     />
                   </View>
                 </View>

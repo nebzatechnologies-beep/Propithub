@@ -330,7 +330,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
             <TextInput
               style={styles.searchInput}
               placeholder="Search by city, property, unit, bedroom..."
-              placeholderTextColor={colors.inkSoft}
+              placeholderTextColor={colors.placeholder}
               value={searchQuery}
               onChangeText={setSearchQuery}
             />
@@ -410,7 +410,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
                 value={maxRentFilter}
                 onChangeText={setMaxRentFilter}
                 placeholder="Any"
-                placeholderTextColor={colors.inkSoft}
+                placeholderTextColor={colors.placeholder}
                 keyboardType="numeric"
                 style={{ minWidth: 52, fontSize: 12, color: colors.text, padding: 0 }}
               />
@@ -1027,7 +1027,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
                     value={prospectName}
                     onChangeText={setProspectName}
                     placeholder="Enter full name"
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                   />
                 </View>
 
@@ -1038,7 +1038,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
                     value={prospectPhone}
                     onChangeText={setProspectPhone}
                     placeholder="Enter phone number"
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                     keyboardType="phone-pad"
                   />
                 </View>
@@ -1050,7 +1050,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
                     value={prospectEmail}
                     onChangeText={setProspectEmail}
                     placeholder="Enter email"
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                     keyboardType="email-address"
                     autoCapitalize="none"
                   />
@@ -1063,7 +1063,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
                     value={moveInDate}
                     onChangeText={setMoveInDate}
                     placeholder="YYYY-MM-DD"
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                   />
                 </View>
 
@@ -1074,7 +1074,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
                     value={notes}
                     onChangeText={setNotes}
                     placeholder="Preferred viewing time or questions for the landlord..."
-                    placeholderTextColor={colors.inkSoft}
+                    placeholderTextColor={colors.placeholder}
                     multiline
                   />
                 </View>

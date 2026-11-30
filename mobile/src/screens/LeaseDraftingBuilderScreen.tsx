@@ -482,7 +482,7 @@ export const LeaseDraftingBuilderScreen: React.FC<{ onBack?: () => void; onSucce
           value={tenantName}
           onChangeText={setTenantName}
           placeholder="e.g. Full Name"
-          placeholderTextColor={colors.inkSoft}
+          placeholderTextColor={colors.placeholder}
         />
 
         <View style={styles.grid2}>
@@ -493,7 +493,7 @@ export const LeaseDraftingBuilderScreen: React.FC<{ onBack?: () => void; onSucce
               value={tenantEmail}
               onChangeText={setTenantEmail}
               placeholder="tenant@email.com"
-              placeholderTextColor={colors.inkSoft}
+              placeholderTextColor={colors.placeholder}
               keyboardType="email-address"
               autoCapitalize="none"
             />
@@ -506,7 +506,7 @@ export const LeaseDraftingBuilderScreen: React.FC<{ onBack?: () => void; onSucce
               value={tenantPhone}
               onChangeText={setTenantPhone}
               placeholder="+91 98765 43210"
-              placeholderTextColor={colors.inkSoft}
+              placeholderTextColor={colors.placeholder}
               keyboardType="phone-pad"
             />
           </View>
@@ -525,7 +525,7 @@ export const LeaseDraftingBuilderScreen: React.FC<{ onBack?: () => void; onSucce
               value={rent}
               onChangeText={setRent}
               placeholder="e.g. 2500"
-              placeholderTextColor={colors.inkSoft}
+              placeholderTextColor={colors.placeholder}
               keyboardType="numeric"
             />
           </View>
@@ -536,7 +536,7 @@ export const LeaseDraftingBuilderScreen: React.FC<{ onBack?: () => void; onSucce
               value={deposit}
               onChangeText={setDeposit}
               placeholder="e.g. 5000"
-              placeholderTextColor={colors.inkSoft}
+              placeholderTextColor={colors.placeholder}
               keyboardType="numeric"
             />
           </View>
@@ -550,7 +550,7 @@ export const LeaseDraftingBuilderScreen: React.FC<{ onBack?: () => void; onSucce
               value={startDate}
               onChangeText={setStartDate}
               placeholder="YYYY-MM-DD"
-              placeholderTextColor={colors.inkSoft}
+              placeholderTextColor={colors.placeholder}
             />
           </View>
           <View style={{ flex: 1, minWidth: 0 }}>
@@ -560,7 +560,7 @@ export const LeaseDraftingBuilderScreen: React.FC<{ onBack?: () => void; onSucce
               value={endDate}
               onChangeText={setEndDate}
               placeholder="YYYY-MM-DD"
-              placeholderTextColor={colors.inkSoft}
+              placeholderTextColor={colors.placeholder}
             />
           </View>
         </View>
@@ -614,7 +614,7 @@ export const LeaseDraftingBuilderScreen: React.FC<{ onBack?: () => void; onSucce
             value={customClause}
             onChangeText={setCustomClause}
             placeholder="Add custom condition (e.g. 1 reserved parking bay)..."
-            placeholderTextColor={colors.inkSoft}
+            placeholderTextColor={colors.placeholder}
           />
           <TouchableOpacity style={styles.addClauseBtn} onPress={handleAddClause}>
             <Text style={styles.addClauseBtnText}>Add</Text>
