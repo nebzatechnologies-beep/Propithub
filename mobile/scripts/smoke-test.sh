@@ -24,7 +24,14 @@ for round in 1 2; do
 done
 
 adb logcat -d > "$OUT/logcat.txt"
-if grep -E "FATAL EXCEPTION|Process: $PKG.*(died|crash)|ANR in $PKG|java.lang.UnsatisfiedLinkError|ClassNotFoundException|NoSuchMethodError" "$OUT/logcat.txt" > "$OUT/crashes.txt"; then
+# Only count failures that belong to this app. Android's own Settings/system apps log
+# harmless ClassNotFoundException lines (e.g. SliceDataConverter), which are not our crashes.
+{
+  grep -E "FATAL EXCEPTION|Process: $PKG.*(died|crash)|ANR in $PKG" "$OUT/logcat.txt"
+  grep -E "UnsatisfiedLinkError|ClassNotFoundException|NoSuchMethodError" "$OUT/logcat.txt" \
+    | grep -v "SliceDataConverter" | grep -E "$PKG|AndroidRuntime|ReactNativeJS|SoLoader"
+} > "$OUT/crashes.txt" 2>/dev/null
+if [ -s "$OUT/crashes.txt" ]; then
   echo "SMOKE FAIL: crash signatures in logcat:"; head -30 "$OUT/crashes.txt"; fail=1
 fi
 grep -E "ReactNativeJS" "$OUT/logcat.txt" | grep -iE "error|exception|invariant|undefined is not" | head -15 > "$OUT/js-errors.txt" || true
