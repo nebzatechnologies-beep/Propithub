@@ -399,7 +399,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     headerSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     scroll: {
@@ -423,7 +423,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 8,
     },
     inputLabel: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.inkSoft,
       marginBottom: 4,
@@ -461,7 +461,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: '#059669',
     },
     unitChipSub: {
-      fontSize: 10,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -524,7 +524,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     priorityTriggerSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -551,7 +551,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     dropdownItemSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -570,7 +570,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     photoBoxSub: {
-      fontSize: 10,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -583,7 +583,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     attachBtnText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.navy,
     },

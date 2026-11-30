@@ -228,7 +228,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: isDark ? '#34D399' : '#065F46',
     },
     sub: {
-      fontSize: 11,
+      fontSize: 12,
       color: isDark ? '#6EE7B7' : '#047857',
       marginTop: 1,
       flexShrink: 1,
@@ -250,7 +250,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     triggerLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: '#0D9488',
       letterSpacing: 0.4,
@@ -268,7 +268,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingLeft: 8,
     },
     changeText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: '#0D9488',
     },
@@ -353,7 +353,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: isDark ? '#2DD4BF' : '#0F766E',
     },
     unitOptionSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },

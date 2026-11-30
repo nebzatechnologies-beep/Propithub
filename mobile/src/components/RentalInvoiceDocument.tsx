@@ -530,13 +530,13 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   issuerTax: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#059669',
     marginTop: 2,
   },
   issuerMeta: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#64748B',
     marginTop: 1,
   },
@@ -547,7 +547,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
   },
   docTypeSub: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '600',
     color: '#64748B',
     textTransform: 'uppercase',
@@ -568,7 +568,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   statusBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '800',
     color: '#03543F',
   },
@@ -586,7 +586,7 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   gridHeadLabel: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: '#64748B',
     textTransform: 'uppercase',
@@ -603,7 +603,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   gridMetaSub: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#64748B',
     marginTop: 2,
   },
@@ -613,7 +613,7 @@ const styles = StyleSheet.create({
     color: '#0F172A',
   },
   settledCheckText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#059669',
     marginTop: 4,
@@ -627,7 +627,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   tableHeadCol: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#475569',
     textTransform: 'uppercase',
@@ -697,14 +697,14 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   sectionHeadLabel: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: '#64748B',
     textTransform: 'uppercase',
     marginBottom: 4,
   },
   bankText: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#334155',
     lineHeight: 16,
   },
@@ -715,12 +715,12 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   termsBodyText: {
-    fontSize: 10.5,
+    fontSize: 11,
     color: '#64748B',
     lineHeight: 15,
   },
   notesText: {
-    fontSize: 10.5,
+    fontSize: 11,
     color: '#0F172A',
     marginTop: 6,
   },
@@ -734,7 +734,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   signLegalText: {
-    fontSize: 10,
+    fontSize: 11,
     color: '#64748B',
     lineHeight: 14,
   },
@@ -745,12 +745,12 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   signNameText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#0F172A',
   },
   signRoleText: {
-    fontSize: 10,
+    fontSize: 11,
     color: '#64748B',
   },
   actionRow: {

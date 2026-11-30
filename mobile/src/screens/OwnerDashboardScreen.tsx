@@ -1254,7 +1254,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       gap: 4,
     },
     clearFilterText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
       color: '#EF4444',
     },
@@ -1293,7 +1293,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 12,
     },
     remindersCountText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: isDark ? '#FBBF24' : '#B45309',
     },
@@ -1344,7 +1344,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderWidth: 1,
     },
     reminderUtilBtnText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
     },
     reminderIconBox: {
@@ -1366,7 +1366,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     reminderDesc: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -1380,7 +1380,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingHorizontal: 12,
     },
     reminderActionBtnText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
       color: '#FFFFFF',
     },
@@ -1398,7 +1398,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingHorizontal: 14,
     },
     kpiBoxLabel: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
       letterSpacing: 0.6,
       marginBottom: 4,
@@ -1427,7 +1427,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 2,
     },
     invTileLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       letterSpacing: 0.4,
     },
@@ -1483,7 +1483,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingHorizontal: 4,
     },
     statColLabel: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
       color: colors.inkSoft,
       marginBottom: 4,
@@ -1532,7 +1532,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       alignItems: 'flex-end',
     },
     inflowTotalLabel: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '600',
       color: colors.inkSoft,
       textTransform: 'uppercase',
@@ -1556,7 +1556,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'flex-end',
     },
     barValueText: {
-      fontSize: 9,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       marginBottom: 4,
@@ -1575,7 +1575,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     barMonthText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.inkSoft,
       marginTop: 8,
@@ -1656,7 +1656,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 3,
     },
     currBadgeText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: colors.inkSoft,
     },
@@ -1673,7 +1673,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       gap: 8,
     },
     unitsLabel: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginBottom: 3,
       fontWeight: '500',
@@ -1693,7 +1693,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? 'rgba(245, 158, 11, 0.2)' : '#FEF3C7',
     },
     occupancyBadgeText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
     },
     manageUnitsBtn: {

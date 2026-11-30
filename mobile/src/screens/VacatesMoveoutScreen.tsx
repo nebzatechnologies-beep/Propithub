@@ -344,7 +344,7 @@ export const VacatesMoveoutScreen: React.FC<VacatesMoveoutScreenProps> = ({
                         Move Out: {item.moveOutDate}
                       </Text>
                       {item.inspectionDate ? (
-                        <Text style={{ fontSize: 11, color: '#D97706', marginTop: 2, fontWeight: '600' }}>
+                        <Text style={{ fontSize: 12, color: '#D97706', marginTop: 2, fontWeight: '600' }}>
                           Walkthrough: {item.inspectionDate}
                         </Text>
                       ) : null}
@@ -714,7 +714,7 @@ export const VacatesMoveoutScreen: React.FC<VacatesMoveoutScreenProps> = ({
 
               {selectedMoveOut?.chosenPayoutDetails && (
                 <View style={{ backgroundColor: '#EFF6FF', borderWidth: 1, borderColor: '#BFDBFE', borderRadius: 8, padding: 10, marginBottom: 12 }}>
-                  <Text style={{ fontSize: 11, fontWeight: '700', color: '#1D4ED8', textTransform: 'uppercase' }}>
+                  <Text style={{ fontSize: 12, fontWeight: '700', color: '#1D4ED8', textTransform: 'uppercase' }}>
                     Resident's Preferred Destination
                   </Text>
                   <Text style={{ fontSize: 12.5, fontWeight: '600', color: '#0F172A', marginTop: 2 }}>
@@ -1168,7 +1168,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginTop: 2,
   },
   vacateDateText: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
     marginTop: 2,
   },
@@ -1182,7 +1182,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     maxWidth: '46%',
   },
   statusBadgeText: {
-    fontSize: 9.5,
+    fontSize: 11,
     fontWeight: '800',
     color: '#B45309',
     textAlign: 'center',
@@ -1209,12 +1209,12 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginBottom: 6,
   },
   stepText: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
     fontWeight: '600',
   },
   percentText: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#059669',
     fontWeight: '700',
   },
@@ -1238,14 +1238,14 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderColor: colors.line,
   },
   deductionsHeader: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '800',
     color: colors.inkSoft,
     letterSpacing: 0.5,
     marginBottom: 6,
   },
   pendingInspectionHint: {
-    fontSize: 11.5,
+    fontSize: 12,
     color: colors.inkSoft,
     marginVertical: 4,
     lineHeight: 16,
@@ -1371,7 +1371,7 @@ const createStyles = (colors: any, isDark: boolean) =>
   },
   scheduleTipText: {
     flex: 1,
-    fontSize: 11.5,
+    fontSize: 12,
     color: '#0369A1',
     lineHeight: 16,
   },
@@ -1562,7 +1562,7 @@ const createStyles = (colors: any, isDark: boolean) =>
   },
   clearanceVoucherBtnText: {
     color: '#FFFFFF',
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: '700',
   },
   voucherContainer: {
@@ -1587,18 +1587,18 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: colors.navy,
   },
   voucherSub: {
-    fontSize: 10,
+    fontSize: 11,
     color: colors.inkSoft,
     marginTop: 1,
   },
   voucherRef: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#0284C7',
     textAlign: 'right',
   },
   voucherDate: {
-    fontSize: 10,
+    fontSize: 11,
     color: colors.inkSoft,
     marginTop: 1,
     textAlign: 'right',
@@ -1613,12 +1613,12 @@ const createStyles = (colors: any, isDark: boolean) =>
     flex: 1,
   },
   voucherLabel: {
-    fontSize: 9.5,
+    fontSize: 11,
     color: colors.inkSoft,
     marginBottom: 1,
   },
   voucherVal: {
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: '600',
     color: colors.navy,
   },
@@ -1633,7 +1633,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 4,
   },
   voucherTableHeadText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: colors.inkSoft,
     textTransform: 'uppercase',
@@ -1646,7 +1646,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderBottomColor: '#F8FAFC',
   },
   voucherTableCell: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.ink,
   },
   voucherTableTotal: {
@@ -1670,13 +1670,13 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginBottom: 10,
   },
   voucherRailTitle: {
-    fontSize: 9.5,
+    fontSize: 11,
     fontWeight: '800',
     color: colors.inkSoft,
     marginBottom: 2,
   },
   voucherRailText: {
-    fontSize: 10,
+    fontSize: 11,
     color: colors.inkSoft,
     lineHeight: 14,
   },
@@ -1686,9 +1686,9 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderTopColor: colors.line,
   },
   voucherLegalText: {
-    fontSize: 9.5,
+    fontSize: 11,
     color: colors.inkSoft,
-    lineHeight: 13,
+    lineHeight: 14,
   },
   voucherStampRow: {
     flexDirection: 'row',
@@ -1704,13 +1704,13 @@ const createStyles = (colors: any, isDark: boolean) =>
     paddingVertical: 2,
   },
   voucherStampText: {
-    fontSize: 8.5,
+    fontSize: 11,
     fontWeight: '800',
     color: '#059669',
     letterSpacing: 0.5,
   },
   voucherAuthorized: {
-    fontSize: 9.5,
+    fontSize: 11,
     fontWeight: '600',
     color: colors.inkSoft,
   },

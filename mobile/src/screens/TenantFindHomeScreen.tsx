@@ -514,7 +514,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
                         <Text style={{ fontSize: 13, fontWeight: '700', color: '#ffffff', marginTop: 4 }}>
                           Unit {unit.unitNumber}
                         </Text>
-                        <Text style={{ fontSize: 11, color: '#94a3b8' }}>
+                        <Text style={{ fontSize: 12, color: '#94a3b8' }}>
                           {prop?.name || unit.propertyName || 'Verified Residence'}
                         </Text>
                       </View>
@@ -540,7 +540,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
                             borderRadius: 6,
                           }}
                         >
-                          <Text style={{ color: '#FFFFFF', fontSize: 10, fontWeight: '800' }}>
+                          <Text style={{ color: '#FFFFFF', fontSize: 11, fontWeight: '800' }}>
                             🔥 POPULAR
                           </Text>
                         </View>
@@ -553,7 +553,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
                           borderRadius: 6,
                         }}
                       >
-                        <Text style={{ color: '#FFFFFF', fontSize: 11, fontWeight: '700' }}>
+                        <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '700' }}>
                           Unit {unit.unitNumber}
                         </Text>
                       </View>
@@ -576,7 +576,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
                           }}
                         >
                           <Feather name="image" size={11} color="#FFFFFF" />
-                          <Text style={{ color: '#FFFFFF', fontSize: 11, fontWeight: '600' }}>
+                          <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '600' }}>
                             {activePhotoIdx + 1}/{totalPhotos} ›
                           </Text>
                         </TouchableOpacity>
@@ -649,7 +649,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
                           {format(unit.rent, unitCurr)}
                           <Text style={styles.perMo}> / month</Text>
                         </Text>
-                        <Text style={{ fontSize: 11, color: colors.inkSoft }}>
+                        <Text style={{ fontSize: 12, color: colors.inkSoft }}>
                           Deposit: {format(unit.deposit || unit.rent * 2, unitCurr)}
                         </Text>
                       </View>
@@ -902,7 +902,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
                             }}
                           >
                             <Feather name="check" size={11} color="#10B981" />
-                            <Text style={{ fontSize: 11.5, color: colors.navy }}>{item}</Text>
+                            <Text style={{ fontSize: 12, color: colors.navy }}>{item}</Text>
                           </View>
                         ))}
                       </View>
@@ -922,7 +922,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
                             >
                               <Image source={{ uri: ap.image }} style={{ width: 120, height: 75 }} resizeMode="cover" />
                               <Text
-                                style={{ fontSize: 10.5, fontWeight: '600', color: colors.navy, padding: 4 }}
+                                style={{ fontSize: 11, fontWeight: '600', color: colors.navy, padding: 4 }}
                                 numberOfLines={1}
                               >
                                 {ap.name}
@@ -1292,7 +1292,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     badgeVacantText: {
       color: '#047857',
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
     },
     buildingText: {
@@ -1324,7 +1324,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     factLbl: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.inkSoft,
     },
     enquiryCard: {
@@ -1365,7 +1365,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#ecfdf5',
     },
     statusBadgeText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       color: '#0F172A',
     },
@@ -1387,11 +1387,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 2,
     },
     enquiryDate: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     enquiryContact: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: '#10B981',
       fontWeight: '600',
     },

@@ -233,7 +233,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     headerSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },

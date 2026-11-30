@@ -524,7 +524,7 @@ export const MobileGuidedTourOverlay: React.FC = () => {
                 JUMP TO MISSION ({totalSteps} STATIONS)
               </Text>
               <TouchableOpacity onPress={() => setChapterMenuOpen(false)}>
-                <Text style={{ fontSize: 11, fontWeight: '700', color: '#10B981' }}>Done</Text>
+                <Text style={{ fontSize: 12, fontWeight: '700', color: '#10B981' }}>Done</Text>
               </TouchableOpacity>
             </View>
             <ScrollView
@@ -858,14 +858,14 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   chapterText: {
-    fontSize: 9.5,
+    fontSize: 11,
     fontWeight: '800',
     color: '#10B981',
     letterSpacing: 0.4,
     textTransform: 'uppercase',
   },
   badgeSubtitle: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     marginTop: 0.5,
   },
@@ -885,7 +885,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   questsBtnText: {
-    fontSize: 10.5,
+    fontSize: 11,
     fontWeight: '700',
   },
   headerActionBtn: {
@@ -909,7 +909,7 @@ const styles = StyleSheet.create({
     paddingBottom: 6,
   },
   questsDropdownHeader: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '800',
     letterSpacing: 0.6,
     textTransform: 'uppercase',
@@ -926,7 +926,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   questMenuItemSub: {
-    fontSize: 10,
+    fontSize: 11,
     marginTop: 1,
   },
   questCheckmark: {
@@ -956,14 +956,14 @@ const styles = StyleSheet.create({
     marginBottom: 9,
   },
   capabilitiesBox: {
-    borderRadius: 9,
+    borderRadius: 10,
     borderWidth: 1,
     paddingHorizontal: 10,
     paddingVertical: 8,
     marginBottom: 8,
   },
   capabilitiesHeader: {
-    fontSize: 9.5,
+    fontSize: 11,
     fontWeight: '800',
     color: '#10B981',
     textTransform: 'uppercase',
@@ -978,16 +978,16 @@ const styles = StyleSheet.create({
   },
   capBullet: {
     color: '#10B981',
-    fontSize: 10.5,
+    fontSize: 11,
     marginTop: 1,
   },
   capText: {
-    fontSize: 11,
-    lineHeight: 15.5,
+    fontSize: 12,
+    lineHeight: 16,
     flex: 1,
   },
   proTipBox: {
-    borderRadius: 9,
+    borderRadius: 10,
     borderWidth: 1,
     paddingHorizontal: 10,
     paddingVertical: 7,
@@ -996,8 +996,8 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   proTipText: {
-    fontSize: 11,
-    lineHeight: 15.5,
+    fontSize: 12,
+    lineHeight: 16,
     flex: 1,
   },
   progressDotsRow: {
@@ -1070,7 +1070,7 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: 10,
     paddingHorizontal: 16,
-    borderRadius: 25,
+    borderRadius: 24,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.25)',
     shadowColor: '#10B981',

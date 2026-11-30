@@ -697,7 +697,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginVertical: 8,
   },
   inputLabel: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
     color: colors.inkSoft,
     marginBottom: 4,
@@ -762,7 +762,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: colors.primaryText,
   },
   unitChipSub: {
-    fontSize: 10,
+    fontSize: 11,
     color: colors.inkSoft,
     marginTop: 1,
   },
@@ -794,7 +794,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     gap: 8,
   },
   clauseBullet: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: colors.primary,
   },
@@ -854,7 +854,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     backgroundColor: isDark ? 'rgba(16, 185, 129, 0.15)' : '#ECFDF5',
   },
   scopeBtnText: {
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: '500',
     color: colors.inkSoft,
   },

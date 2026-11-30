@@ -329,7 +329,7 @@ export const Tenant360DetailScreen: React.FC<Tenant360DetailScreenProps> = ({
           {/* Uploaded / Requested KYC Documents */}
           {tenant?.kycDocuments && tenant.kycDocuments.length > 0 && (
             <View style={{ marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: '#F1F5F9' }}>
-              <Text style={{ fontSize: 11, fontWeight: '700', color: '#64748B', marginBottom: 6 }}>
+              <Text style={{ fontSize: 12, fontWeight: '700', color: '#64748B', marginBottom: 6 }}>
                 UPLOADED ID PROOFS ({tenant.kycDocuments.length})
               </Text>
               {tenant.kycDocuments.map((doc, idx) => (
@@ -340,7 +340,7 @@ export const Tenant360DetailScreen: React.FC<Tenant360DetailScreenProps> = ({
                       {doc.title}
                     </Text>
                   </View>
-                  <Text style={{ fontSize: 11, color: doc.verified ? '#059669' : '#F59E0B', fontWeight: '600' }}>
+                  <Text style={{ fontSize: 12, color: doc.verified ? '#059669' : '#F59E0B', fontWeight: '600' }}>
                     {doc.verified ? 'Verified ✓' : 'Pending Review'}
                   </Text>
                 </View>
@@ -357,11 +357,11 @@ export const Tenant360DetailScreen: React.FC<Tenant360DetailScreenProps> = ({
             </Text>
             {pendingTenancyRequest ? (
               <View style={{ backgroundColor: '#FEF3C7', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 4 }}>
-                <Text style={{ fontSize: 11, color: '#B45309', fontWeight: '700' }}>PENDING ACCEPTANCE</Text>
+                <Text style={{ fontSize: 12, color: '#B45309', fontWeight: '700' }}>PENDING ACCEPTANCE</Text>
               </View>
             ) : tenantAgreement?.status === 'active' && tenantAgreement?.depositStatus === 'paid' ? (
               <View style={{ backgroundColor: '#DCFCE7', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 4 }}>
-                <Text style={{ fontSize: 11, color: '#15803D', fontWeight: '700' }}>ACTIVE LEASE</Text>
+                <Text style={{ fontSize: 12, color: '#15803D', fontWeight: '700' }}>ACTIVE LEASE</Text>
               </View>
             ) : null}
           </View>
@@ -458,7 +458,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: colors.navy,
   },
   headerSub: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
   },
   verifiedBadge: {
@@ -468,7 +468,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 6,
   },
   verifiedBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: '#059669',
   },
@@ -540,7 +540,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginTop: 2,
   },
   tenantPhone: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkMuted,
     marginTop: 1,
   },
@@ -562,7 +562,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     backgroundColor: isDark ? colors.surfaceSunken : '#F8FAFC',
   },
   actionBtnText: {
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: '600',
     color: '#059669',
   },
@@ -576,7 +576,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     justifyContent: 'space-between',
   },
   finLabel: {
-    fontSize: 9,
+    fontSize: 11,
     fontWeight: '700',
     color: colors.inkSoft,
   },
@@ -608,7 +608,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: '#991B1B',
   },
   emergencySub: {
-    fontSize: 11.5,
+    fontSize: 12,
     color: '#B91C1C',
     marginTop: 2,
   },
@@ -624,7 +624,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     paddingVertical: 5,
   },
   emergencyCallText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#DC2626',
   },
@@ -646,7 +646,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: colors.navy,
   },
   kycSub: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
   },
   leaseDetailRow: {
@@ -679,7 +679,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: colors.navy,
   },
   tckMeta: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
     marginTop: 1,
   },
@@ -690,7 +690,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 4,
   },
   statusBadgeTextGreen: {
-    fontSize: 9,
+    fontSize: 11,
     fontWeight: '700',
     color: '#059669',
   },
@@ -701,7 +701,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 4,
   },
   statusBadgeTextAmber: {
-    fontSize: 9,
+    fontSize: 11,
     fontWeight: '700',
     color: '#D97706',
   },

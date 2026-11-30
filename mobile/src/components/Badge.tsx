@@ -51,15 +51,15 @@ export const Badge: React.FC<BadgeProps> = ({ label, variant = 'green' }) => {
 
 const styles = StyleSheet.create({
   badge: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
     borderRadius: 6,
     alignSelf: 'flex-start',
     maxWidth: '100%',
   },
   text: {
-    fontSize: 8.5,
+    fontSize: 12,
     fontWeight: '800',
-    letterSpacing: 0.5,
+    letterSpacing: 0.4,
   },
 });

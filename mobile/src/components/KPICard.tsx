@@ -64,25 +64,25 @@ export const KPICard: React.FC<KPICardProps> = ({
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: 12,
+    borderRadius: 14,
     padding: 14,
     borderWidth: 1,
     flex: 1,
     minWidth: 0,
   },
   label: {
-    fontSize: 9.5,
+    fontSize: 12,
     fontWeight: '700',
     letterSpacing: 0.5,
   },
   value: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: '800',
     marginTop: 4,
     letterSpacing: -0.3,
   },
   subtext: {
-    fontSize: 10,
+    fontSize: 12,
     marginTop: 4,
   },
 });

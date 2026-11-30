@@ -489,7 +489,7 @@ export const TenantDashboardScreen: React.FC<TenantDashboardScreenProps> = ({
       >
         {/* Top Utility Strip: Currency Switcher + Unit Context */}
         <TourTarget id="tenant-topbar-actions" style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-          <Text style={{ fontSize: 11, fontWeight: '700', color: colors.inkSoft, textTransform: 'uppercase', letterSpacing: 0.5 }}>
+          <Text style={{ fontSize: 12, fontWeight: '700', color: colors.inkSoft, textTransform: 'uppercase', letterSpacing: 0.5 }}>
             {activeProperty?.name ? `${activeProperty.name} • Unit ${activeUnit?.unitNumber || currentTenant.unit}` : 'Resident Workspace'}
           </Text>
           <TouchableOpacity
@@ -520,7 +520,7 @@ export const TenantDashboardScreen: React.FC<TenantDashboardScreenProps> = ({
               <Text style={{ fontSize: 13, fontWeight: '700', color: '#1E40AF' }}>
                 Read-Only Preserved Tenancy Archive
               </Text>
-              <Text style={{ fontSize: 11.5, color: '#1E3A8A', marginTop: 2, lineHeight: 16 }}>
+              <Text style={{ fontSize: 12, color: '#1E3A8A', marginTop: 2, lineHeight: 16 }}>
                 Your landlord's account was retired or unmanaged. Your signed lease and payment ledger remain securely archived below.
               </Text>
             </View>
@@ -970,7 +970,7 @@ export const TenantDashboardScreen: React.FC<TenantDashboardScreenProps> = ({
                       borderColor: colors.line,
                     }}
                   >
-                    <Text style={{ fontSize: 11, fontWeight: '700', color: colors.inkSoft }}>{cards.length}</Text>
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: colors.inkSoft }}>{cards.length}</Text>
                   </View>
                 )}
               </View>
@@ -1161,7 +1161,7 @@ export const TenantDashboardScreen: React.FC<TenantDashboardScreenProps> = ({
                         onPress={() => acknowledgeAnnouncement(a.id, user?.id || currentTenant.id)}
                         activeOpacity={0.85}
                       >
-                        <Text style={{ fontSize: 11, fontWeight: '700', color: '#FFFFFF' }}>Acknowledge</Text>
+                        <Text style={{ fontSize: 12, fontWeight: '700', color: '#FFFFFF' }}>Acknowledge</Text>
                       </TouchableOpacity>
                     </View>
                     <Text style={{ fontSize: 12.5, color: colors.inkSoft, lineHeight: 18 }}>{a.body}</Text>
@@ -1640,7 +1640,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     headerSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     headerActions: {
@@ -1657,7 +1657,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     currencyPillText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
       color: colors.navy,
     },
@@ -1680,7 +1680,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     notifBadgeText: {
       color: '#FFFFFF',
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
     },
     roleBadge: {
@@ -1693,7 +1693,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     roleBadgeText: {
       color: isDark ? '#60A5FA' : '#2563EB',
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       letterSpacing: 0.5,
     },
@@ -1767,7 +1767,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#059669',
       paddingHorizontal: 13,
       paddingVertical: 7,
-      borderRadius: 7,
+      borderRadius: 8,
       flexDirection: 'row',
       alignItems: 'center',
     },
@@ -1796,7 +1796,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 4,
     },
     cashBannerTagText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
       color: isDark ? '#FBBF24' : '#B45309',
     },
@@ -1807,7 +1807,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 4,
     },
     cashBannerMeta: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       lineHeight: 16,
       marginBottom: 10,
@@ -1863,7 +1863,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 4,
     },
     emergencyTitle: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '800',
       color: '#EF4444',
       letterSpacing: 0.5,
@@ -1885,7 +1885,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     ackBtnText: {
       color: '#FFFFFF',
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
     },
     inviteCard: {
@@ -1918,11 +1918,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? 'rgba(217, 119, 6, 0.2)' : '#FEF3C7',
       paddingHorizontal: 8,
       paddingVertical: 3,
-      borderRadius: 5,
+      borderRadius: 6,
       flexShrink: 0,
     },
     inviteBadgeAmberText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       color: isDark ? '#FBBF24' : '#B45309',
     },
@@ -1949,7 +1949,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 10,
     },
     inviteNoteText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.ink,
       fontStyle: 'italic',
       lineHeight: 16,
@@ -2003,7 +2003,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     declineCleanBtnText: {
       color: isDark ? '#F87171' : '#DC2626',
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
     },
     // Hero Rent Status Card
@@ -2041,7 +2041,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 12,
     },
     heroPillText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
     },
     heroAmount: {
@@ -2102,7 +2102,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 3,
     },
     statDelta: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.inkSoft,
       marginTop: 4,
@@ -2137,7 +2137,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     activePillText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       color: isDark ? '#34D399' : '#15803D',
     },
@@ -2155,7 +2155,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     metaLabel: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.inkSoft,
     },
     metaVal: {
@@ -2165,7 +2165,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 2,
     },
     metaRowLabel: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     metaRowVal: {
@@ -2203,7 +2203,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'space-between',
     },
     billingLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: colors.inkSoft,
       letterSpacing: 0.8,
@@ -2215,7 +2215,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginVertical: 2,
     },
     billingDueDate: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     payNowBtn: {
@@ -2258,7 +2258,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 6,
     },
     gridLabel: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '600',
       color: colors.ink,
       textAlign: 'center',
@@ -2313,12 +2313,12 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 4,
     },
     ticketBadgeText: {
-      fontSize: 9,
+      fontSize: 11,
       fontWeight: '700',
       color: isDark ? '#FBBF24' : '#B45309',
     },
     ticketSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 4,
     },
@@ -2343,7 +2343,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 4,
     },
     badgeSettledText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: isDark ? '#34D399' : '#15803D',
     },
@@ -2388,7 +2388,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 12,
     },
     profileBoxTitle: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       color: isDark ? '#2DD4BF' : '#0D9488',
       letterSpacing: 0.5,
@@ -2400,7 +2400,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 4,
     },
     tipText: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       textAlign: 'center',
       lineHeight: 16,
@@ -2436,7 +2436,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     modalSub: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -2463,7 +2463,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: '#0D9488',
     },
     galleryPillText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -2498,7 +2498,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     galleryHeroTag: {
       backgroundColor: '#0D9488',
       color: '#FFFFFF',
-      fontSize: 9,
+      fontSize: 11,
       fontWeight: '800',
       paddingHorizontal: 6,
       paddingVertical: 2,
@@ -2506,7 +2506,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     galleryHeroTitle: {
       color: '#FFFFFF',
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       flex: 1,
     },
@@ -2519,7 +2519,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 12,
     },
     specBoxTitle: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       color: colors.inkSoft,
       letterSpacing: 0.5,
@@ -2531,11 +2531,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 3,
     },
     specKey: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     specVal: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.navy,
     },
     specValBold: {
@@ -2552,13 +2552,13 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 12,
     },
     landlordNoteTitle: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: isDark ? '#FBBF24' : '#92400E',
       marginBottom: 2,
     },
     landlordNoteBody: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: isDark ? '#FDE68A' : '#78350F',
       fontStyle: 'italic',
     },
@@ -2578,7 +2578,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: isDark ? '#2DD4BF' : '#0F766E',
     },
     docInfoSub: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -2588,11 +2588,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#0D9488',
       paddingHorizontal: 12,
       paddingVertical: 7,
-      borderRadius: 7,
+      borderRadius: 8,
     },
     docDownloadBtnText: {
       color: '#FFFFFF',
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
     },
     modalActionRow: {
@@ -2678,7 +2678,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     deductionNotes: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.inkSoft,
     },
     deductionAmount: {
@@ -2705,7 +2705,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? 'rgba(13, 148, 136, 0.2)' : '#CCFBF1',
     },
     payoutText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -2753,7 +2753,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     tenancyHeroBadge: {
       color: '#FFFFFF',
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
     },
     detailRow: {
@@ -2785,7 +2785,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: colors.line,
     },
     amenityBadgeText: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.ink,
       fontWeight: '600',
     },

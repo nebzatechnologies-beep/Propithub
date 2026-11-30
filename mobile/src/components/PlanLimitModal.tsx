@@ -333,7 +333,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
     marginBottom: 6,
   },
   gaugeLabel: {
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: '600',
     color: colors.inkSoft,
     textTransform: 'uppercase',
@@ -367,9 +367,9 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
     backgroundColor: colors.amber,
   },
   gaugeDesc: {
-    fontSize: 11.5,
+    fontSize: 12,
     color: colors.inkSoft,
-    lineHeight: 15,
+    lineHeight: 16,
   },
   benefitsBox: {
     backgroundColor: isDark ? 'rgba(16, 185, 129, 0.12)' : '#F0FDF4',

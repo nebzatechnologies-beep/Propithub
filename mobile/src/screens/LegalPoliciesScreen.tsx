@@ -177,7 +177,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     letterSpacing: -0.3,
   },
   headerSub: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
     marginTop: 1,
     fontWeight: '500',
@@ -189,7 +189,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 8,
   },
   legalBadgeText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#15803D',
     letterSpacing: 0.2,
@@ -215,7 +215,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     paddingVertical: 8,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 9,
+    borderRadius: 10,
   },
   tabButtonActive: {
     backgroundColor: colors.surface,
@@ -223,7 +223,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderColor: colors.line,
   },
   tabText: {
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: '500',
     color: colors.inkSoft,
   },
@@ -245,7 +245,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: colors.navy,
   },
   updatedDate: {
-    fontSize: 11.5,
+    fontSize: 12,
     color: colors.inkMuted,
     marginTop: 2,
     marginBottom: 16,

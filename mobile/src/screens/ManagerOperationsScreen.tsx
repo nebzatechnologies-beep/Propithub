@@ -440,7 +440,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 10,
     },
     trialBannerText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: isDark ? '#FDE68A' : '#B45309',
     },
@@ -459,7 +459,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingHorizontal: 10,
     },
     kpiLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       letterSpacing: 0.4,
@@ -516,7 +516,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     needSub: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -524,11 +524,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#10B981',
       paddingHorizontal: 10,
       paddingVertical: 6,
-      borderRadius: 7,
+      borderRadius: 8,
     },
     needBtnText: {
       color: '#FFFFFF',
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
     },
     ackedPill: {
@@ -541,7 +541,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: 'rgba(16, 185, 129, 0.14)',
     },
     ackedPillText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: '#10B981',
     },
@@ -590,7 +590,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? '#1E293B' : '#F1F5F9',
     },
     priorityPillText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
     },
     ticketIssueText: {
@@ -611,7 +611,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     gridLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       letterSpacing: 0.3,

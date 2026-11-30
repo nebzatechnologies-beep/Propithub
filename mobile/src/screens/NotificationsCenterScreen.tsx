@@ -407,7 +407,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     headerSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     markAllBtn: {
@@ -417,7 +417,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     markAllBtnText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.navy,
     },
@@ -447,7 +447,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: '#10B981',
     },
     filterPillText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -522,7 +522,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       lineHeight: 16,
     },
     notifTime: {
-      fontSize: 10,
+      fontSize: 11,
       color: colors.inkMuted,
       marginTop: 4,
     },
@@ -543,7 +543,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     confirmClaimBtnText: {
       color: '#FFFFFF',
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
     },
     declineClaimBtn: {
@@ -558,7 +558,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     declineClaimBtnText: {
       color: '#DC2626',
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
     },
     modalOverlay: {

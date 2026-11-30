@@ -552,7 +552,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: colors.navy,
   },
   headerSub: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
   },
   scroll: {
@@ -593,7 +593,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 6,
   },
   dateBadgeText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#D97706',
   },
@@ -610,7 +610,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     flex: 1,
   },
   statLabel: {
-    fontSize: 10,
+    fontSize: 11,
     color: colors.inkSoft,
     marginBottom: 2,
   },
@@ -661,7 +661,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginBottom: 10,
   },
   roomTag: {
-    fontSize: 9.5,
+    fontSize: 11,
     fontWeight: '700',
     color: colors.inkSoft,
     marginBottom: 2,
@@ -678,7 +678,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 4,
   },
   deductBadgeText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#DC2626',
   },
@@ -735,7 +735,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginTop: 6,
   },
   damageLabel: {
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: '600',
     color: '#991B1B',
   },
@@ -753,7 +753,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     textAlign: 'right',
   },
   notesText: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
     marginTop: 6,
   },
@@ -858,7 +858,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderColor: '#059669',
   },
   roomPillText: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
     fontWeight: '500',
   },

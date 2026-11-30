@@ -256,13 +256,13 @@ export const OwnerMaintenanceDispatchScreen: React.FC<OwnerMaintenanceDispatchSc
               <Text style={{ fontSize: 18, fontWeight: '800', color: '#EF4444' }}>
                 {tickets.filter((t) => t.status !== 'resolved' && t.status !== 'closed').length}
               </Text>
-              <Text style={{ fontSize: 11, fontWeight: '700', color: colors.inkSoft, letterSpacing: 0.5, marginTop: 3 }}>OPENED</Text>
+              <Text style={{ fontSize: 12, fontWeight: '700', color: colors.inkSoft, letterSpacing: 0.5, marginTop: 3 }}>OPENED</Text>
             </View>
             <View style={{ flex: 1, backgroundColor: colors.surface, borderColor: colors.line, borderWidth: 1, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 10, alignItems: 'center' }}>
               <Text style={{ fontSize: 18, fontWeight: '800', color: '#059669' }}>
                 {tickets.filter((t) => t.status === 'resolved' || t.status === 'closed').length}
               </Text>
-              <Text style={{ fontSize: 11, fontWeight: '700', color: colors.inkSoft, letterSpacing: 0.5, marginTop: 3 }}>RESOLVED</Text>
+              <Text style={{ fontSize: 12, fontWeight: '700', color: colors.inkSoft, letterSpacing: 0.5, marginTop: 3 }}>RESOLVED</Text>
             </View>
           </View>
 
@@ -442,7 +442,7 @@ export const OwnerMaintenanceDispatchScreen: React.FC<OwnerMaintenanceDispatchSc
                         activeOpacity={0.8}
                       >
                         <Feather name="key" size={12} color="#2563EB" />
-                        <Text style={{ fontSize: 11, fontWeight: '700', color: '#2563EB' }}>Credentials</Text>
+                        <Text style={{ fontSize: 12, fontWeight: '700', color: '#2563EB' }}>Credentials</Text>
                       </TouchableOpacity>
                       <View style={styles.onlineBadge}>
                         <Text style={styles.onlineBadgeText}>{(st.status || 'Active').toUpperCase()}</Text>
@@ -774,7 +774,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginBottom: 6,
   },
   orderNumber: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#64748B',
     letterSpacing: 0.5,
@@ -786,7 +786,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 6,
   },
   priorityBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: '#D97706',
   },
@@ -797,7 +797,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 6,
   },
   priorityBadgeTextHigh: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: '#DC2626',
   },
@@ -812,7 +812,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginTop: 2,
   },
   slotDetail: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#059669',
     marginTop: 4,
     fontWeight: '600',
@@ -828,7 +828,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     alignItems: 'center',
   },
   assignLabel: {
-    fontSize: 9,
+    fontSize: 11,
     fontWeight: '700',
     color: '#64748B',
   },
@@ -845,7 +845,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 6,
   },
   statusPillText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: '#475569',
   },
@@ -856,7 +856,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 6,
   },
   resolvedBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: '#059669',
   },
@@ -874,7 +874,7 @@ const createStyles = (colors: any, isDark: boolean) =>
   },
   dispatchTechBtnText: {
     color: '#FFFFFF',
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
   },
   resolveBtn: {
@@ -886,7 +886,7 @@ const createStyles = (colors: any, isDark: boolean) =>
   },
   resolveBtnText: {
     color: '#FFFFFF',
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
   },
   techCard: {
@@ -922,7 +922,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: '#0F172A',
   },
   techRole: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#64748B',
   },
   ratingBadge: {
@@ -935,7 +935,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 6,
   },
   ratingText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#92400E',
   },
@@ -949,7 +949,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderTopColor: '#F1F5F9',
   },
   techStats: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#64748B',
   },
   onlineBadge: {
@@ -959,7 +959,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 4,
   },
   onlineBadgeText: {
-    fontSize: 9,
+    fontSize: 11,
     fontWeight: '700',
     color: '#059669',
   },
@@ -977,11 +977,11 @@ const createStyles = (colors: any, isDark: boolean) =>
   },
   fabButtonText: {
     color: '#FFFFFF',
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: '700',
   },
   costSubText: {
-    fontSize: 10.5,
+    fontSize: 11,
     color: '#059669',
     fontWeight: '600',
     marginTop: 2,
@@ -1016,7 +1016,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: '#0F172A',
   },
   onboardBannerSub: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#64748B',
     marginTop: 1,
   },
@@ -1036,7 +1036,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     flex: 1,
   },
   compStatLabel: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#64748B',
     marginBottom: 2,
   },
@@ -1057,7 +1057,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 6,
   },
   paidBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '800',
     color: '#15803D',
   },
@@ -1068,7 +1068,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 6,
   },
   pendingPayoutBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '800',
     color: '#DC2626',
   },
@@ -1082,7 +1082,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     backgroundColor: '#10B981',
     paddingVertical: 8,
     paddingHorizontal: 12,
-    borderRadius: 7,
+    borderRadius: 8,
     flexDirection: 'row',
     alignItems: 'center',
   },
@@ -1117,7 +1117,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: colors.navy,
   },
   modalSubtitle: {
-    fontSize: 11.5,
+    fontSize: 12,
     color: colors.inkSoft,
     marginTop: 2,
   },
@@ -1166,7 +1166,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: '#059669',
   },
   techSelectPillRole: {
-    fontSize: 10,
+    fontSize: 11,
     color: colors.inkSoft,
   },
   payerToggleRow: {
@@ -1188,7 +1188,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderColor: '#10B981',
   },
   payerBtnText: {
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: '500',
     color: colors.inkSoft,
   },
@@ -1215,7 +1215,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderColor: '#10B981',
   },
   rolePillText: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
       fontWeight: '500',
     },
@@ -1250,7 +1250,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: colors.navy,
   },
   credSub: {
-    fontSize: 11.5,
+    fontSize: 12,
     color: colors.inkSoft,
     marginBottom: 10,
   },
@@ -1277,7 +1277,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginBottom: 12,
   },
   payoutDetailLabel: {
-    fontSize: 11.5,
+    fontSize: 12,
     color: colors.inkSoft,
   },
   payoutDetailVal: {

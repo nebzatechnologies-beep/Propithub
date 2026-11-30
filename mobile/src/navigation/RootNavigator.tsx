@@ -1148,7 +1148,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  devDismissText: { color: '#D1FAE5', fontSize: 10, fontWeight: '700', lineHeight: 12 },
+  devDismissText: { color: '#D1FAE5', fontSize: 11, fontWeight: '700', lineHeight: 14 },
   devShowBtn: {
     position: 'absolute',
     bottom: 72,
@@ -1203,7 +1203,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#ECFDF5',
   },
   tabLabel: {
-    fontSize: 10.5,
+    fontSize: 11,
     color: '#94A3B8',
     fontWeight: '600',
     marginTop: 2,
@@ -1277,7 +1277,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   profileLogoutBtnText: {
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: '700',
   },
   profileCardLeft: { flexDirection: 'row', alignItems: 'center' },
@@ -1294,7 +1294,7 @@ const styles = StyleSheet.create({
   avatarText: { fontSize: 16, fontWeight: '800', color: '#059669' },
   profileInfo: { flex: 1, marginLeft: 12 },
   profileName: { fontSize: 15, fontWeight: '700', color: '#0F172A' },
-  profileEmail: { fontSize: 11.5, color: '#64748B', marginTop: 1 },
+  profileEmail: { fontSize: 12, color: '#64748B', marginTop: 1 },
   badgesRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1310,7 +1310,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
   },
-  roleBadgeText: { fontSize: 10.5, fontWeight: '700' },
+  roleBadgeText: { fontSize: 11, fontWeight: '700' },
   onlineBadge: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1322,7 +1322,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   liveDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#10B981' },
-  liveText: { fontSize: 10, fontWeight: '700' },
+  liveText: { fontSize: 11, fontWeight: '700' },
 
   // Profile action buttons
   profileActions: {
@@ -1345,7 +1345,7 @@ const styles = StyleSheet.create({
   // Section label
   moreSectionLabel: { marginBottom: 8, paddingHorizontal: 2 },
   moreSectionLabelText: {
-    fontSize: 10.5,
+    fontSize: 11,
     fontWeight: '800',
     letterSpacing: 0.8,
   },
@@ -1381,10 +1381,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   gridMenuLabel: {
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: '600',
     textAlign: 'center',
-    lineHeight: 14,
+    lineHeight: 16,
   },
 
   // Role switcher
@@ -1428,7 +1428,7 @@ const styles = StyleSheet.create({
   },
   devModalTitle: { fontSize: 16, fontWeight: '700', color: '#0F172A' },
   devSectionTitle: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#475569',
     letterSpacing: 0.5,

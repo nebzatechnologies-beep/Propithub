@@ -1481,7 +1481,7 @@ export const ManagerLeaseDocumentsScreen: React.FC<ManagerLeaseDocumentsScreenPr
                       <Text style={{ fontSize: 13, fontWeight: '700', color: colors.navy }} numberOfLines={1}>
                         {docName}
                       </Text>
-                      <Text style={{ fontSize: 11, color: colors.inkSoft, marginTop: 1 }}>
+                      <Text style={{ fontSize: 12, color: colors.inkSoft, marginTop: 1 }}>
                         {docUrl ? 'Resident uploaded signed agreement' : 'Lease agreement on file'}
                       </Text>
                     </View>
@@ -1549,7 +1549,7 @@ export const ManagerLeaseDocumentsScreen: React.FC<ManagerLeaseDocumentsScreenPr
                       marginBottom: 12,
                     }}
                   >
-                    <Text style={{ fontSize: 11.5, fontWeight: '700', color: '#065F46', marginBottom: 4 }}>
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: '#065F46', marginBottom: 4 }}>
                       ✓ Resident Digital Signature Verified
                     </Text>
                     {isSigImage ? (
@@ -1595,7 +1595,7 @@ export const ManagerLeaseDocumentsScreen: React.FC<ManagerLeaseDocumentsScreenPr
                     >
                       <View style={{ flex: 1, marginRight: 8 }}>
                         <Text style={{ fontSize: 12, fontWeight: '600', color: colors.navy }}>{proof.name || 'ID Document'}</Text>
-                        <Text style={{ fontSize: 10.5, color: colors.inkSoft }}>{proof.fileName || 'Document on record'}</Text>
+                        <Text style={{ fontSize: 11, color: colors.inkSoft }}>{proof.fileName || 'Document on record'}</Text>
                       </View>
                       {Boolean(proof.fileUrl) && (
                         <TouchableOpacity
@@ -1944,7 +1944,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#10B981',
     },
     subTabPillText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -1994,7 +1994,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     issueLeaseBtnText: {
       color: '#FFFFFF',
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
     },
     filterPillsRow: {
@@ -2015,7 +2015,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: '#10B981',
     },
     filterPillText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -2066,7 +2066,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     cardSubText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -2076,7 +2076,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 999,
     },
     statusPillText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
     },
     gridRow: {
@@ -2091,7 +2091,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     gridLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       letterSpacing: 0.3,
@@ -2109,7 +2109,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 2,
     },
     gridSub: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -2124,7 +2124,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     footerBtn: {
       flex: 1,
       paddingVertical: 6,
-      borderRadius: 7,
+      borderRadius: 8,
       backgroundColor: isDark ? '#1E293B' : '#F8FAFC',
       borderWidth: 1,
       borderColor: colors.line,
@@ -2132,20 +2132,20 @@ const createStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'center',
     },
     footerBtnText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.navy,
     },
     footerBtnPrimary: {
       flex: 1,
       paddingVertical: 6,
-      borderRadius: 7,
+      borderRadius: 8,
       backgroundColor: '#10B981',
       alignItems: 'center',
       justifyContent: 'center',
     },
     footerBtnPrimaryText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: '#FFFFFF',
     },
@@ -2203,7 +2203,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 12,
     },
     inputLabel: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.inkSoft,
       marginBottom: 5,
@@ -2220,7 +2220,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     primaryBtn: {
       backgroundColor: '#10B981',
-      borderRadius: 9,
+      borderRadius: 10,
       paddingVertical: 11,
       alignItems: 'center',
       justifyContent: 'center',
@@ -2238,7 +2238,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       gap: 6,
       borderWidth: 1,
       borderColor: colors.line,
-      borderRadius: 9,
+      borderRadius: 10,
       paddingVertical: 10,
       marginTop: 8,
       backgroundColor: isDark ? '#1E293B' : '#F8FAFC',
@@ -2255,7 +2255,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       gap: 6,
       borderWidth: 1,
       borderColor: '#FCA5A5',
-      borderRadius: 9,
+      borderRadius: 10,
       paddingVertical: 10,
       marginTop: 8,
     },

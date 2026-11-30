@@ -930,7 +930,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   badgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '800',
     letterSpacing: 0.8,
     textTransform: 'uppercase',
@@ -1011,7 +1011,7 @@ const styles = StyleSheet.create({
   },
   detailMonospaceValue: {
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
-    fontSize: 11.5,
+    fontSize: 12,
     letterSpacing: 0.2,
   },
   footerNoteBox: {
