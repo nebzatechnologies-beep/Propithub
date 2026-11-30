@@ -2824,9 +2824,9 @@ const createStyles = (colors: any, isDark: boolean) =>
       overflow: 'hidden',
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.08,
+      shadowOpacity: 0,
       shadowRadius: 10,
-      elevation: 4,
+      elevation: 0,
     },
     dropdownItem: {
       flexDirection: 'row',

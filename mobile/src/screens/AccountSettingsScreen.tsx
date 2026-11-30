@@ -20,7 +20,11 @@ import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 
 import { Ionicons, Feather } from '@expo/vector-icons';
 import { ScreenStatusBar } from '../components/ScreenStatusBar';
 import { PropithubLogo, PropithubIcon } from '../components/PropithubLogo';
+import Constants from 'expo-constants';
 import { UserRole } from '../types';
+
+// Bump when the look of the app changes, so testers can tell which build they are on.
+const APP_UI_BUILD = 'flat-cards-1';
 import { useMobileAuth } from '../context/MobileAuthContext';
 import { useMobileAppData } from '../context/MobileAppDataContext';
 import { useMobileCurrency } from '../context/MobileCurrencyContext';
@@ -299,7 +303,12 @@ export const AccountSettingsScreen: React.FC<AccountSettingsProps> = ({
           >
             <PropithubIcon size={18} />
           </View>
-          <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>Settings</Text>
+          <View>
+            <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>Settings</Text>
+            <Text style={{ fontSize: 11, color: colors.inkSoft, marginTop: 1 }}>
+              {`Version ${Constants.expoConfig?.version ?? ''} · UI build ${APP_UI_BUILD}`}
+            </Text>
+          </View>
         </View>
         <TouchableOpacity
           onPress={onSignOut || logout}
@@ -1408,9 +1417,9 @@ const createStyles = (colors: any, isDark: boolean) =>
     padding: 22,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
+    shadowOpacity: 0,
     shadowRadius: 12,
-    elevation: 4,
+    elevation: 0,
   },
   modalTitle: {
     fontSize: 18,

@@ -2333,9 +2333,9 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
               borderColor: colors.line,
               shadowColor: '#000',
               shadowOffset: { width: 0, height: 4 },
-              shadowOpacity: 0.15,
+              shadowOpacity: 0,
               shadowRadius: 12,
-              elevation: 8,
+              elevation: 6,
             }}
           >
             {/* Header */}

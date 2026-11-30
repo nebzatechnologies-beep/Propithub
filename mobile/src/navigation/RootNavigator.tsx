@@ -1172,9 +1172,9 @@ const styles = StyleSheet.create({
     borderTopColor: 'rgba(0, 0, 0, 0.05)',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: -3 },
-    shadowOpacity: 0.03,
+    shadowOpacity: 0,
     shadowRadius: 6,
-    elevation: 4,
+    elevation: 0,
   },
   tabBar: {
     flexDirection: 'row',

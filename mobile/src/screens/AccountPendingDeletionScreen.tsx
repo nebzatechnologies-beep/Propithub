@@ -213,9 +213,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
+    shadowOpacity: 0,
     shadowRadius: 12,
-    elevation: 3,
+    elevation: 0,
   },
   iconWrap: {
     width: 64,
@@ -286,9 +286,9 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     shadowColor: '#10B981',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
+    shadowOpacity: 0.1,
     shadowRadius: 4,
-    elevation: 2,
+    elevation: 0,
   },
   restoreBtnText: {
     color: '#FFFFFF',

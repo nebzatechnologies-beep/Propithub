@@ -338,7 +338,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
           shadowRadius: 4,
         },
         android: {
-          elevation: 3,
+          elevation: 0,
         },
       }),
     },

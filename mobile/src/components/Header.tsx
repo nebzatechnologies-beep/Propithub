@@ -117,9 +117,9 @@ const styles = StyleSheet.create({
     borderBottomColor: 'rgba(0,0,0,0.04)',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.03,
+    shadowOpacity: 0,
     shadowRadius: 8,
-    elevation: 2,
+    elevation: 0,
     zIndex: 10,
   },
   brandRow: {
@@ -180,9 +180,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     shadowColor: '#059669',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
+    shadowOpacity: 0.1,
     shadowRadius: 4,
-    elevation: 3,
+    elevation: 0,
   },
   avatarText: {
     color: '#FFFFFF',

@@ -910,11 +910,11 @@ const styles = StyleSheet.create({
       ios: {
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 16 },
-        shadowOpacity: 0.28,
+        shadowOpacity: 0.1,
         shadowRadius: 28,
       },
       android: {
-        elevation: 16,
+        elevation: 6,
       },
       web: {
         boxShadow:
@@ -1056,11 +1056,11 @@ const styles = StyleSheet.create({
       ios: {
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.16,
+        shadowOpacity: 0,
         shadowRadius: 8,
       },
       android: {
-        elevation: 3,
+        elevation: 0,
       },
     }),
   },

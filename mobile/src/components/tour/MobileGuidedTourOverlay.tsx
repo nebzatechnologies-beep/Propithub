@@ -799,15 +799,15 @@ const styles = StyleSheet.create({
     ...Platform.select({
       ios: {
         shadowOffset: { width: 0, height: 14 },
-        shadowOpacity: 0.42,
+        shadowOpacity: 0.1,
         shadowRadius: 22,
       },
       android: {
-        elevation: 20,
+        elevation: 6,
       },
       default: {
         shadowOffset: { width: 0, height: 14 },
-        shadowOpacity: 0.42,
+        shadowOpacity: 0.1,
         shadowRadius: 22,
       },
     }),
@@ -1049,9 +1049,9 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     shadowColor: '#10B981',
     shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.35,
+    shadowOpacity: 0.1,
     shadowRadius: 8,
-    elevation: 4,
+    elevation: 0,
   },
   nextBtnText: {
     color: '#FFFFFF',
@@ -1075,9 +1075,9 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255, 255, 255, 0.25)',
     shadowColor: '#10B981',
     shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.45,
+    shadowOpacity: 0.1,
     shadowRadius: 14,
-    elevation: 8,
+    elevation: 6,
   },
   minimizedPillText: {
     color: '#FFFFFF',
