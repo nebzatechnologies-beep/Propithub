@@ -2371,9 +2371,9 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       borderRadius: 999,
       shadowColor: '#059669',
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.15,
+      shadowOpacity: 0,
       shadowRadius: 4,
-      elevation: 2,
+      elevation: 0,
     },
     currentStageChipText: {
       color: '#FFFFFF',
@@ -2450,9 +2450,9 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       padding: 16,
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.04,
+      shadowOpacity: 0,
       shadowRadius: 8,
-      elevation: 2,
+      elevation: 0,
     },
     cardTitle: {
       fontSize: 15,
@@ -2546,7 +2546,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       borderRadius: 10,
       marginTop: 4,
       overflow: 'hidden',
-      elevation: 4,
+      elevation: 0,
     },
     dropdownGroupHeader: {
       backgroundColor: colors.surfaceSunken,

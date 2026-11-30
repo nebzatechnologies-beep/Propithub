@@ -1385,10 +1385,10 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingHorizontal: 13,
       paddingVertical: 9,
       borderRadius: 20,
-      elevation: 4,
+      elevation: 0,
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.2,
+      shadowOpacity: 0,
       shadowRadius: 4,
     },
     fabButtonText: {

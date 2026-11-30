@@ -2294,9 +2294,9 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                       borderRadius: 8,
                       shadowColor: '#059669',
                       shadowOffset: { width: 0, height: 2 },
-                      shadowOpacity: 0.15,
+                      shadowOpacity: 0,
                       shadowRadius: 3,
-                      elevation: 2,
+                      elevation: 0,
                     }}
                     onPress={() => {
                       setTemplateTitle('');
@@ -6701,9 +6701,9 @@ const createStyles = (colors: any, isDark: boolean) =>
       overflow: 'hidden',
       shadowColor: '#0F172A',
       shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.08,
+      shadowOpacity: 0,
       shadowRadius: 10,
-      elevation: 4,
+      elevation: 0,
     },
     dropdownMenuItem: {
       flexDirection: 'row',
@@ -6757,10 +6757,10 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: colors.surface,
       borderWidth: 1,
       borderColor: colors.line,
-      elevation: 1,
+      elevation: 0,
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.05,
+      shadowOpacity: 0,
       shadowRadius: 2,
     },
     wizardStepItemPassed: {
