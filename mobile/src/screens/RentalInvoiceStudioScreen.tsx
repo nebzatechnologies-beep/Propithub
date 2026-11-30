@@ -268,7 +268,7 @@ export const RentalInvoiceStudioScreen: React.FC<{
             <Text style={styles.headerTitle}>
               {invoiceType === 'deposit' ? 'Security Deposit Studio' : 'Rental Invoice Studio'}
             </Text>
-            <Text style={{ fontSize: 11, color: colors.inkSoft }}>
+            <Text style={{ fontSize: 12, color: colors.inkSoft }}>
               {selectedProp?.name || 'Property Portfolio'} • {effectiveCurrency}
             </Text>
           </View>
@@ -876,7 +876,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     currChip: {
       paddingHorizontal: 7,
       paddingVertical: 3,
-      borderRadius: 5,
+      borderRadius: 6,
       borderWidth: 1,
       borderColor: colors.line,
       backgroundColor: colors.surface,
@@ -886,7 +886,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? 'rgba(16, 185, 129, 0.2)' : '#ECFDF5',
     },
     currChipText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -895,7 +895,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       fontWeight: '700',
     },
     inputLabel: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.inkSoft,
       marginTop: 8,
@@ -933,7 +933,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: '#059669',
     },
     unitChipSub: {
-      fontSize: 10,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -956,7 +956,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     residentSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -991,7 +991,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginLeft: 4,
     },
     unitsPill: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: '#D97706',
     },
@@ -1015,7 +1015,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderTopColor: isDark ? colors.line : '#FDE68A',
     },
     meterResultText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     meterResultTotal: {
@@ -1053,7 +1053,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     addItemBtnText: {
       color: '#FFFFFF',
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
     },
     totalBox: {
@@ -1068,12 +1068,12 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 10,
     },
     totalLabel: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '800',
       color: '#166534',
     },
     totalSub: {
-      fontSize: 10,
+      fontSize: 11,
       color: '#15803D',
       marginTop: 2,
     },
@@ -1132,7 +1132,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     voucherSubIssuer: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -1142,11 +1142,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 4,
     },
     voucherBadgeText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
     },
     voucherIdText: {
-      fontSize: 9.5,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 3,
       fontWeight: '600',
@@ -1162,7 +1162,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     voucherMetaLabel: {
-      fontSize: 9,
+      fontSize: 11,
       fontWeight: '800',
       color: colors.inkSoft,
       marginBottom: 2,
@@ -1173,7 +1173,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     voucherMetaSub: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -1192,7 +1192,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 6,
     },
     voucherTableHeadText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: colors.inkSoft,
     },
@@ -1205,12 +1205,12 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderTopColor: colors.line,
     },
     voucherItemDesc: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.navy,
       flex: 2,
     },
     voucherItemAmt: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
       color: colors.navy,
       textAlign: 'right',
@@ -1227,11 +1227,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 3,
     },
     voucherTotalLabel: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     voucherTotalVal: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.navy,
     },
@@ -1259,13 +1259,13 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: colors.line,
     },
     voucherTermsTitle: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: colors.inkSoft,
       marginBottom: 4,
     },
     voucherTermsText: {
-      fontSize: 9.5,
+      fontSize: 11,
       color: colors.inkSoft,
       lineHeight: 14,
     },

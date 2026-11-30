@@ -88,7 +88,7 @@ export const Header: React.FC<HeaderProps> = ({
           activeOpacity={0.7}
           accessibilityLabel="Notifications"
         >
-          <Feather name="bell" size={16} color={colors.inkSoft} />
+          <Feather name="bell" size={18} color={colors.inkSoft} />
           {unreadCount > 0 && <View style={styles.unreadDot} />}
         </TouchableOpacity>
 
@@ -150,13 +150,13 @@ const styles = StyleSheet.create({
   rightActions: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 7,
+    gap: 8,
     flexShrink: 0,
   },
   bellButton: {
-    width: 34,
-    height: 34,
-    borderRadius: 11,
+    width: 38,
+    height: 38,
+    borderRadius: 12,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
@@ -172,9 +172,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#EF4444',
   },
   avatarButton: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
     backgroundColor: '#059669',
     alignItems: 'center',
     justifyContent: 'center',
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
   },
   avatarText: {
     color: '#FFFFFF',
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '800',
     letterSpacing: 0.4,
   },

@@ -1193,7 +1193,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                 Account Deletion Warning: {purgeDaysLeft !== null ? `${purgeDaysLeft}d Remaining` : 'Pending'}
               </Text>
             </View>
-            <Text style={{ fontSize: 11.5, color: '#7F1D1D', lineHeight: 16 }}>
+            <Text style={{ fontSize: 12, color: '#7F1D1D', lineHeight: 16 }}>
               Your trial expired without an active plan. Unconverted accounts and property photos will be wiped permanently on{' '}
               {purgeScheduledAt ? new Date(purgeScheduledAt).toLocaleDateString() : 'Day 15'}. Choose a plan below to retain your data.
             </Text>
@@ -1336,7 +1336,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                 >
                   <Text
                     style={{
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: '700',
                       color: isAutopayActive ? '#166534' : '#92400E',
                     }}
@@ -1349,25 +1349,25 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
               <View style={{ padding: 14 }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 12 }}>
                   <View style={{ flex: 1, marginRight: 8, backgroundColor: colors.surfaceSunken, padding: 10, borderRadius: 8 }}>
-                    <Text style={{ fontSize: 10, fontWeight: '700', color: colors.inkSoft, textTransform: 'uppercase' }}>
+                    <Text style={{ fontSize: 11, fontWeight: '700', color: colors.inkSoft, textTransform: 'uppercase' }}>
                       Active Gateway
                     </Text>
                     <Text style={{ fontSize: 13, fontWeight: '700', color: colors.navy, marginTop: 2 }}>
                       {hasMandate && gwInfo ? gwInfo.shortTitle : 'None'}
                     </Text>
-                    <Text style={{ fontSize: 10, color: colors.inkSoft, marginTop: 1 }}>
+                    <Text style={{ fontSize: 11, color: colors.inkSoft, marginTop: 1 }}>
                       {hasMandate && activeMandate?.mandateId ? `Ref: ${activeMandate.mandateId.slice(-8)}` : 'No mandate'}
                     </Text>
                   </View>
 
                   <View style={{ flex: 1, backgroundColor: colors.surfaceSunken, padding: 10, borderRadius: 8 }}>
-                    <Text style={{ fontSize: 10, fontWeight: '700', color: colors.inkSoft, textTransform: 'uppercase' }}>
+                    <Text style={{ fontSize: 11, fontWeight: '700', color: colors.inkSoft, textTransform: 'uppercase' }}>
                       {isTrial ? 'Trial Transition Terms' : 'Next Renewal'}
                     </Text>
                     <Text style={{ fontSize: 13, fontWeight: '700', color: colors.navy, marginTop: 2 }}>
                       {isTrial ? `Base Plan (${baseCommercialPlan.name} @ $${baseCommercialPlan.price}/mo)` : `${currentPlan?.name || 'Growth'}`}
                     </Text>
-                    <Text style={{ fontSize: 10, color: colors.inkSoft, marginTop: 1 }}>
+                    <Text style={{ fontSize: 11, color: colors.inkSoft, marginTop: 1 }}>
                       {ownerSettings?.subscriptionEndsAt
                         ? new Date(ownerSettings.subscriptionEndsAt).toLocaleDateString()
                         : isTrial
@@ -1580,7 +1580,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                         <Text style={[styles.tierName, { color: colors.navy, fontSize: 15 }]}>{bp.name}</Text>
                         {bp.isPopular && (
                           <View style={{ backgroundColor: '#F59E0B', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 999 }}>
-                            <Text style={{ color: '#FFFFFF', fontSize: 9, fontWeight: '800' }}>MOST POPULAR</Text>
+                            <Text style={{ color: '#FFFFFF', fontSize: 11, fontWeight: '800' }}>MOST POPULAR</Text>
                           </View>
                         )}
                       </View>
@@ -1591,7 +1591,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
 
                     <Text style={[styles.tierPricing, { fontSize: 20, flexShrink: 0 }]}>
                       ${bp.price}
-                      <Text style={{ fontSize: 11, color: colors.inkSoft, fontWeight: '600' }}> USD</Text>
+                      <Text style={{ fontSize: 12, color: colors.inkSoft, fontWeight: '600' }}> USD</Text>
                     </Text>
                   </View>
 
@@ -1666,7 +1666,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                       <View>
                         <Text style={[styles.invoiceAmount, { color: colors.navy }]}>${inv.total.toFixed(2)} USD</Text>
                         {!!(inv.paymentMethod) && (
-                          <Text style={{ fontSize: 11, color: '#0D9488', fontWeight: '600', marginTop: 2 }}>
+                          <Text style={{ fontSize: 12, color: '#0D9488', fontWeight: '600', marginTop: 2 }}>
                             Mode: {inv.paymentMethod}
                           </Text>
                         )}
@@ -1694,7 +1694,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                             activeOpacity={0.75}
                           >
                             <Feather name="download" size={11} color={colors.navy} />
-                            <Text style={{ fontSize: 11, fontWeight: '700', color: colors.navy }}>PDF</Text>
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: colors.navy }}>PDF</Text>
                           </TouchableOpacity>
                           <TouchableOpacity
                             style={{
@@ -1712,7 +1712,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                             activeOpacity={0.75}
                           >
                             <Feather name="share-2" size={11} color={colors.navy} />
-                            <Text style={{ fontSize: 11, fontWeight: '700', color: colors.navy }}>Share</Text>
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: colors.navy }}>Share</Text>
                           </TouchableOpacity>
                         </View>
                       </View>
@@ -1842,7 +1842,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                     <Feather name="shield" size={16} color="#0284C7" style={{ marginRight: 6 }} />
                     <Text style={{ fontSize: 13, fontWeight: '700', color: '#0369A1' }}>Multiplatform Organization Plan</Text>
                   </View>
-                  <Text style={{ fontSize: 11.5, color: '#0C4A6E', lineHeight: 17 }}>
+                  <Text style={{ fontSize: 12, color: '#0C4A6E', lineHeight: 17 }}>
                     Owner subscriptions are managed at the organization account level.
                   </Text>
                 </View>
@@ -1915,7 +1915,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                                 <Text style={{ fontSize: 13, fontWeight: isSel ? '700' : '500', color: colors.navy }}>
                                   {gw.title}
                                 </Text>
-                                <Text style={{ fontSize: 11, color: colors.inkSoft }}>{gw.description}</Text>
+                                <Text style={{ fontSize: 12, color: colors.inkSoft }}>{gw.description}</Text>
                               </View>
                             </View>
                             {isSel && <Ionicons name="checkmark" size={18} color="#10B981" />}
@@ -2092,7 +2092,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                     <Feather name="shield" size={16} color="#0284C7" style={{ marginRight: 6 }} />
                     <Text style={{ fontSize: 13, fontWeight: '700', color: '#0369A1' }}>Enterprise Billing Portal</Text>
                   </View>
-                  <Text style={{ fontSize: 11.5, color: isDark ? '#CBD5E1' : '#0C4A6E', lineHeight: 17 }}>
+                  <Text style={{ fontSize: 12, color: isDark ? '#CBD5E1' : '#0C4A6E', lineHeight: 17 }}>
                     Owner billing methods are managed at the organization account level.
                   </Text>
                 </View>
@@ -2162,7 +2162,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                               <Feather name={gw.icon as any} size={16} color={isSelected ? colors.brass : colors.inkSoft} />
                               <View style={{ flex: 1 }}>
                                 <Text style={{ fontSize: 13, fontWeight: isSelected ? '700' : '500', color: colors.navy }}>{gw.title}</Text>
-                                <Text style={{ fontSize: 11, color: colors.inkSoft }}>{gw.description}</Text>
+                                <Text style={{ fontSize: 12, color: colors.inkSoft }}>{gw.description}</Text>
                               </View>
                             </View>
                             {isSelected && <Ionicons name="checkmark" size={18} color={colors.brass} />}
@@ -2190,7 +2190,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                             }}
                             onPress={() => setMandateRzpSubMode('card')}
                           >
-                            <Text style={{ fontSize: 11, fontWeight: '700', color: mandateRzpSubMode === 'card' ? '#065F46' : colors.inkSoft }}>Debit / Credit Card</Text>
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: mandateRzpSubMode === 'card' ? '#065F46' : colors.inkSoft }}>Debit / Credit Card</Text>
                           </TouchableOpacity>
                           <TouchableOpacity
                             style={{
@@ -2204,7 +2204,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                             }}
                             onPress={() => setMandateRzpSubMode('upi')}
                           >
-                            <Text style={{ fontSize: 11, fontWeight: '700', color: mandateRzpSubMode === 'upi' ? '#065F46' : colors.inkSoft }}>UPI AutoPay</Text>
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: mandateRzpSubMode === 'upi' ? '#065F46' : colors.inkSoft }}>UPI AutoPay</Text>
                           </TouchableOpacity>
                         </View>
                         {mandateRzpSubMode === 'upi' ? (
@@ -2222,7 +2222,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
 
                     {selectedNewGateway === 'easebuzz' && (
                       <View style={{ gap: 8 }}>
-                        <Text style={{ fontSize: 11, fontWeight: '700', color: colors.navy }}>e-NACH NetBanking ({mandateBankName})</Text>
+                        <Text style={{ fontSize: 12, fontWeight: '700', color: colors.navy }}>e-NACH NetBanking ({mandateBankName})</Text>
                         <TextInput
                           style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink }}
                           placeholder="Optional Account Number Label"
@@ -2236,7 +2236,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
 
                     {selectedNewGateway === 'paypal' && (
                       <View style={{ gap: 8 }}>
-                        <Text style={{ fontSize: 11, fontWeight: '700', color: colors.navy }}>PayPal Account Email</Text>
+                        <Text style={{ fontSize: 12, fontWeight: '700', color: colors.navy }}>PayPal Account Email</Text>
                         <TextInput
                           style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink }}
                           placeholder="owner@example.com"
@@ -2261,7 +2261,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                         marginBottom: 10,
                       }}
                     >
-                      <Text style={{ fontSize: 11.5, color: isDark ? '#FCA5A5' : '#B91C1C', lineHeight: 16 }}>
+                      <Text style={{ fontSize: 12, color: isDark ? '#FCA5A5' : '#B91C1C', lineHeight: 16 }}>
                         Live {selectedNewGateway.toUpperCase()} credentials are not configured in Platform Gateway Settings. Configure gateway keys to authorize a billing method.
                       </Text>
                     </View>
@@ -2279,7 +2279,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                       color={mandateConsentChecked ? '#10B981' : colors.inkSoft}
                       style={{ marginTop: 2 }}
                     />
-                    <Text style={{ flex: 1, fontSize: 11, color: colors.ink, lineHeight: 16 }}>
+                    <Text style={{ flex: 1, fontSize: 12, color: colors.ink, lineHeight: 16 }}>
                       I authorize Propithub to register an automated recurring subscription mandate on this payment instrument via the selected live gateway.
                     </Text>
                   </TouchableOpacity>
@@ -2357,7 +2357,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                   <Text style={{ fontSize: 16, fontWeight: '800', color: colors.navy }} numberOfLines={1}>
                     Spotlight Pass Checkout
                   </Text>
-                  <Text style={{ fontSize: 11, color: colors.inkSoft }}>
+                  <Text style={{ fontSize: 12, color: colors.inkSoft }}>
                     {buyingBoostPlan?.name} · {buyingBoostPlan?.days} Days
                   </Text>
                 </View>
@@ -2390,7 +2390,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                   {format(buyingBoostPlan?.price || 0, 'USD')}
                 </Text>
               </View>
-              <Text style={{ fontSize: 11.5, color: colors.inkSoft, lineHeight: 16 }}>
+              <Text style={{ fontSize: 12, color: colors.inkSoft, lineHeight: 16 }}>
                 Boosts <Text style={{ fontWeight: '700', color: colors.navy }}>all your vacant & public listings</Text> to 🔥 Popular status for {buyingBoostPlan?.days} consecutive days.
               </Text>
             </View>
@@ -2418,7 +2418,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                   <Feather name="shield" size={16} color="#0284C7" style={{ marginRight: 6 }} />
                   <Text style={{ fontSize: 13, fontWeight: '700', color: '#0369A1' }}>Organization Add-On Management</Text>
                 </View>
-                <Text style={{ fontSize: 11.5, color: isDark ? '#CBD5E1' : '#0C4A6E', lineHeight: 17 }}>
+                <Text style={{ fontSize: 12, color: isDark ? '#CBD5E1' : '#0C4A6E', lineHeight: 17 }}>
                   Spotlight Pass purchases are not available in this app.
                 </Text>
               </View>
@@ -2458,7 +2458,7 @@ export const OwnerPlanSubscriptionScreen: React.FC<Props> = ({
                         />
                         <Text
                           style={{
-                            fontSize: 10.5,
+                            fontSize: 11,
                             fontWeight: isSelected ? '700' : '500',
                             color: isSelected ? '#D97706' : colors.ink,
                           }}
@@ -2608,7 +2608,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: colors.line,
     },
     ownerBadgeText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.navy,
     },
@@ -2635,7 +2635,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 6,
     },
     heroEyebrow: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: colors.inkSoft,
       letterSpacing: 0.8,
@@ -2705,7 +2705,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#FEE2E2',
     },
     statusBadgeText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       letterSpacing: 0.4,
     },
@@ -2782,7 +2782,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     liveCapacityBadgeText: {
       color: colors.inkSoft,
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
     },
     meterContainer: {
@@ -2855,7 +2855,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     currentTierPillText: {
       color: '#15803D',
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
     },
     tierChip: {
@@ -2864,7 +2864,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     tierChipText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       letterSpacing: 0.4,
     },
@@ -2901,7 +2901,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     tierLimitLabel: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 2,
       fontWeight: '500',
@@ -2955,7 +2955,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     invoiceStatusBadge: {
       paddingHorizontal: 8,
       paddingVertical: 3,
-      borderRadius: 5,
+      borderRadius: 6,
     },
     invPaidBadge: {
       backgroundColor: '#DCFCE7',
@@ -2963,7 +2963,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     invPaidText: {
       color: '#15803D',
       fontWeight: '700',
-      fontSize: 10,
+      fontSize: 11,
     },
     invPendingBadge: {
       backgroundColor: '#FEF3C7',
@@ -2971,10 +2971,10 @@ const createStyles = (colors: any, isDark: boolean) =>
     invPendingText: {
       color: '#B45309',
       fontWeight: '700',
-      fontSize: 10,
+      fontSize: 11,
     },
     invoiceStatusText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
     },
     invoiceCardBody: {
@@ -2992,7 +2992,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     invoiceDate: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     modalOverlay: {
@@ -3064,7 +3064,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     planSelectPillPrice: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -3076,11 +3076,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#DCFCE7',
       paddingHorizontal: 8,
       paddingVertical: 2,
-      borderRadius: 5,
+      borderRadius: 6,
     },
     savingsBadgeText: {
       color: '#15803D',
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
     },
     cycleToggleWrap: {
@@ -3121,7 +3121,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     violationWarningText: {
       flex: 1,
-      fontSize: 11.5,
+      fontSize: 12,
       color: '#DC2626',
       lineHeight: 16,
     },
@@ -3162,7 +3162,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     gwDesc: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -3172,7 +3172,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 4,
     },
     gwBadgeText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
     },
     summaryBox: {
@@ -3248,7 +3248,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: colors.line,
     },
     receiptSectionTitle: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       letterSpacing: 0.5,
@@ -3266,7 +3266,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 2,
     },
     receiptTextMuted: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },

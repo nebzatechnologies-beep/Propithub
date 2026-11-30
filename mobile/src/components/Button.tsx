@@ -54,12 +54,12 @@ export const Button: React.FC<ButtonProps> = ({
 
   const sizeStyle =
     size === 'sm'
-      ? { minHeight: 34, paddingHorizontal: 12, paddingVertical: 6 }
+      ? { minHeight: 38, paddingHorizontal: 14, paddingVertical: 6 }
       : size === 'lg'
-      ? { minHeight: 50, paddingHorizontal: 20, paddingVertical: 10 }
+      ? { minHeight: 52, paddingHorizontal: 22, paddingVertical: 10 }
       : { minHeight: 44, paddingHorizontal: 16, paddingVertical: 8 };
 
-  const fontSize = size === 'sm' ? 12 : size === 'lg' ? 15 : 13.5;
+  const fontSize = size === 'sm' ? 13 : size === 'lg' ? 16 : 14.5;
 
   return (
     <TouchableOpacity
@@ -81,7 +81,7 @@ export const Button: React.FC<ButtonProps> = ({
           style={[styles.text, { color: paletteStyle.text, fontSize }, textStyle]}
           numberOfLines={1}
           adjustsFontSizeToFit
-          minimumFontScale={0.8}
+          minimumFontScale={0.85}
         >
           {title}
         </Text>
@@ -93,7 +93,7 @@ export const Button: React.FC<ButtonProps> = ({
 const styles = StyleSheet.create({
   button: {
     minHeight: 44,
-    borderRadius: 10,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 16,

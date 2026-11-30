@@ -296,7 +296,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     letterSpacing: -0.3,
   },
   headerSub: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
     marginTop: 1,
     fontWeight: '500',
@@ -308,7 +308,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 8,
   },
   helpBadgeText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#2563EB',
     letterSpacing: 0.2,
@@ -366,7 +366,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginBottom: 12,
   },
   inputLabel: {
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: '600',
     color: colors.inkSoft,
     marginBottom: 5,

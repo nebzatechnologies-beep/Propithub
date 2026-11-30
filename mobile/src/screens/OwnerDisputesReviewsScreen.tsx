@@ -258,7 +258,7 @@ export const OwnerDisputesReviewsScreen: React.FC<OwnerDisputesReviewsScreenProp
                       ✓ OWNER RESPONSE
                     </Text>
                     {r.ownerReplyDate ? (
-                      <Text style={{ fontSize: 10, color: colors.inkSoft }}>{r.ownerReplyDate}</Text>
+                      <Text style={{ fontSize: 11, color: colors.inkSoft }}>{r.ownerReplyDate}</Text>
                     ) : null}
                   </View>
                   <Text style={{ fontSize: 12.5, color: colors.navy, lineHeight: 18 }}>{r.ownerReply}</Text>
@@ -355,7 +355,7 @@ const createStyles = (colors: any, _isDark: boolean) =>
       fontWeight: '800',
     },
     kpiLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       letterSpacing: 0.5,
       marginTop: 2,
@@ -408,7 +408,7 @@ const createStyles = (colors: any, _isDark: boolean) =>
       fontWeight: '700',
     },
     reviewerUnit: {
-      fontSize: 11,
+      fontSize: 12,
       marginTop: 1,
     },
     starsRow: {
@@ -425,7 +425,7 @@ const createStyles = (colors: any, _isDark: boolean) =>
       borderWidth: 1,
     },
     replyBoxTitle: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       letterSpacing: 0.4,
     },

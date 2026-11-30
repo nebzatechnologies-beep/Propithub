@@ -541,7 +541,7 @@ export const OnlinePaymentCheckoutScreen: React.FC<{ onBack?: () => void; onSucc
                           </Text>
                         </View>
                         {(inv.lateFeeApplied || 0) > 0 && (
-                          <Text style={{ fontSize: 10, color: '#DC2626', fontWeight: '600', marginTop: 2 }}>
+                          <Text style={{ fontSize: 11, color: '#DC2626', fontWeight: '600', marginTop: 2 }}>
                             Incl. fee
                           </Text>
                         )}
@@ -594,7 +594,7 @@ export const OnlinePaymentCheckoutScreen: React.FC<{ onBack?: () => void; onSucc
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       <Text style={[styles.railTitle, { color: colors.navy }]}>Razorpay Gateway</Text>
                       <View style={{ backgroundColor: '#DBEAFE', paddingHorizontal: 6, paddingVertical: 1, borderRadius: 4, marginLeft: 6 }}>
-                        <Text style={{ fontSize: 9, fontWeight: '700', color: '#1D4ED8' }}>OFFICIAL SDK</Text>
+                        <Text style={{ fontSize: 11, fontWeight: '700', color: '#1D4ED8' }}>OFFICIAL SDK</Text>
                       </View>
                     </View>
                     <Text style={[styles.railSub, { color: colors.inkSoft }]}>Direct Merchant Checkout Rail</Text>
@@ -622,7 +622,7 @@ export const OnlinePaymentCheckoutScreen: React.FC<{ onBack?: () => void; onSucc
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       <Text style={[styles.railTitle, { color: colors.navy }]}>Stripe 256-Bit SSL</Text>
                       <View style={{ backgroundColor: '#EEF2FF', paddingHorizontal: 6, paddingVertical: 1, borderRadius: 4, marginLeft: 6 }}>
-                        <Text style={{ fontSize: 9, fontWeight: '700', color: '#4F46E5' }}>GLOBAL CARDS</Text>
+                        <Text style={{ fontSize: 11, fontWeight: '700', color: '#4F46E5' }}>GLOBAL CARDS</Text>
                       </View>
                     </View>
                     <Text style={[styles.railSub, { color: colors.inkSoft }]}>International Visa, Mastercard, AMEX</Text>
@@ -889,7 +889,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: colors.navy,
   },
   headerSub: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
     marginTop: 1,
   },
@@ -941,7 +941,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: colors.navy,
   },
   invSub: {
-    fontSize: 11.5,
+    fontSize: 12,
     color: colors.inkSoft,
     marginTop: 2,
   },
@@ -958,7 +958,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginTop: 4,
   },
   paidBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: '#15803D',
   },
@@ -970,7 +970,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginTop: 4,
   },
   dueBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: '#B45309',
   },
@@ -1000,7 +1000,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: colors.navy,
   },
   railSub: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
     marginTop: 1,
   },
@@ -1023,7 +1023,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     backgroundColor: '#DCFCE7',
   },
   upiAppText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '500',
     color: colors.inkSoft,
   },
@@ -1036,7 +1036,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     justifyContent: 'space-between',
   },
   checkoutLabel: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: colors.inkSoft,
   },

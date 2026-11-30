@@ -302,7 +302,7 @@ export const TenantLandlordReviewsScreen: React.FC<TenantLandlordReviewsScreenPr
                     style={{ marginRight: 3 }}
                   />
                 ))}
-                <Text style={{ fontSize: 11, fontWeight: '700', color: colors.inkSoft, marginLeft: 4 }}>
+                <Text style={{ fontSize: 12, fontWeight: '700', color: colors.inkSoft, marginLeft: 4 }}>
                   ({(r.rating || 5).toFixed(1)})
                 </Text>
               </View>
@@ -470,7 +470,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     headerSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     writeReviewHeaderBtn: {
@@ -549,7 +549,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     reviewerUnit: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -572,7 +572,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       alignSelf: 'flex-start',
     },
     verifiedTenancyText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '600',
       color: '#15803D',
     },
@@ -600,7 +600,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     modalSub: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -608,7 +608,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 4,
     },
     modalInputLabel: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.ink,
       marginBottom: 8,

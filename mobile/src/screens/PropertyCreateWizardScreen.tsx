@@ -2338,7 +2338,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       fontWeight: '800',
     },
     headerSub: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '500',
     },
     stepBadge: {
@@ -2350,7 +2350,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       borderColor: isDark ? 'rgba(16, 185, 129, 0.3)' : '#A7F3D0',
     },
     stepBadgeText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: isDark ? '#34D399' : '#059669',
     },
@@ -2398,7 +2398,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       color: isDark ? '#6EE7B7' : '#065F46',
     },
     quotaBannerSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: isDark ? '#A7F3D0' : '#047857',
       marginTop: 2,
     },
@@ -2410,7 +2410,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
     },
     quotaBadgeText: {
       color: '#FFFFFF',
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
     },
     stepsNavRow: {
@@ -2437,7 +2437,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       borderColor: '#A7F3D0',
     },
     stepTabPillText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '600',
     },
     stepTabPillTextActive: {
@@ -2466,13 +2466,13 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       marginBottom: 6,
     },
     subLabel: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.inkSoft,
       marginBottom: 4,
     },
     hintText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginBottom: 8,
       lineHeight: 16,
@@ -2494,7 +2494,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
     },
     errorText: {
       color: '#EF4444',
-      fontSize: 11.5,
+      fontSize: 12,
       marginTop: -10,
       marginBottom: 12,
       fontWeight: '600',
@@ -2554,7 +2554,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       paddingVertical: 4,
     },
     dropdownGroupHeaderText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       color: colors.inkSoft,
       letterSpacing: 0.5,
@@ -2581,7 +2581,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       fontWeight: '700',
     },
     dropdownItemSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -2638,7 +2638,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       fontWeight: '800',
     },
     structureCardDesc: {
-      fontSize: 11.5,
+      fontSize: 12,
       lineHeight: 16,
       paddingLeft: 24,
     },
@@ -2682,7 +2682,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       color: colors.ink,
     },
     placeItemSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -2702,7 +2702,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       marginBottom: 2,
     },
     confirmedLocationTitle: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '800',
       color: '#059669',
       textTransform: 'uppercase',
@@ -2804,7 +2804,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       backgroundColor: '#059669',
     },
     smallSegText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -2831,7 +2831,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       borderColor: '#A7F3D0',
     },
     amenityBadgeText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -2905,7 +2905,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       borderRadius: 4,
     },
     photoAttachedBadgeText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: '#15803D',
     },
@@ -2935,7 +2935,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
     },
     amenityReplaceBtnText: {
       color: '#FFFFFF',
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '600',
     },
     amenityRemoveBtn: {
@@ -2954,7 +2954,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       gap: 4,
     },
     amenityPlaceholderText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
     },
     singleAssetBanner: {
@@ -2971,7 +2971,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
     },
     brassBadgeText: {
       color: '#FFFFFF',
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '800',
     },
     metricsBox: {
@@ -2984,7 +2984,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       marginBottom: 12,
     },
     metricsLabel: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       letterSpacing: 0.5,
@@ -3019,7 +3019,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       borderColor: '#059669',
     },
     modeTabText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -3038,7 +3038,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       marginBottom: 2,
     },
     bulkBoxSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginBottom: 12,
       lineHeight: 16,
@@ -3079,7 +3079,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       paddingVertical: 2,
     },
     unitPillPrefix: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: '#059669',
       marginRight: 4,
@@ -3113,7 +3113,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       backgroundColor: '#ECFDF5',
     },
     unitPhotoAttachText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: '#059669',
     },
@@ -3147,7 +3147,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       paddingVertical: 5,
     },
     unitMetaText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
     },
     unitExpandedDrawer: {
@@ -3157,7 +3157,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       marginBottom: 8,
     },
     drawerSubLabel: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       marginBottom: 2,
@@ -3200,7 +3200,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
     },
     uploadPhotosBtnText: {
       color: '#FFFFFF',
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
     },
     galleryEmptyBox: {
@@ -3249,7 +3249,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
     },
     coverStarText: {
       color: '#FFFFFF',
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
     },
     galleryDeleteBtn: {
@@ -3269,7 +3269,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       padding: 12,
     },
     reviewSectionTitle: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '800',
       color: colors.inkSoft,
       letterSpacing: 0.5,
@@ -3298,7 +3298,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
     },
     amenityReviewLabelText: {
       color: '#FFFFFF',
-      fontSize: 9,
+      fontSize: 11,
       fontWeight: '600',
     },
     singleUnitReviewSpecs: {
@@ -3332,12 +3332,12 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       justifyContent: 'center',
     },
     unitReviewTileTitle: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
       color: colors.navy,
     },
     unitReviewTileSub: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.inkSoft,
     },
     reviewContainer: {
@@ -3368,7 +3368,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       color: colors.navy,
     },
     reviewPropTypeSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -3377,7 +3377,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       alignItems: 'flex-start',
     },
     reviewLocationText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       flex: 1,
       lineHeight: 16,
@@ -3399,14 +3399,14 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       borderColor: '#A7F3D0',
     },
     reviewStatLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       letterSpacing: 0.5,
       marginBottom: 2,
     },
     reviewStatLabelHighlighted: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: '#065F46',
       letterSpacing: 0.5,
@@ -3423,12 +3423,12 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       color: '#059669',
     },
     reviewStatSub: {
-      fontSize: 10,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 2,
     },
     reviewStatSubHighlighted: {
-      fontSize: 10,
+      fontSize: 11,
       color: '#047857',
       marginTop: 2,
       fontWeight: '600',

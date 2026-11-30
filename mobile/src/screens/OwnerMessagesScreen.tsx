@@ -778,7 +778,7 @@ export const OwnerMessagesScreen: React.FC<OwnerMessagesScreenProps> = ({
                   setSearchQuery('');
                 }}
               >
-                <Text style={{ fontSize: 11.5, fontWeight: '700', color: '#10B981' }}>Reset</Text>
+                <Text style={{ fontSize: 12, fontWeight: '700', color: '#10B981' }}>Reset</Text>
               </TouchableOpacity>
             )}
           </View>
@@ -830,7 +830,7 @@ export const OwnerMessagesScreen: React.FC<OwnerMessagesScreenProps> = ({
 
                   {isPlatformNotice && (
                     <View style={[styles.catBadge, { backgroundColor: isDark ? 'rgba(124, 58, 237, 0.2)' : '#EDE9FE' }]}>
-                      <Text style={{ fontSize: 9.5, fontWeight: '700', color: isDark ? '#C4B5FD' : '#6D28D9' }}>
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: isDark ? '#C4B5FD' : '#6D28D9' }}>
                         PLATFORM
                       </Text>
                     </View>
@@ -862,12 +862,12 @@ export const OwnerMessagesScreen: React.FC<OwnerMessagesScreenProps> = ({
               {!!((ann.scheduledFor || ann.expiresAt)) && (
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 8 }}>
                   {!!(ann.scheduledFor) && (
-                    <Text style={{ fontSize: 11, color: isDark ? '#60A5FA' : '#2563EB', fontWeight: '600' }}>
+                    <Text style={{ fontSize: 12, color: isDark ? '#60A5FA' : '#2563EB', fontWeight: '600' }}>
                       Scheduled: {formatDateTimeInput(ann.scheduledFor)}
                     </Text>
                   )}
                   {!!(ann.expiresAt) && (
-                    <Text style={{ fontSize: 11, color: colors.inkSoft, fontWeight: '600' }}>
+                    <Text style={{ fontSize: 12, color: colors.inkSoft, fontWeight: '600' }}>
                       Expires: {formatDateTimeInput(ann.expiresAt)}
                     </Text>
                   )}
@@ -1128,13 +1128,13 @@ export const OwnerMessagesScreen: React.FC<OwnerMessagesScreenProps> = ({
                           setSelectedRecipientIds((prev) => Array.from(new Set([...prev, ...ids])));
                         }}
                       >
-                        <Text style={{ fontSize: 11.5, fontWeight: '700', color: '#10B981' }}>
+                        <Text style={{ fontSize: 12, fontWeight: '700', color: '#10B981' }}>
                           Select All ({filteredCandidates.length})
                         </Text>
                       </TouchableOpacity>
                       {selectedRecipientIds.length > 0 && (
                         <TouchableOpacity onPress={() => setSelectedRecipientIds([])}>
-                          <Text style={{ fontSize: 11.5, fontWeight: '600', color: colors.inkSoft }}>Clear</Text>
+                          <Text style={{ fontSize: 12, fontWeight: '600', color: colors.inkSoft }}>Clear</Text>
                         </TouchableOpacity>
                       )}
                     </View>
@@ -1179,7 +1179,7 @@ export const OwnerMessagesScreen: React.FC<OwnerMessagesScreenProps> = ({
                               <Text style={{ fontSize: 12.5, fontWeight: '700', color: colors.navy }}>
                                 {c.name} {c.unit ? `• Unit ${c.unit}` : ''}
                               </Text>
-                              <Text style={{ fontSize: 11, color: colors.inkSoft }}>
+                              <Text style={{ fontSize: 12, color: colors.inkSoft }}>
                                 {c.propertyName} ({c.role})
                               </Text>
                             </View>
@@ -1322,7 +1322,7 @@ export const OwnerMessagesScreen: React.FC<OwnerMessagesScreenProps> = ({
               <Text style={{ fontSize: 13, fontWeight: '700', color: colors.navy }}>
                 {inspectedAuditRecipients.filter((r) => r.confirmed).length} of {inspectedAuditRecipients.length} Confirmed
               </Text>
-              <Text style={{ fontSize: 11.5, color: colors.inkSoft, marginTop: 2 }}>
+              <Text style={{ fontSize: 12, color: colors.inkSoft, marginTop: 2 }}>
                 Scope: {inspectedAnnouncement ? getScopeSummary(inspectedAnnouncement) : ''}
               </Text>
             </View>
@@ -1337,14 +1337,14 @@ export const OwnerMessagesScreen: React.FC<OwnerMessagesScreenProps> = ({
                   <View key={r.id} style={[styles.auditRow, { borderBottomColor: colors.line }]}>
                     <View style={{ flex: 1, marginRight: 10 }}>
                       <Text style={{ fontSize: 13, fontWeight: '700', color: colors.navy }}>{r.name}</Text>
-                      <Text style={{ fontSize: 11, color: colors.inkSoft }}>
+                      <Text style={{ fontSize: 12, color: colors.inkSoft }}>
                         {r.unit ? `Unit ${r.unit} • ` : ''}{r.role}
                       </Text>
                     </View>
                     <View style={{ alignItems: 'flex-end' }}>
                       <Text
                         style={{
-                          fontSize: 11.5,
+                          fontSize: 12,
                           fontWeight: '700',
                           color: r.confirmed ? (isDark ? '#34D399' : '#059669') : isDark ? '#FBBF24' : '#D97706',
                         }}
@@ -1352,7 +1352,7 @@ export const OwnerMessagesScreen: React.FC<OwnerMessagesScreenProps> = ({
                         {r.confirmed ? '✓ Confirmed' : '⏳ Pending'}
                       </Text>
                       {r.confirmed && r.acknowledgedAt ? (
-                        <Text style={{ fontSize: 10, color: colors.inkSoft, marginTop: 2 }}>
+                        <Text style={{ fontSize: 11, color: colors.inkSoft, marginTop: 2 }}>
                           {new Date(r.acknowledgedAt).toLocaleDateString()}
                         </Text>
                       ) : null}
@@ -1414,7 +1414,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderWidth: 1,
     },
     tabText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -1456,7 +1456,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 14,
     },
     filterGroupLabel: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       marginBottom: 6,
       textTransform: 'uppercase',
@@ -1517,7 +1517,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 4,
     },
     pinnedText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: isDark ? '#34D399' : '#059669',
     },
@@ -1530,7 +1530,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? 'rgba(37, 99, 235, 0.18)' : '#EFF6FF',
     },
     catGeneralText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: isDark ? '#60A5FA' : '#2563EB',
     },
@@ -1538,7 +1538,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? 'rgba(220, 38, 38, 0.18)' : '#FEF2F2',
     },
     catEmergencyText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: isDark ? '#F87171' : '#DC2626',
     },
@@ -1549,7 +1549,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 4,
     },
     priUrgentText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: isDark ? '#F87171' : '#DC2626',
     },
@@ -1560,12 +1560,12 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 4,
     },
     priHighText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: isDark ? '#FBBF24' : '#D97706',
     },
     annDate: {
-      fontSize: 11,
+      fontSize: 12,
       marginLeft: 6,
     },
     annTitle: {
@@ -1595,7 +1595,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     metaText: {
-      fontSize: 11.5,
+      fontSize: 12,
       flex: 1,
     },
     ackStatRow: {
@@ -1604,7 +1604,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       gap: 4,
     },
     ackStatText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
     },
     cardActionsRow: {
@@ -1690,7 +1690,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: '#059669',
     },
     pillOptionText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -1732,7 +1732,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       fontWeight: '600',
     },
     toggleSub: {
-      fontSize: 11,
+      fontSize: 12,
       marginTop: 1,
     },
     draftSecondaryBtn: {

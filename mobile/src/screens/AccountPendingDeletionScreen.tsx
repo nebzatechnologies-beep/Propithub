@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     color: '#EF4444',
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '800',
     letterSpacing: 0.6,
   },

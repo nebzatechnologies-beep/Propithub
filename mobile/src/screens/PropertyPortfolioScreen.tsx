@@ -681,7 +681,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                     borderRadius: 6,
                   }}
                 >
-                  <Text style={{ fontSize: 10, fontWeight: '800', color: '#FFFFFF' }}>
+                  <Text style={{ fontSize: 11, fontWeight: '800', color: '#FFFFFF' }}>
                     {passDaysLeft}d left
                   </Text>
                 </View>
@@ -746,7 +746,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                           activeOpacity={0.85}
                         >
                           <Feather name="camera" size={12} color="#FFFFFF" />
-                          <Text style={{ fontSize: 10, color: '#FFFFFF', fontWeight: '700' }}>Change</Text>
+                          <Text style={{ fontSize: 11, color: '#FFFFFF', fontWeight: '700' }}>Change</Text>
                         </TouchableOpacity>
                       </View>
                     ) : (
@@ -1132,7 +1132,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                           >
                             <Text
                               style={{
-                                fontSize: 10,
+                                fontSize: 11,
                                 fontWeight: '800',
                                 color: u.isListedPublicly ? '#059669' : colors.inkSoft,
                               }}
@@ -1160,10 +1160,10 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                             }}
                             activeOpacity={0.75}
                           >
-                            <Text style={{ fontSize: 9.5 }}>🔥</Text>
+                            <Text style={{ fontSize: 11 }}>🔥</Text>
                             <Text
                               style={{
-                                fontSize: 10,
+                                fontSize: 11,
                                 fontWeight: '800',
                                 color: u.isPopular ? (isDark ? '#FBBF24' : '#B45309') : colors.inkSoft,
                               }}
@@ -1688,7 +1688,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                         Popular Spotlight
                       </Text>
                     </View>
-                    <Text style={{ fontSize: 11, color: colors.inkSoft, marginTop: 2, lineHeight: 15 }}>
+                    <Text style={{ fontSize: 12, color: colors.inkSoft, marginTop: 2, lineHeight: 16 }}>
                       {editingUnit.isPopular
                         ? `Featured on search${isPassActive ? ` (${passDaysLeft}d left on pass)` : ''}`
                         : isPassActive
@@ -1713,7 +1713,7 @@ export const PropertyPortfolioScreen: React.FC<PropertyPortfolioScreenProps> = (
                   >
                     <Text
                       style={{
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: '700',
                         color: editingUnit.isPopular ? '#FFFFFF' : colors.ink,
                       }}
@@ -2258,7 +2258,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     letterSpacing: -0.3,
   },
   headerSub: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#64748B',
   },
   headerRight: {
@@ -2284,7 +2284,7 @@ const createStyles = (colors: any, isDark: boolean) =>
   fabButtonText: {
     color: '#FFFFFF',
     fontWeight: '700',
-    fontSize: 11.5,
+    fontSize: 12,
   },
   avatarBtn: {
     width: 32,
@@ -2298,7 +2298,7 @@ const createStyles = (colors: any, isDark: boolean) =>
   },
   avatarText: {
     color: '#059669',
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
   },
   scroll: {
@@ -2317,7 +2317,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     alignItems: 'center',
   },
   planUsageText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: '#475569',
     letterSpacing: 0.5,
@@ -2446,7 +2446,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginTop: 2,
   },
   addPhotoChipText: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#059669',
     fontWeight: '700',
   },
@@ -2464,7 +2464,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: '#0F172A',
   },
   propertySub: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#64748B',
     marginTop: 2,
   },
@@ -2481,7 +2481,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderColor: '#FDE68A',
   },
   occupiedBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: '#059669',
   },
@@ -2500,7 +2500,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     paddingVertical: 2,
   },
   amenityMiniText: {
-    fontSize: 10,
+    fontSize: 11,
     color: '#475569',
   },
   divider: {
@@ -2515,7 +2515,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginBottom: 10,
   },
   unitDirectoryEyebrow: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#64748B',
     letterSpacing: 0.5,
@@ -2530,7 +2530,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     backgroundColor: '#ECFDF5',
   },
   addUnitSmallBtnText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#059669',
   },
@@ -2548,7 +2548,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: colors.navy,
   },
   unitItemSub: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
     marginTop: 2,
   },
@@ -2559,7 +2559,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 6,
   },
   unitOccupiedBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: isDark ? '#6EE7B7' : '#059669',
   },
@@ -2570,7 +2570,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 6,
   },
   unitVacantBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: colors.inkSoft,
   },
@@ -2581,7 +2581,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 6,
   },
   unitReservedBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: isDark ? '#FCD34D' : '#D97706',
   },
@@ -2592,7 +2592,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 6,
   },
   unitMaintenanceBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: isDark ? '#A5B4FC' : '#4F46E5',
   },
@@ -2631,7 +2631,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: colors.navy,
   },
   dirUnitSub: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
     marginTop: 2,
   },
@@ -2644,7 +2644,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginVertical: 10,
   },
   dirFinLabel: {
-    fontSize: 10,
+    fontSize: 11,
     color: colors.inkSoft,
     marginBottom: 2,
   },
@@ -2669,7 +2669,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 6,
   },
   dirEditBtnText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
     color: colors.navy,
   },
@@ -2699,7 +2699,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     color: colors.navy,
   },
   modalLabel: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
     color: colors.ink,
     marginBottom: 4,
@@ -2826,7 +2826,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     justifyContent: 'center',
   },
   modalSubtitle: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
     marginTop: 2,
   },
@@ -2851,7 +2851,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginVertical: 6,
   },
   warningNoticeText: {
-    fontSize: 11.5,
+    fontSize: 12,
     color: isDark ? '#FBBF24' : '#92400E',
     flex: 1,
     lineHeight: 16,
@@ -2899,7 +2899,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     justifyContent: 'center',
   },
   photoAddBtnText: {
-    fontSize: 10,
+    fontSize: 11,
     color: colors.inkSoft,
     marginTop: 2,
     fontWeight: '600',
@@ -2980,7 +2980,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     gap: 8,
   },
   singleUnitMetaText: {
-    fontSize: 11.5,
+    fontSize: 12,
   },
   singleUnitBtnRow: {
     flexDirection: 'row',

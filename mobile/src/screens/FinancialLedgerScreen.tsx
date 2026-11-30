@@ -1702,7 +1702,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                   Alert.alert('Fee Waived', 'Late fee penalty waived for this tenant.');
                                 }}
                               >
-                                <Text style={{ fontSize: 10, fontWeight: '700', color: '#16A34A' }}>Waive</Text>
+                                <Text style={{ fontSize: 11, fontWeight: '700', color: '#16A34A' }}>Waive</Text>
                               </TouchableOpacity>
                             )}
                           </>
@@ -2236,7 +2236,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 3 }}>
                             <Text style={styles.invId}>#{inv.id}</Text>
                             <View style={{ backgroundColor: '#F1F5F9', paddingHorizontal: 6, paddingVertical: 1, borderRadius: 4 }}>
-                              <Text style={{ fontSize: 10, fontWeight: '700', color: '#475569', textTransform: 'uppercase' }}>
+                              <Text style={{ fontSize: 11, fontWeight: '700', color: '#475569', textTransform: 'uppercase' }}>
                                 {inv.type || 'Rent'}
                               </Text>
                             </View>
@@ -2252,17 +2252,17 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                   : `Due on ${inv.due}`}
                           </Text>
                           {!!(inv.paymentMethodUsed) && (
-                            <Text style={{ fontSize: 11, color: '#0D9488', fontWeight: '600', marginTop: 2 }}>
+                            <Text style={{ fontSize: 12, color: '#0D9488', fontWeight: '600', marginTop: 2 }}>
                               Settlement Mode: {inv.paymentMethodUsed}
                             </Text>
                           )}
                           {(inv.lateFeeApplied || 0) > 0 && (
-                            <Text style={{ fontSize: 11, color: '#DC2626', fontWeight: '600', marginTop: 2 }}>
+                            <Text style={{ fontSize: 12, color: '#DC2626', fontWeight: '600', marginTop: 2 }}>
                               Late Fee: +{format(inv.lateFeeApplied, resolveItemCurrency(inv.currency, inv.unit, inv.propertyId))}
                             </Text>
                           )}
                           {inv.lateFeeWaived && (
-                            <Text style={{ fontSize: 11, color: '#16A34A', fontWeight: '600', marginTop: 2 }}>
+                            <Text style={{ fontSize: 12, color: '#16A34A', fontWeight: '600', marginTop: 2 }}>
                               Late Fee Waived
                             </Text>
                           )}
@@ -2315,7 +2315,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                           activeOpacity={0.8}
                         >
                           <Feather name="eye" size={12} color="#334155" />
-                          <Text style={[styles.rentRemindBtnText, { fontSize: 11 }]}>View Invoice</Text>
+                          <Text style={[styles.rentRemindBtnText, { fontSize: 12 }]}>View Invoice</Text>
                         </TouchableOpacity>
 
                         {!isPaid && !inv.lateFeeWaived && (inv.lateFeeApplied || 0) > 0 && (
@@ -2328,7 +2328,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             activeOpacity={0.8}
                           >
                             <Feather name="slash" size={12} color="#16A34A" />
-                            <Text style={[styles.rentRemindBtnText, { fontSize: 11, color: '#16A34A' }]}>Waive Fee</Text>
+                            <Text style={[styles.rentRemindBtnText, { fontSize: 12, color: '#16A34A' }]}>Waive Fee</Text>
                           </TouchableOpacity>
                         )}
 
@@ -2344,7 +2344,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             activeOpacity={0.8}
                           >
                             <Feather name="check-square" size={12} color="#FFFFFF" />
-                            <Text style={[styles.rentRecordBtnText, { fontSize: 11 }]}>Record Pay</Text>
+                            <Text style={[styles.rentRecordBtnText, { fontSize: 12 }]}>Record Pay</Text>
                           </TouchableOpacity>
                         )}
                       </View>
@@ -2485,10 +2485,10 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                         {!!((item.tenantPhone || item.tenantEmail)) && (
                           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 3 }}>
                             {!!(item.tenantPhone) && (
-                              <Text style={{ fontSize: 11, color: '#64748B' }}>📞 {item.tenantPhone}</Text>
+                              <Text style={{ fontSize: 12, color: '#64748B' }}>📞 {item.tenantPhone}</Text>
                             )}
                             {!!(item.tenantEmail) && (
-                              <Text style={{ fontSize: 11, color: '#64748B' }} numberOfLines={1}>✉ {item.tenantEmail}</Text>
+                              <Text style={{ fontSize: 12, color: '#64748B' }} numberOfLines={1}>✉ {item.tenantEmail}</Text>
                             )}
                           </View>
                         )}
@@ -2540,7 +2540,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                           activeOpacity={0.8}
                         >
                           <Feather name="file-text" size={12} color="#334155" />
-                          <Text style={[styles.rentRemindBtnText, { fontSize: 11 }]}>View Custody Voucher</Text>
+                          <Text style={[styles.rentRemindBtnText, { fontSize: 12 }]}>View Custody Voucher</Text>
                         </TouchableOpacity>
                       </View>
                     )}
@@ -3020,7 +3020,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                 backgroundColor: '#ECFDF5',
                                 paddingHorizontal: 10,
                                 paddingVertical: 5,
-                                borderRadius: 5,
+                                borderRadius: 6,
                                 marginBottom: 10,
                                 alignSelf: 'flex-start',
                               }}
@@ -3033,7 +3033,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                               }}
                             >
                               <Feather name="zap" size={12} color="#059669" style={{ marginRight: 5 }} />
-                              <Text style={{ fontSize: 11.5, fontWeight: '600', color: '#059669' }}>
+                              <Text style={{ fontSize: 12, fontWeight: '600', color: '#059669' }}>
                                 Sync VPA ({tmplUpiId})
                               </Text>
                             </TouchableOpacity>
@@ -3154,7 +3154,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             }}
                           >
                             <Feather name="zap" size={12} color="#059669" style={{ marginRight: 5 }} />
-                            <Text style={{ fontSize: 11.5, fontWeight: '600', color: colors.navy }}>
+                            <Text style={{ fontSize: 12, fontWeight: '600', color: colors.navy }}>
                               Sync from Invoice Template
                             </Text>
                           </TouchableOpacity>
@@ -3389,7 +3389,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                     >
                       <Text
                         style={{
-                          fontSize: 11.5,
+                          fontSize: 12,
                           fontWeight: mobileTmplViewMode === mode ? '700' : '500',
                           color: mobileTmplViewMode === mode ? colors.navy : colors.inkSoft,
                         }}
@@ -3416,7 +3416,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             </View>
                             <View>
                               <Text style={styles.gatewayTitle}>1. Who is this from?</Text>
-                              <Text style={{ fontSize: 11, color: colors.inkSoft }}>Shown at the top of the invoice</Text>
+                              <Text style={{ fontSize: 12, color: colors.inkSoft }}>Shown at the top of the invoice</Text>
                             </View>
                           </View>
                         </View>
@@ -3602,7 +3602,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                               <Text style={[styles.fieldLabel, { marginBottom: 0 }]}>Standard Terms & Conditions (T&C)</Text>
                               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                                <Text style={{ fontSize: 11, color: colors.inkSoft }}>Show on invoice</Text>
+                                <Text style={{ fontSize: 12, color: colors.inkSoft }}>Show on invoice</Text>
                                 <Switch
                                   value={tmplIncludeTerms}
                                   onValueChange={setTmplIncludeTerms}
@@ -3628,7 +3628,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                     onPress={() => setTmplSignatureUrl('')}
                                     style={{ backgroundColor: '#FEE2E2', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 4 }}
                                   >
-                                    <Text style={{ fontSize: 11, fontWeight: '600', color: '#DC2626' }}>✕ Remove</Text>
+                                    <Text style={{ fontSize: 12, fontWeight: '600', color: '#DC2626' }}>✕ Remove</Text>
                                   </TouchableOpacity>
                                 ) : null}
                               </View>
@@ -3654,7 +3654,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                                         }
                                       }}
                                     >
-                                      <Text style={{ fontSize: 11.5, color: '#10B981', fontWeight: '600', textDecorationLine: 'underline', marginTop: 2 }}>Replace Signature</Text>
+                                      <Text style={{ fontSize: 12, color: '#10B981', fontWeight: '600', textDecorationLine: 'underline', marginTop: 2 }}>Replace Signature</Text>
                                     </TouchableOpacity>
                                   </View>
                                 </View>
@@ -3700,7 +3700,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                     <View style={{ marginBottom: 24 }}>
                       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
                         <Text style={{ fontSize: 13, fontWeight: '700', color: colors.navy }}>Live Document Preview</Text>
-                        <Text style={{ fontSize: 11, color: colors.inkSoft }}>Updates dynamically with changes</Text>
+                        <Text style={{ fontSize: 12, color: colors.inkSoft }}>Updates dynamically with changes</Text>
                       </View>
 
                       <View style={styles.invoicePreviewContainer}>
@@ -3834,7 +3834,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             </View>
                             <View>
                               <Text style={styles.gatewayTitle}>1. Who is this from?</Text>
-                              <Text style={{ fontSize: 11, color: colors.inkSoft }}>Shown at the top of the voucher</Text>
+                              <Text style={{ fontSize: 12, color: colors.inkSoft }}>Shown at the top of the voucher</Text>
                             </View>
                           </View>
                         </View>
@@ -4026,7 +4026,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                               <Text style={[styles.fieldLabel, { marginBottom: 0 }]}>Deposit Terms & Conditions</Text>
                               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                                <Text style={{ fontSize: 11, color: colors.inkSoft }}>Show on invoice</Text>
+                                <Text style={{ fontSize: 12, color: colors.inkSoft }}>Show on invoice</Text>
                                 <Switch
                                   value={depTmplIncludeTerms}
                                   onValueChange={setDepTmplIncludeTerms}
@@ -4063,7 +4063,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                     <View style={{ marginBottom: 24 }}>
                       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
                         <Text style={{ fontSize: 13, fontWeight: '700', color: colors.navy }}>Live Document Preview</Text>
-                        <Text style={{ fontSize: 11, color: colors.inkSoft }}>Updates dynamically with changes</Text>
+                        <Text style={{ fontSize: 12, color: colors.inkSoft }}>Updates dynamically with changes</Text>
                       </View>
 
                       <View style={styles.invoicePreviewContainer}>
@@ -4610,7 +4610,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
                             </Text>
                             <Text
                               style={{
-                                fontSize: 11,
+                                fontSize: 12,
                                 color: colors.inkSoft,
                                 marginTop: 1,
                               }}
@@ -4772,7 +4772,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? colors.surfaceSunken : '#E2E8F0',
     },
     summaryLabel: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: colors.inkSoft,
       marginBottom: 4,
@@ -4820,7 +4820,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     badgeAmberText: {
       color: '#FFFFFF',
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
     },
     sectionHeaderRow: {
@@ -4839,7 +4839,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.inkSoft,
     },
     sectionSubHeading: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
       lineHeight: 16,
@@ -4863,7 +4863,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     exportBtnText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: colors.navy,
       marginLeft: 4,
@@ -4907,7 +4907,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     invId: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
       color: '#2563EB',
       marginBottom: 2,
@@ -4918,7 +4918,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 2,
     },
     invPeriod: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkMuted,
       marginTop: 4,
     },
@@ -4941,7 +4941,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     statusTextRed: {
       color: '#DC2626',
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
     },
     statusPillAmber: {
@@ -4949,7 +4949,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     statusTextAmber: {
       color: '#B45309',
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
     },
     statusPillGreen: {
@@ -4957,11 +4957,11 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     statusTextGreen: {
       color: '#15803D',
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
     },
     statusPillText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
     },
     approvalCard: {
@@ -5168,7 +5168,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 10,
     },
     modalFieldLabel: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.inkSoft,
     },
@@ -5343,7 +5343,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     badgePillGreenText: {
       color: '#059669',
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
     },
     badgePillGrey: {
@@ -5356,7 +5356,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     badgePillGreyText: {
       color: colors.inkSoft,
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '600',
     },
     badgePillAmber: {
@@ -5369,7 +5369,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     badgePillAmberText: {
       color: '#B45309',
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
     },
     gatewayBody: {
@@ -5402,7 +5402,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginRight: 10,
     },
     sandboxRowTag: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: '#059669',
       letterSpacing: 0.5,
@@ -5425,7 +5425,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginLeft: 8,
     },
     sandboxRowBadgeText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
     },
@@ -5448,7 +5448,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
     },
     sandboxCellTag: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       color: '#059669',
       textTransform: 'uppercase',
@@ -5461,7 +5461,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       fontFamily: 'monospace',
     },
     sandboxCellSub: {
-      fontSize: 10,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 3,
     },
@@ -5542,7 +5542,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#10B981',
       paddingVertical: 10,
       paddingHorizontal: 10,
-      borderRadius: 9,
+      borderRadius: 10,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
@@ -5560,7 +5560,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: colors.line,
       paddingVertical: 10,
       paddingHorizontal: 10,
-      borderRadius: 9,
+      borderRadius: 10,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
@@ -5592,13 +5592,13 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 8,
     },
     qrMockText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: colors.navy,
       marginTop: 4,
     },
     qrHintText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       textAlign: 'center',
       lineHeight: 16,
@@ -5643,7 +5643,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     invoicePreviewMeta: {
-      fontSize: 10,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 2,
       lineHeight: 14,
@@ -5656,7 +5656,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       textAlign: 'right',
     },
     invoicePreviewId: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: colors.navy,
       marginTop: 2,
@@ -5671,7 +5671,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 14,
     },
     invoicePreviewBillToLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: colors.inkSoft,
       letterSpacing: 0.5,
@@ -5693,7 +5693,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     invoiceTableHeadCell: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '800',
       color: colors.inkSoft,
       textTransform: 'uppercase',
@@ -5706,7 +5706,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderBottomColor: colors.line,
     },
     invoiceTableCell: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.navy,
     },
     invoiceTableTotalRow: {
@@ -5730,13 +5730,13 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 14,
     },
     invoicePreviewRemitTitle: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       color: colors.navy,
       marginBottom: 4,
     },
     invoicePreviewRemitText: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.inkSoft,
       lineHeight: 15,
     },
@@ -5748,18 +5748,18 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderTopColor: '#F1F5F9',
     },
     invoicePreviewTermsTitle: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       color: colors.navy,
     },
     invoicePreviewTermsText: {
-      fontSize: 9.5,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 3,
       lineHeight: 14,
     },
     invoicePreviewNotes: {
-      fontSize: 10,
+      fontSize: 11,
       fontStyle: 'italic',
       color: colors.inkSoft,
       marginTop: 5,
@@ -5771,12 +5771,12 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 5,
     },
     invoicePreviewSignText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.navy,
     },
     invoicePreviewSignSub: {
-      fontSize: 9,
+      fontSize: 11,
       color: colors.inkSoft,
     },
     docTypeSwitcherRow: {
@@ -5794,7 +5794,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'center',
       paddingVertical: 7,
       paddingHorizontal: 10,
-      borderRadius: 9,
+      borderRadius: 10,
       backgroundColor: 'transparent',
     },
     docTypeSwitcherBtnActive: {
@@ -5818,7 +5818,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: colors.line,
     },
     statutoryResetBtnText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
       color: colors.navy,
     },
@@ -5834,7 +5834,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     depositBadgeText: {
       color: '#15803D',
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       letterSpacing: 0.5,
     },
@@ -5847,14 +5847,14 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 14,
     },
     custodyBannerTitle: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       color: '#15803D',
       marginBottom: 3,
       textTransform: 'uppercase',
     },
     custodyBannerText: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: '#166534',
       lineHeight: 15,
     },
@@ -5868,7 +5868,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? colors.surfaceSunken : '#F8FAFC',
       borderWidth: 1.5,
       borderColor: colors.line,
-      borderRadius: 9,
+      borderRadius: 10,
       paddingVertical: 10,
       paddingHorizontal: 12,
       flexDirection: 'row',
@@ -5890,7 +5890,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       fontWeight: '700',
     },
     penaltyMethodSub: {
-      fontSize: 10,
+      fontSize: 11,
       color: colors.inkMuted,
       marginTop: 2,
     },
@@ -5912,7 +5912,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
     },
     depositKpiLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: colors.inkSoft,
       letterSpacing: 0.5,
@@ -5930,7 +5930,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       gap: 4,
     },
     depositKpiSubText: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.inkSoft,
     },
     fiduciaryBanner: {
@@ -5959,7 +5959,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 2,
     },
     fiduciaryBannerText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: '#15803D',
       lineHeight: 16,
     },
@@ -6001,7 +6001,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 4,
     },
     depositRecordBadgeText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: '#15803D',
     },
@@ -6023,7 +6023,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       gap: 5,
     },
     depositRecordMetaText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     txnStatGrid: {
@@ -6051,7 +6051,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 2,
     },
     txnStatLbl: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '600',
       color: colors.inkSoft,
       textAlign: 'center',
@@ -6088,7 +6088,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     cashClaimPillText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       color: '#B45309',
       letterSpacing: 0.5,
@@ -6100,7 +6100,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 4,
     },
     cashClaimId: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       color: '#92400E',
       fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace',
@@ -6116,7 +6116,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 4,
     },
     cashClaimMetaText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: '#92400E',
     },
     cashClaimNote: {
@@ -6195,7 +6195,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: '#065F46',
     },
     managerPayoutBannerSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: '#047857',
       marginTop: 2,
     },
@@ -6249,7 +6249,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: '#10B981',
     },
     filterChipText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -6282,7 +6282,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 4,
     },
     cashClaimTagText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: '#B45309',
     },
@@ -6304,7 +6304,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#FEE2E2',
     },
     directionBadgeText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
     },
     directionInflowText: {
@@ -6333,7 +6333,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       gap: 8,
     },
     txnDetailLabel: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       flexShrink: 0,
     },
@@ -6365,7 +6365,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     voucherPillSlateText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
     },
@@ -6376,17 +6376,17 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     voucherPillAmberText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       color: '#B45309',
     },
     directSettleText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       fontStyle: 'italic',
     },
     txnRefSub: {
-      fontSize: 10,
+      fontSize: 11,
       color: colors.inkMuted,
       marginTop: 2,
     },
@@ -6418,7 +6418,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#FEE2E2',
     },
     txnStatusText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
     },
     txnStatusGreenText: {
@@ -6444,7 +6444,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     confirmSmallBtnText: {
       color: '#FFFFFF',
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
     },
     declineSmallBtn: {
@@ -6458,7 +6458,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     declineSmallBtnText: {
       color: colors.inkSoft,
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
     },
     viewVoucherLink: {
@@ -6602,7 +6602,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     receiptSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -6615,7 +6615,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     receiptStampText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       color: '#15803D',
     },
@@ -6627,7 +6627,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 16,
     },
     receiptAmountLabel: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       letterSpacing: 0.5,
@@ -6639,7 +6639,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: '#059669',
     },
     receiptMethodRail: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 4,
       fontWeight: '600',
@@ -6654,7 +6654,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
     },
     receiptGridLbl: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     receiptGridVal: {
@@ -6663,7 +6663,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     receiptGridSub: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.inkSoft,
     },
     cryptoSealBox: {
@@ -6673,7 +6673,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 16,
     },
     cryptoSealText: {
-      fontSize: 9.5,
+      fontSize: 11,
       color: colors.inkSoft,
       fontFamily: 'monospace',
       lineHeight: 14,
@@ -6787,7 +6787,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 4,
     },
     rentUnitBadgeText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: colors.navy,
     },
@@ -6807,7 +6807,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       gap: 4,
     },
     rentContactText: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     rentDetailsGrid: {
@@ -6822,7 +6822,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     rentGridLabel: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkMuted,
       textTransform: 'uppercase',
@@ -6835,7 +6835,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 2,
     },
     rentGridSub: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -6887,7 +6887,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     statusTextBlue: {
       color: '#1D4ED8',
       fontWeight: '700',
-      fontSize: 11,
+      fontSize: 12,
     },
     settledActionRow: {
       flex: 1,
@@ -6923,7 +6923,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       gap: 4,
     },
     rentViewReceiptBtnText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: '#1D4ED8',
     },
@@ -6946,7 +6946,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     receiptColLabel: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkMuted,
       textTransform: 'uppercase',
@@ -6959,7 +6959,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 2,
     },
     receiptColSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },

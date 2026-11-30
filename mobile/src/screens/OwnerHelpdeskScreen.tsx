@@ -490,7 +490,7 @@ export const OwnerHelpdeskScreen: React.FC<OwnerHelpdeskScreenProps> = ({
                       activeOpacity={0.8}
                     >
                       <Feather name="check" size={11} color={isDark ? '#34D399' : '#15803D'} />
-                      <Text style={{ fontSize: 11, fontWeight: '700', color: isDark ? '#34D399' : '#15803D' }}>
+                      <Text style={{ fontSize: 12, fontWeight: '700', color: isDark ? '#34D399' : '#15803D' }}>
                         Resolve
                       </Text>
                     </TouchableOpacity>
@@ -1046,7 +1046,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     statusBadgeText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
     },
     ticketSubject: {
@@ -1073,7 +1073,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     categoryBadgeText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '600',
     },
     priorityBadge: {
@@ -1082,7 +1082,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     priorityBadgeText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '600',
     },
     replyBox: {
@@ -1093,7 +1093,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginVertical: 6,
     },
     replyLabel: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
       marginBottom: 2,
     },
@@ -1112,7 +1112,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
     },
     ticketDate: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     inlineResolvePill: {
@@ -1182,7 +1182,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       gap: 4,
     },
     metaStripLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       letterSpacing: 0.4,
     },
@@ -1191,7 +1191,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       fontWeight: '700',
     },
     detailLabel: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: colors.inkSoft,
       marginTop: 10,
@@ -1208,7 +1208,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       lineHeight: 20,
     },
     detailTimestamp: {
-      fontSize: 11,
+      fontSize: 12,
       marginTop: 4,
     },
     modalReplyBox: {
@@ -1224,7 +1224,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 12,
     },
     modalReplyLabel: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       marginBottom: 4,
     },
@@ -1357,7 +1357,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     metricLabel: {
-      fontSize: 11,
+      fontSize: 12,
       marginBottom: 2,
     },
     metricVal: {

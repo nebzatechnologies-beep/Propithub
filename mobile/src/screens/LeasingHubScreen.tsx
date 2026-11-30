@@ -1737,7 +1737,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                           paddingVertical: 1,
                         }}
                       >
-                        <Text style={{ fontSize: 10, fontWeight: '700', color: '#FFFFFF' }}>
+                        <Text style={{ fontSize: 11, fontWeight: '700', color: '#FFFFFF' }}>
                           {myRenewals.length}
                         </Text>
                       </View>
@@ -1786,7 +1786,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                           paddingVertical: 1,
                         }}
                       >
-                        <Text style={{ fontSize: 10, fontWeight: '700', color: '#FFFFFF' }}>
+                        <Text style={{ fontSize: 11, fontWeight: '700', color: '#FFFFFF' }}>
                           {myEnquiries.length}
                         </Text>
                       </View>
@@ -2375,7 +2375,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                               {tmpl.title}
                             </Text>
                             <Text
-                              style={{ fontSize: 11, color: colors.inkSoft, marginTop: 1 }}
+                              style={{ fontSize: 12, color: colors.inkSoft, marginTop: 1 }}
                               numberOfLines={1}
                               ellipsizeMode="middle"
                             >
@@ -2394,7 +2394,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                             }}
                           >
                             <Text
-                              style={{ fontSize: 10, fontWeight: '600', color: colors.inkSoft }}
+                              style={{ fontSize: 11, fontWeight: '600', color: colors.inkSoft }}
                               numberOfLines={1}
                             >
                               {tmpl.propertyName || 'All Properties'}
@@ -2409,7 +2409,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, flex: 1, marginRight: 6 }}>
                             <Feather name="calendar" size={12} color={colors.inkSoft} />
-                            <Text style={{ fontSize: 10.5, color: colors.inkSoft }} numberOfLines={1}>
+                            <Text style={{ fontSize: 11, color: colors.inkSoft }} numberOfLines={1}>
                               {tmpl.uploadedAt ? tmpl.uploadedAt.split('T')[0] : 'Active'}
                             </Text>
                           </View>
@@ -2439,7 +2439,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                               activeOpacity={0.7}
                             >
                               <Feather name="eye" size={12} color={colors.navy} />
-                              <Text style={{ fontSize: 11, fontWeight: '600', color: colors.navy }}>View</Text>
+                              <Text style={{ fontSize: 12, fontWeight: '600', color: colors.navy }}>View</Text>
                             </TouchableOpacity>
 
                             {/* Download */}
@@ -2470,7 +2470,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                               activeOpacity={0.7}
                             >
                               <Feather name="download" size={12} color="#059669" />
-                              <Text style={{ fontSize: 11, fontWeight: '700', color: '#059669' }}>Save</Text>
+                              <Text style={{ fontSize: 12, fontWeight: '700', color: '#059669' }}>Save</Text>
                             </TouchableOpacity>
 
                             {/* Delete (Owner or Admin) */}
@@ -2561,16 +2561,16 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                             <Text style={{ fontSize: 14, fontWeight: '700', color: colors.navy }}>{agreementTitle}</Text>
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 }}>
                               <View style={{ backgroundColor: isDark ? colors.surfaceSunken : '#F1F5F9', borderWidth: 1, borderColor: colors.line, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4 }}>
-                                <Text style={{ fontSize: 10, fontFamily: 'monospace', fontWeight: '700', color: colors.inkSoft }}>{shortDraftId}</Text>
+                                <Text style={{ fontSize: 11, fontFamily: 'monospace', fontWeight: '700', color: colors.inkSoft }}>{shortDraftId}</Text>
                               </View>
-                              <Text style={{ fontSize: 11, color: colors.inkSoft }}>
+                              <Text style={{ fontSize: 12, color: colors.inkSoft }}>
                                 {d.executionMode === 'already_executed_offline' ? 'Paper Lease' : 'Digital Offer'}
                               </Text>
                             </View>
                           </View>
                           <View style={{ backgroundColor: '#FEF3C7', borderWidth: 1, borderColor: '#FCD34D', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                             <Feather name="bookmark" size={11} color="#92400E" />
-                            <Text style={{ fontSize: 10.5, fontWeight: '700', color: '#92400E' }}>Step {d.draftStep || 1} of 3</Text>
+                            <Text style={{ fontSize: 11, fontWeight: '700', color: '#92400E' }}>Step {d.draftStep || 1} of 3</Text>
                           </View>
                         </View>
 
@@ -2578,13 +2578,13 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                         <View style={{ backgroundColor: isDark ? colors.surfaceSunken : '#F8FAFC', borderRadius: 8, padding: 10, marginVertical: 8, gap: 6 }}>
                           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                             <View style={{ flex: 1 }}>
-                              <Text style={{ fontSize: 10.5, color: colors.inkSoft }}>Unit & Property</Text>
+                              <Text style={{ fontSize: 11, color: colors.inkSoft }}>Unit & Property</Text>
                               <Text style={{ fontSize: 12, fontWeight: '600', color: hasUnit ? colors.navy : colors.inkSoft, fontStyle: hasUnit ? 'normal' : 'italic' }}>
                                 {hasUnit ? `Unit ${d.unit} • ${propName || 'Property'}` : 'Pending Unit (Step 2)'}
                               </Text>
                             </View>
                             <View style={{ flex: 1, alignItems: 'flex-end' }}>
-                              <Text style={{ fontSize: 10.5, color: colors.inkSoft }}>Target Resident</Text>
+                              <Text style={{ fontSize: 11, color: colors.inkSoft }}>Target Resident</Text>
                               <Text style={{ fontSize: 12, fontWeight: '600', color: hasTenant ? colors.navy : colors.inkSoft, fontStyle: hasTenant ? 'normal' : 'italic' }}>
                                 {hasTenant ? d.tenant : 'Pending Resident (Step 1)'}
                               </Text>
@@ -2593,14 +2593,14 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
 
                           <View style={{ flexDirection: 'row', justifyContent: 'space-between', borderTopWidth: 1, borderTopColor: colors.line, paddingTop: 6 }}>
                             <View>
-                              <Text style={{ fontSize: 10.5, color: colors.inkSoft }}>Rent & Term</Text>
+                              <Text style={{ fontSize: 11, color: colors.inkSoft }}>Rent & Term</Text>
                               <Text style={{ fontSize: 12, fontWeight: '700', color: colors.navy }}>
                                 {d.rent ? `${format(d.rent, d.currency || viewCurrency)}/mo` : 'Rent pending'}
                               </Text>
                             </View>
                             <View style={{ alignItems: 'flex-end' }}>
-                              <Text style={{ fontSize: 10.5, color: colors.inkSoft }}>Attached Document</Text>
-                              <Text style={{ fontSize: 11, color: hasDoc ? '#059669' : colors.inkSoft, fontStyle: hasDoc ? 'normal' : 'italic' }}>
+                              <Text style={{ fontSize: 11, color: colors.inkSoft }}>Attached Document</Text>
+                              <Text style={{ fontSize: 12, color: hasDoc ? '#059669' : colors.inkSoft, fontStyle: hasDoc ? 'normal' : 'italic' }}>
                                 {hasDoc ? (d.initialAgreementName || 'Attached PDF ✓') : 'Pending upload (Step 3)'}
                               </Text>
                             </View>
@@ -2615,7 +2615,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                             activeOpacity={0.8}
                           >
                             <Feather name="user-check" size={13} color="#FFFFFF" />
-                            <Text style={{ fontSize: 11.5, fontWeight: '700', color: '#FFFFFF' }}>Assign & Issue</Text>
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: '#FFFFFF' }}>Assign & Issue</Text>
                           </TouchableOpacity>
 
                           <TouchableOpacity
@@ -2623,7 +2623,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                             onPress={() => handleOpenDraftModal(d.id, d.draftStep || 1)}
                             activeOpacity={0.8}
                           >
-                            <Text style={{ fontSize: 11.5, fontWeight: '600', color: colors.navy }}>Edit</Text>
+                            <Text style={{ fontSize: 12, fontWeight: '600', color: colors.navy }}>Edit</Text>
                           </TouchableOpacity>
 
                           <TouchableOpacity
@@ -3065,8 +3065,8 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                       >
                         <Feather name="check-circle" size={14} color="#059669" />
                         <View style={{ flex: 1 }}>
-                          <Text style={{ fontSize: 11.5, fontWeight: '700', color: '#065F46' }}>{idDoc.name}</Text>
-                          <Text style={{ fontSize: 10.5, color: '#6B7280' }} numberOfLines={1}>{idDoc.fileName}</Text>
+                          <Text style={{ fontSize: 12, fontWeight: '700', color: '#065F46' }}>{idDoc.name}</Text>
+                          <Text style={{ fontSize: 11, color: '#6B7280' }} numberOfLines={1}>{idDoc.fileName}</Text>
                         </View>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                           <TouchableOpacity
@@ -3240,8 +3240,8 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                       >
                         <Feather name="check-circle" size={13} color="#059669" />
                         <View style={{ flex: 1 }}>
-                          <Text style={{ fontSize: 11.5, fontWeight: '700', color: '#065F46' }}>{idDoc.name}</Text>
-                          <Text style={{ fontSize: 10.5, color: '#6B7280' }} numberOfLines={1}>{idDoc.fileName}</Text>
+                          <Text style={{ fontSize: 12, fontWeight: '700', color: '#065F46' }}>{idDoc.name}</Text>
+                          <Text style={{ fontSize: 11, color: '#6B7280' }} numberOfLines={1}>{idDoc.fileName}</Text>
                         </View>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                           <TouchableOpacity
@@ -3909,7 +3909,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                           onPress={() => setShowTenantDetailsEdit(false)}
                           style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, backgroundColor: isDark ? colors.surface : '#F1F5F9' }}
                         >
-                          <Text style={{ fontSize: 11.5, color: colors.inkSoft }}>Cancel</Text>
+                          <Text style={{ fontSize: 12, color: colors.inkSoft }}>Cancel</Text>
                         </TouchableOpacity>
                       </View>
 
@@ -4050,7 +4050,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                             >
                               <Text
                                 style={{
-                                  fontSize: 10,
+                                  fontSize: 11,
                                   fontWeight: '700',
                                   color: isNewTenantMode
                                     ? '#92400E'
@@ -4073,18 +4073,18 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                           </View>
                           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 3 }}>
                             {(selectedTenantObj?.email || uploadTenantEmail) ? (
-                              <Text style={{ fontSize: 11.5, color: '#059669' }}>
+                              <Text style={{ fontSize: 12, color: '#059669' }}>
                                 ✉ {selectedTenantObj?.email || uploadTenantEmail}
                               </Text>
                             ) : null}
                             {(selectedTenantObj?.phone || uploadTenantPhone) ? (
-                              <Text style={{ fontSize: 11.5, color: '#059669' }}>
+                              <Text style={{ fontSize: 12, color: '#059669' }}>
                                 ☎ {selectedTenantObj?.phone || uploadTenantPhone}
                               </Text>
                             ) : null}
                             {(!selectedTenantObj?.email && !uploadTenantEmail) && (
                               <TouchableOpacity onPress={() => setShowTenantDetailsEdit(true)}>
-                                <Text style={{ fontSize: 11.5, color: '#059669', fontStyle: 'italic', textDecorationLine: 'underline' }}>
+                                <Text style={{ fontSize: 12, color: '#059669', fontStyle: 'italic', textDecorationLine: 'underline' }}>
                                   + Add Email & Phone
                                 </Text>
                               </TouchableOpacity>
@@ -4105,7 +4105,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                           }}
                           onPress={() => setShowTenantDetailsEdit(true)}
                         >
-                          <Text style={{ fontSize: 11.5, fontWeight: '600', color: colors.navy }}>Edit</Text>
+                          <Text style={{ fontSize: 12, fontWeight: '600', color: colors.navy }}>Edit</Text>
                         </TouchableOpacity>
                         <TouchableOpacity
                           style={{
@@ -4126,7 +4126,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                             setShowTenantDropdown(true);
                           }}
                         >
-                          <Text style={{ fontSize: 11.5, fontWeight: '600', color: colors.inkSoft }}>Change</Text>
+                          <Text style={{ fontSize: 12, fontWeight: '600', color: colors.inkSoft }}>Change</Text>
                         </TouchableOpacity>
                       </View>
                     </View>
@@ -4231,11 +4231,11 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                           {isLoadingCandidates ? (
                             <View style={{ padding: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
                               <ActivityIndicator size="small" color="#059669" />
-                              <Text style={{ fontSize: 11.5, color: colors.inkSoft }}>Querying registered users & tenants...</Text>
+                              <Text style={{ fontSize: 12, color: colors.inkSoft }}>Querying registered users & tenants...</Text>
                             </View>
                           ) : null}
 
-                          <Text style={{ fontSize: 10.5, fontWeight: '700', color: colors.inkSoft, paddingHorizontal: 12, paddingTop: 8, paddingBottom: 4, letterSpacing: 0.5 }}>
+                          <Text style={{ fontSize: 11, fontWeight: '700', color: colors.inkSoft, paddingHorizontal: 12, paddingTop: 8, paddingBottom: 4, letterSpacing: 0.5 }}>
                             AVAILABLE USERS & RESIDENTS ({filteredTenantCandidates.length})
                           </Text>
 
@@ -4292,10 +4292,10 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                                     <Text style={{ fontSize: 13, fontWeight: '600', color: colors.navy }}>{t.name}</Text>
                                     <View style={{ backgroundColor: badgeBg, paddingHorizontal: 5, paddingVertical: 1.5, borderRadius: 4 }}>
-                                      <Text style={{ fontSize: 9, fontWeight: '700', color: badgeColor }}>{badgeLabel}</Text>
+                                      <Text style={{ fontSize: 11, fontWeight: '700', color: badgeColor }}>{badgeLabel}</Text>
                                     </View>
                                   </View>
-                                  <Text style={{ fontSize: 11, color: colors.inkSoft, marginTop: 2 }}>
+                                  <Text style={{ fontSize: 12, color: colors.inkSoft, marginTop: 2 }}>
                                     {t.email || 'No email'}{t.phone ? ` • ${t.phone}` : ''}{t.unit ? ` • Unit ${t.unit}` : ''}
                                   </Text>
                                 </View>
@@ -4306,7 +4306,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
 
                           {filteredTenantCandidates.length > 15 && (
                             <View style={{ padding: 8, alignItems: 'center' }}>
-                              <Text style={{ fontSize: 11, color: colors.inkSoft }}>
+                              <Text style={{ fontSize: 12, color: colors.inkSoft }}>
                                 + {filteredTenantCandidates.length - 15} more candidates. Keep typing to filter...
                               </Text>
                             </View>
@@ -4441,7 +4441,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                                 <Text style={[styles.dropdownMenuText, isSelected && { fontWeight: '700', color: '#059669' }]}>
                                   Unit {uNum}{propName ? ` • ${propName}` : ''}
                                 </Text>
-                                <Text style={{ fontSize: 11, color: isVacant ? '#059669' : '#D97706', marginTop: 1 }}>
+                                <Text style={{ fontSize: 12, color: isVacant ? '#059669' : '#D97706', marginTop: 1 }}>
                                   {u.status ? u.status.charAt(0).toUpperCase() + u.status.slice(1) : 'Vacant'}
                                 </Text>
                               </View>
@@ -4693,7 +4693,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
 
                       {offlineDepositCollected && (
                         <View style={{ marginTop: 8 }}>
-                          <Text style={{ fontSize: 11, color: colors.inkSoft, marginBottom: 4 }}>Payment Reference / Receipt Note</Text>
+                          <Text style={{ fontSize: 12, color: colors.inkSoft, marginBottom: 4 }}>Payment Reference / Receipt Note</Text>
                           <TextInput
                             style={[styles.modalInput, { backgroundColor: isDark ? colors.surfaceSunken : '#FFFFFF', color: colors.navy, marginBottom: 0 }]}
                             value={offlineDepositRef}
@@ -4722,7 +4722,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                         }}
                         onPress={() => setUploadAgreementSource('upload')}
                       >
-                        <Text style={{ fontSize: 11, fontWeight: '700', color: uploadAgreementSource === 'upload' ? '#FFFFFF' : colors.inkSoft }}>
+                        <Text style={{ fontSize: 12, fontWeight: '700', color: uploadAgreementSource === 'upload' ? '#FFFFFF' : colors.inkSoft }}>
                           📁 Upload File
                         </Text>
                       </TouchableOpacity>
@@ -4736,7 +4736,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                         }}
                         onPress={() => setUploadAgreementSource('library')}
                       >
-                        <Text style={{ fontSize: 11, fontWeight: '700', color: uploadAgreementSource === 'library' ? '#FFFFFF' : colors.inkSoft }}>
+                        <Text style={{ fontSize: 12, fontWeight: '700', color: uploadAgreementSource === 'library' ? '#FFFFFF' : colors.inkSoft }}>
                           📄 Select from Library ({myTemplates.length})
                         </Text>
                       </TouchableOpacity>
@@ -4888,7 +4888,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                                       >
                                         {t.title}
                                       </Text>
-                                      <Text style={{ fontSize: 10.5, color: colors.inkSoft, marginTop: 1 }} numberOfLines={1}>
+                                      <Text style={{ fontSize: 11, color: colors.inkSoft, marginTop: 1 }} numberOfLines={1}>
                                         {t.fileName} • {t.fileSizeKb || 450} KB
                                       </Text>
                                     </View>
@@ -4939,7 +4939,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                           <Text style={{ fontSize: 13, fontWeight: '700', color: '#0F172A' }}>
                             Request Resident ID Verification Documents
                           </Text>
-                          <Text style={{ fontSize: 11, color: '#64748B', marginTop: 1 }}>
+                          <Text style={{ fontSize: 12, color: '#64748B', marginTop: 1 }}>
                             {uploadRequireIds
                               ? 'Resident must provide these ID documents for verification.'
                               : 'Require resident identity verification (Aadhaar, Voter ID, Passport, etc.)'}
@@ -4948,7 +4948,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                       </View>
                       {uploadRequireIds && (
                         <View style={{ backgroundColor: '#ECFDF5', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 12 }}>
-                          <Text style={{ fontSize: 11, fontWeight: '700', color: '#059669' }}>
+                          <Text style={{ fontSize: 12, fontWeight: '700', color: '#059669' }}>
                             {uploadIdList.length} ID{uploadIdList.length === 1 ? '' : 's'} Required
                           </Text>
                         </View>
@@ -4957,7 +4957,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
 
                     {uploadRequireIds && (
                       <View style={{ marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: '#F1F5F9' }}>
-                        <Text style={{ fontSize: 11, fontWeight: '700', color: '#64748B', marginBottom: 6, letterSpacing: 0.3 }}>
+                        <Text style={{ fontSize: 12, fontWeight: '700', color: '#64748B', marginBottom: 6, letterSpacing: 0.3 }}>
                           QUICK ADD SUGGESTIONS
                         </Text>
                         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
@@ -4980,7 +4980,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                                   setUploadIdList([...uploadIdList, { id: `id_${Date.now()}_${Math.random()}`, name: preset }]);
                                 }}
                               >
-                                <Text style={{ fontSize: 11, fontWeight: '600', color: isAdded ? '#94A3B8' : '#059669' }}>
+                                <Text style={{ fontSize: 12, fontWeight: '600', color: isAdded ? '#94A3B8' : '#059669' }}>
                                   {isAdded ? '✓ ' : '+ '}
                                   {preset}
                                 </Text>
@@ -4989,7 +4989,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                           })}
                         </View>
 
-                        <Text style={{ fontSize: 11, fontWeight: '700', color: '#64748B', marginBottom: 6, letterSpacing: 0.3 }}>
+                        <Text style={{ fontSize: 12, fontWeight: '700', color: '#64748B', marginBottom: 6, letterSpacing: 0.3 }}>
                           REQUIRED ID DOCUMENT LIST
                         </Text>
                         <View style={{ gap: 8 }}>
@@ -5037,7 +5037,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                                     }
                                   }}
                                 >
-                                  <Text style={{ fontSize: 10.5, fontWeight: '700', color: uploadOfflineTenantIds[item.id] ? '#15803D' : '#475569' }}>
+                                  <Text style={{ fontSize: 11, fontWeight: '700', color: uploadOfflineTenantIds[item.id] ? '#15803D' : '#475569' }}>
                                     {uploadOfflineTenantIds[item.id] ? 'Attached ✓' : 'Upload File'}
                                   </Text>
                                 </TouchableOpacity>
@@ -5071,7 +5071,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                           onPress={() => setUploadIdList([...uploadIdList, { id: `id_${Date.now()}_${Math.random()}`, name: '' }])}
                         >
                           <Feather name="plus" size={13} color="#059669" />
-                          <Text style={{ fontSize: 11.5, fontWeight: '600', color: '#059669' }}>
+                          <Text style={{ fontSize: 12, fontWeight: '600', color: '#059669' }}>
                             Add Custom ID Requirement
                           </Text>
                         </TouchableOpacity>
@@ -5544,7 +5544,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: '#92400E',
     },
     limitWarningSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: '#B45309',
       marginTop: 2,
     },
@@ -5639,7 +5639,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 8,
     },
     agreementCode: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       letterSpacing: 0.5,
@@ -5673,7 +5673,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#FEF3C7',
     },
     statusBadgeText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
     },
@@ -5684,7 +5684,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: '#D97706',
     },
     stepBadgeSubtext: {
-      fontSize: 9.5,
+      fontSize: 11,
       color: '#D97706',
       fontWeight: '700',
       marginTop: 3,
@@ -5707,7 +5707,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     agGridLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       letterSpacing: 0.5,
@@ -5724,7 +5724,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.ink,
     },
     agGridSub: {
-      fontSize: 10,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -5747,7 +5747,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       maxWidth: '100%',
     },
     docBadgeText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: '#B45309',
       flex: 1,
@@ -5765,7 +5765,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       maxWidth: '100%',
     },
     docBadgeSignedText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
       color: '#065F46',
       flex: 1,
@@ -5790,13 +5790,13 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginLeft: 6,
     },
     approvalRequiredFile: {
-      fontSize: 11,
+      fontSize: 12,
       color: '#B45309',
       marginBottom: 8,
     },
     approveLeaseBtn: {
       backgroundColor: '#D97706',
-      borderRadius: 7,
+      borderRadius: 8,
       paddingVertical: 8,
       flexDirection: 'row',
       justifyContent: 'center',
@@ -5823,10 +5823,10 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: '#1E40AF',
     },
     depositPendingSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: '#3B82F6',
       marginTop: 2,
-      lineHeight: 15,
+      lineHeight: 16,
     },
     cardActionsRow: {
       flexDirection: 'row',
@@ -5900,7 +5900,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     renewalNoticeText: {
       flex: 1,
-      fontSize: 11.5,
+      fontSize: 12,
       color: '#1E40AF',
       lineHeight: 16,
     },
@@ -5916,7 +5916,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     renewalBoxLabel: {
-      fontSize: 10,
+      fontSize: 11,
       color: colors.inkSoft,
       marginBottom: 2,
     },
@@ -5932,7 +5932,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 8,
     },
     termsSnippetText: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     renewalActionRow: {
@@ -5955,7 +5955,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 5,
     },
     offerNextTermBtnText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.navy,
     },
@@ -6011,7 +6011,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 3,
     },
     trustScoreText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       color: '#065F46',
     },
@@ -6026,7 +6026,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 3,
     },
     kycVerifiedText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '600',
       color: '#1D4ED8',
     },
@@ -6043,12 +6043,12 @@ const createStyles = (colors: any, isDark: boolean) =>
       width: '50%',
     },
     appGridLabel: {
-      fontSize: 10,
+      fontSize: 11,
       color: colors.inkSoft,
       marginBottom: 1,
     },
     appGridVal: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.navy,
     },
@@ -6061,15 +6061,15 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 10,
     },
     appNoteLabel: {
-      fontSize: 9,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       marginBottom: 2,
     },
     appNoteText: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.ink,
-      lineHeight: 15,
+      lineHeight: 16,
     },
     appActionRow: {
       flexDirection: 'row',
@@ -6117,7 +6117,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 4,
     },
     appSettledText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: '#065F46',
     },
@@ -6173,7 +6173,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 2,
     },
     modalFieldLabel: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.inkSoft,
       marginBottom: 6,
@@ -6221,7 +6221,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 12,
     },
     detailsSectionTitle: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       letterSpacing: 0.5,
@@ -6256,7 +6256,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     detailsDocSub: {
-      fontSize: 10,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -6277,7 +6277,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     approvalInspectionSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -6290,13 +6290,13 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 14,
     },
     approvalDepositLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: '#1E40AF',
       marginBottom: 3,
     },
     approvalDepositText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: '#1E3A8A',
       lineHeight: 16,
     },
@@ -6342,7 +6342,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
       alignItems: 'center',
       paddingVertical: 7,
-      borderRadius: 7,
+      borderRadius: 8,
       borderWidth: 1,
       borderColor: colors.line,
       backgroundColor: colors.surface,
@@ -6352,7 +6352,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#ECFDF5',
     },
     escalationPillText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -6372,11 +6372,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'space-between',
     },
     calcLabel: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     calcVal: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.navy,
       fontWeight: '600',
     },
@@ -6389,7 +6389,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
       alignItems: 'center',
       paddingVertical: 7,
-      borderRadius: 7,
+      borderRadius: 8,
       borderWidth: 1,
       borderColor: colors.line,
       backgroundColor: colors.surface,
@@ -6399,7 +6399,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#EFF6FF',
     },
     durationPillText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -6418,7 +6418,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     dateLabel: {
-      fontSize: 10,
+      fontSize: 11,
       color: colors.inkSoft,
       marginBottom: 2,
     },
@@ -6454,7 +6454,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
       alignItems: 'center',
       paddingVertical: 7,
-      borderRadius: 7,
+      borderRadius: 8,
       borderWidth: 1,
       borderColor: colors.line,
       backgroundColor: colors.surface,
@@ -6491,7 +6491,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginLeft: 8,
     },
     workflowCardDesc: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 6,
       marginLeft: 26,
@@ -6506,7 +6506,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 10,
     },
     offlineDepositLabel: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.navy,
       marginLeft: 8,
@@ -6529,7 +6529,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     documentFileSize: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -6542,7 +6542,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 3,
     },
     readyBadgeText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       color: '#059669',
     },
@@ -6602,12 +6602,12 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#059669',
     },
     wizardStepCircleText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: '#64748B',
     },
     wizardStepLabel: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '500',
       color: colors.inkSoft,
       textAlign: 'center',
@@ -6734,7 +6734,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 10,
     },
     selectedTenantText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: '#065F46',
       flex: 1,
     },
@@ -6767,7 +6767,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: 'transparent',
     },
     wizardStepText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },

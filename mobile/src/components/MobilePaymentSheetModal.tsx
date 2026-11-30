@@ -600,7 +600,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   sheetSubtitle: {
-    fontSize: 10.5,
+    fontSize: 11,
     fontWeight: '700',
     letterSpacing: 0.4,
   },
@@ -620,7 +620,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   amountLabel: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     letterSpacing: 0.6,
   },
@@ -630,7 +630,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   refLabel: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     letterSpacing: 0.5,
   },
@@ -676,7 +676,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   customerEmail: {
-    fontSize: 11.5,
+    fontSize: 12,
     marginTop: 1,
   },
   sslBadge: {
@@ -689,7 +689,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   sslBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: '#15803D',
   },
@@ -697,7 +697,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   methodsHeader: {
-    fontSize: 10.5,
+    fontSize: 11,
     fontWeight: '800',
     letterSpacing: 0.5,
     marginBottom: 8,
@@ -733,7 +733,7 @@ const styles = StyleSheet.create({
     color: '#166534',
   },
   securityText: {
-    fontSize: 11.5,
+    fontSize: 12,
     color: '#15803D',
     marginTop: 2,
     lineHeight: 16,

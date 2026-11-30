@@ -1334,7 +1334,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                               >
                                 <Text
                                   style={{
-                                    fontSize: 10,
+                                    fontSize: 11,
                                     fontWeight: '700',
                                     color: u.status === 'vacant' ? '#059669' : '#64748B',
                                   }}
@@ -1397,7 +1397,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                     }}
                     onPress={() => setNewAgreementSource('upload')}
                   >
-                    <Text style={{ fontSize: 11, fontWeight: '700', color: newAgreementSource === 'upload' ? '#FFFFFF' : colors.inkSoft }}>
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: newAgreementSource === 'upload' ? '#FFFFFF' : colors.inkSoft }}>
                       📁 Upload
                     </Text>
                   </TouchableOpacity>
@@ -1411,7 +1411,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                     }}
                     onPress={() => setNewAgreementSource('library')}
                   >
-                    <Text style={{ fontSize: 11, fontWeight: '700', color: newAgreementSource === 'library' ? '#FFFFFF' : colors.inkSoft }}>
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: newAgreementSource === 'library' ? '#FFFFFF' : colors.inkSoft }}>
                       📄 Library ({myTemplates.length})
                     </Text>
                   </TouchableOpacity>
@@ -1492,7 +1492,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                                 >
                                   {t.title}
                                 </Text>
-                                <Text style={{ fontSize: 10.5, color: colors.inkSoft, marginTop: 1 }} numberOfLines={1}>
+                                <Text style={{ fontSize: 11, color: colors.inkSoft, marginTop: 1 }} numberOfLines={1}>
                                   {t.fileName} • {t.fileSizeKb || 450} KB
                                 </Text>
                               </View>
@@ -1502,7 +1502,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                                   isSelected && { backgroundColor: '#10B981' },
                                 ]}
                               >
-                                <Text style={[{ fontSize: 10.5, fontWeight: '700', color: '#475569' }, isSelected && { color: '#FFFFFF' }]}>
+                                <Text style={[{ fontSize: 11, fontWeight: '700', color: '#475569' }, isSelected && { color: '#FFFFFF' }]}>
                                   {isSelected ? 'Selected ✓' : 'Select'}
                                 </Text>
                               </View>
@@ -1554,7 +1554,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                       </View> */}
                     </View>
 
-                    <Text style={{ fontSize: 11, color: '#64748B', marginBottom: 6 }}>
+                    <Text style={{ fontSize: 12, color: '#64748B', marginBottom: 6 }}>
                       Quick Suggestions (Tap to add):
                     </Text>
                     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
@@ -1579,7 +1579,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                               opacity: alreadyAdded ? 0.5 : 1,
                             }}
                           >
-                            <Text style={{ fontSize: 11, fontWeight: '600', color: alreadyAdded ? '#94A3B8' : '#2563EB' }}>
+                            <Text style={{ fontSize: 12, fontWeight: '600', color: alreadyAdded ? '#94A3B8' : '#2563EB' }}>
                               {alreadyAdded ? '✓ ' : '+ '}{preset}
                             </Text>
                           </TouchableOpacity>
@@ -1760,7 +1760,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                           }}
                         >
                           <View style={[styles.candidateAvatar, { width: 32, height: 32, borderRadius: 16 }]}>
-                            <Text style={[styles.candidateAvatarText, { fontSize: 11 }]}>
+                            <Text style={[styles.candidateAvatarText, { fontSize: 12 }]}>
                               {c.name
                                 .split(' ')
                                 .map((n) => n[0])
@@ -1771,7 +1771,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                           </View>
                           <View style={{ flex: 1, marginLeft: 8 }}>
                             <Text style={{ fontSize: 12.5, fontWeight: '700', color: '#0F172A' }}>{c.name}</Text>
-                            <Text style={{ fontSize: 11, color: '#64748B' }}>{c.phone || c.email}</Text>
+                            <Text style={{ fontSize: 12, color: '#64748B' }}>{c.phone || c.email}</Text>
                           </View>
                           <Feather name="plus-circle" size={16} color="#059669" />
                         </TouchableOpacity>
@@ -1852,7 +1852,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                               >
                                 <Text
                                   style={{
-                                    fontSize: 10,
+                                    fontSize: 11,
                                     fontWeight: '700',
                                     color: u.status === 'vacant' ? '#059669' : '#64748B',
                                   }}
@@ -1944,7 +1944,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                     }}
                     onPress={() => setReqAgreementSource('upload')}
                   >
-                    <Text style={{ fontSize: 11, fontWeight: '700', color: reqAgreementSource === 'upload' ? '#FFFFFF' : colors.inkSoft }}>
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: reqAgreementSource === 'upload' ? '#FFFFFF' : colors.inkSoft }}>
                       📁 Upload
                     </Text>
                   </TouchableOpacity>
@@ -1958,7 +1958,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                     }}
                     onPress={() => setReqAgreementSource('library')}
                   >
-                    <Text style={{ fontSize: 11, fontWeight: '700', color: reqAgreementSource === 'library' ? '#FFFFFF' : colors.inkSoft }}>
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: reqAgreementSource === 'library' ? '#FFFFFF' : colors.inkSoft }}>
                       📄 Library ({myTemplates.length})
                     </Text>
                   </TouchableOpacity>
@@ -2039,7 +2039,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                                 >
                                   {t.title}
                                 </Text>
-                                <Text style={{ fontSize: 10.5, color: colors.inkSoft, marginTop: 1 }} numberOfLines={1}>
+                                <Text style={{ fontSize: 11, color: colors.inkSoft, marginTop: 1 }} numberOfLines={1}>
                                   {t.fileName} • {t.fileSizeKb || 450} KB
                                 </Text>
                               </View>
@@ -2049,7 +2049,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                                   isSelected && { backgroundColor: '#10B981' },
                                 ]}
                               >
-                                <Text style={[{ fontSize: 10.5, fontWeight: '700', color: '#475569' }, isSelected && { color: '#FFFFFF' }]}>
+                                <Text style={[{ fontSize: 11, fontWeight: '700', color: '#475569' }, isSelected && { color: '#FFFFFF' }]}>
                                   {isSelected ? 'Selected ✓' : 'Select'}
                                 </Text>
                               </View>
@@ -2095,13 +2095,13 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                         Required Verification Documents:
                       </Text>
                       <View style={{ backgroundColor: '#DBEAFE', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10 }}>
-                        <Text style={{ fontSize: 11, fontWeight: '700', color: '#1D4ED8' }}>
+                        <Text style={{ fontSize: 12, fontWeight: '700', color: '#1D4ED8' }}>
                           {reqIdList.length} ID{reqIdList.length === 1 ? '' : 's'} Required
                         </Text>
                       </View>
                     </View>
 
-                    <Text style={{ fontSize: 11, color: '#64748B', marginBottom: 6 }}>
+                    <Text style={{ fontSize: 12, color: '#64748B', marginBottom: 6 }}>
                       Quick Suggestions (Tap to add):
                     </Text>
                     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
@@ -2126,7 +2126,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                               opacity: alreadyAdded ? 0.5 : 1,
                             }}
                           >
-                            <Text style={{ fontSize: 11, fontWeight: '600', color: alreadyAdded ? '#94A3B8' : '#2563EB' }}>
+                            <Text style={{ fontSize: 12, fontWeight: '600', color: alreadyAdded ? '#94A3B8' : '#2563EB' }}>
                               {alreadyAdded ? '✓ ' : '+ '}{preset}
                             </Text>
                           </TouchableOpacity>
@@ -2139,7 +2139,7 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
                       {reqIdList.map((item, idx) => (
                         <View key={item.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                           <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: '#E0E7FF', alignItems: 'center', justifyContent: 'center' }}>
-                            <Text style={{ fontSize: 10, fontWeight: '700', color: '#4338CA' }}>{idx + 1}</Text>
+                            <Text style={{ fontSize: 11, fontWeight: '700', color: '#4338CA' }}>{idx + 1}</Text>
                           </View>
                           <TextInput
                             style={[styles.input, { flex: 1, height: 38, fontSize: 12, marginBottom: 0 }]}
@@ -2268,7 +2268,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     tabPendingBadgeText: {
       color: '#FFFFFF',
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
     },
     tabButtonActive: {
@@ -2429,7 +2429,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 2,
     },
     contactSub: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -2443,7 +2443,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     kycTextGreen: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
       color: isDark ? '#34D399' : '#059669',
     },
@@ -2460,7 +2460,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       width: '47%',
     },
     metricLabel: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginBottom: 2,
     },
@@ -2545,7 +2545,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     bannerSubtitle: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
       lineHeight: 16,
@@ -2576,7 +2576,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     badgePillText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
     },
     badgeAmber: {
@@ -2610,7 +2610,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 4,
     },
     reqPropertyText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.inkSoft,
     },
@@ -2629,7 +2629,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     reqPillarLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       letterSpacing: 0.5,
@@ -2641,7 +2641,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     reqPillarSub: {
-      fontSize: 10,
+      fontSize: 11,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -2658,7 +2658,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 4,
     },
     reqDocChipText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: isDark ? '#34D399' : '#166534',
       fontWeight: '600',
       flex: 1,
@@ -2677,7 +2677,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 4,
     },
     reqIdChipText: {
-      fontSize: 11,
+      fontSize: 12,
       color: isDark ? '#60A5FA' : '#1E40AF',
       fontWeight: '600',
       flex: 1,
@@ -2700,7 +2700,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? 'rgba(239, 68, 68, 0.15)' : '#FEF2F2',
     },
     cancelProposalText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: '#EF4444',
     },
@@ -2805,7 +2805,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'center',
     },
     dropdownBadgeSymbol: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: '#059669',
     },
@@ -2893,7 +2893,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: isDark ? '#34D399' : '#065F46',
     },
     docUploadSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: isDark ? '#A7F3D0' : '#047857',
     },
     submitBtn: {
@@ -2948,11 +2948,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     candidateEmail: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     candidatePhone: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     candidateBadge: {
@@ -2962,7 +2962,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 4,
     },
     candidateBadgeText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
       color: isDark ? '#34D399' : '#059669',
     },

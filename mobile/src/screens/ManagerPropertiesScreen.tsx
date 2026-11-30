@@ -1810,7 +1810,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingHorizontal: 10,
     },
     kpiLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       letterSpacing: 0.4,
@@ -1876,7 +1876,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: '#10B981',
     },
     chipText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -1976,7 +1976,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: 'rgba(16, 185, 129, 0.1)',
     },
     inlineAmenityText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '600',
       color: colors.inkSoft,
     },
@@ -2003,7 +2003,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 2,
     },
     occPillText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
     },
@@ -2014,7 +2014,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 2,
     },
     addressText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     collapseBtn: {
@@ -2036,11 +2036,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#10B981',
       paddingHorizontal: 10,
       paddingVertical: 5,
-      borderRadius: 7,
+      borderRadius: 8,
     },
     propActionPillPrimaryText: {
       color: '#FFFFFF',
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
     },
     propActionPill: {
@@ -2052,11 +2052,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: colors.line,
       paddingHorizontal: 10,
       paddingVertical: 5,
-      borderRadius: 7,
+      borderRadius: 8,
     },
     propActionPillText: {
       color: colors.navy,
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
     },
     unitsContainer: {
@@ -2126,7 +2126,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     unitSpecsText: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -2145,7 +2145,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: 'rgba(245, 158, 11, 0.16)',
     },
     statusPillText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
     },
     unitGrid: {
@@ -2160,7 +2160,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     gridLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       letterSpacing: 0.3,
@@ -2172,7 +2172,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 2,
     },
     gridSub: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -2183,7 +2183,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: -2,
     },
     listingLabel: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
     },
     unitFooter: {
@@ -2205,7 +2205,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'center',
     },
     unitBtnText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.navy,
     },
@@ -2218,7 +2218,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'center',
     },
     unitBtnPrimaryText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: '#FFFFFF',
     },
@@ -2297,7 +2297,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 12,
     },
     inputLabel: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.inkSoft,
       marginBottom: 5,
@@ -2331,7 +2331,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: 'rgba(16, 185, 129, 0.14)',
     },
     optionPillText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -2378,7 +2378,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     primaryBtn: {
       backgroundColor: '#10B981',
-      borderRadius: 9,
+      borderRadius: 10,
       paddingVertical: 11,
       alignItems: 'center',
       justifyContent: 'center',
@@ -2396,7 +2396,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       gap: 6,
       borderWidth: 1,
       borderColor: '#FCA5A5',
-      borderRadius: 9,
+      borderRadius: 10,
       paddingVertical: 10,
       marginTop: 8,
     },

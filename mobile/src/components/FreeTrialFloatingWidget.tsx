@@ -365,7 +365,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       backgroundColor: isDark ? '#450A0A' : '#FEE2E2',
     },
     pillText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
       marginRight: 3,
     },
@@ -470,7 +470,7 @@ const createStyles = (colors: ThemePalette, isDark: boolean) =>
       color: isDark ? '#F87171' : '#DC2626',
     },
     expiryDate: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       fontWeight: '500',
     },

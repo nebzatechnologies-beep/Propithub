@@ -607,7 +607,7 @@ const styles = StyleSheet.create({
     color: '#0F172A',
   },
   topBarSub: {
-    fontSize: 11.5,
+    fontSize: 12,
     color: '#64748B',
     marginTop: 1,
   },
@@ -651,13 +651,13 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   issuerTax: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#B45309',
     marginTop: 2,
   },
   issuerAddress: {
-    fontSize: 10.5,
+    fontSize: 11,
     color: '#64748B',
     marginTop: 3,
     lineHeight: 14,
@@ -672,7 +672,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.3,
   },
   docSubtitleText: {
-    fontSize: 9.5,
+    fontSize: 11,
     fontWeight: '600',
     color: '#64748B',
     textTransform: 'uppercase',
@@ -709,7 +709,7 @@ const styles = StyleSheet.create({
     borderColor: '#BFDBFE',
   },
   stampText: {
-    fontSize: 9,
+    fontSize: 11,
     fontWeight: '800',
     letterSpacing: 0.5,
   },
@@ -737,7 +737,7 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   metaCardLabel: {
-    fontSize: 9.5,
+    fontSize: 11,
     fontWeight: '700',
     color: '#64748B',
     textTransform: 'uppercase',
@@ -754,7 +754,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   metaCardSubText: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#64748B',
     marginTop: 2,
   },
@@ -771,7 +771,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   settledText: {
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: '700',
     color: '#059669',
   },
@@ -791,7 +791,7 @@ const styles = StyleSheet.create({
     borderBottomColor: '#CBD5E1',
   },
   tableColHeader: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#475569',
     textTransform: 'uppercase',
@@ -814,11 +814,11 @@ const styles = StyleSheet.create({
     color: '#0F172A',
   },
   tableDescSubText: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#64748B',
   },
   tableAmtSubText: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#64748B',
   },
   totalsContainer: {
@@ -866,19 +866,19 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   sectionHeader: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: '#64748B',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
   remittanceText: {
-    fontSize: 11.5,
+    fontSize: 12,
     color: '#334155',
     lineHeight: 16,
   },
   remittanceMuted: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#94A3B8',
     fontStyle: 'italic',
     marginTop: 2,
@@ -890,7 +890,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   termsText: {
-    fontSize: 10.5,
+    fontSize: 11,
     color: '#64748B',
     lineHeight: 15,
     marginTop: 4,
@@ -902,7 +902,7 @@ const styles = StyleSheet.create({
     borderTopColor: '#F1F5F9',
   },
   notesText: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#1E293B',
     fontStyle: 'italic',
   },
@@ -916,9 +916,9 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   platformLegal: {
-    fontSize: 9.5,
+    fontSize: 11,
     color: '#94A3B8',
-    lineHeight: 13,
+    lineHeight: 14,
   },
   signatoryBox: {
     alignItems: 'center',
@@ -936,12 +936,12 @@ const styles = StyleSheet.create({
     marginBottom: 3,
   },
   signatoryName: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: '#0F172A',
   },
   signatoryTitle: {
-    fontSize: 9,
+    fontSize: 11,
     color: '#64748B',
   },
   bottomActionsRow: {

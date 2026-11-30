@@ -416,7 +416,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     letterSpacing: -0.3,
   },
   headerSub: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
     marginTop: 1,
     fontWeight: '500',
@@ -460,13 +460,13 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginBottom: 14,
   },
   stampOrg: {
-    fontSize: 9.5,
+    fontSize: 11,
     fontWeight: '700',
     color: '#065F46',
     letterSpacing: 0.5,
   },
   stampRef: {
-    fontSize: 8.5,
+    fontSize: 11,
     color: '#047857',
     marginTop: 2,
     fontWeight: '600',
@@ -480,7 +480,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginBottom: 12,
   },
   docIntro: {
-    fontSize: 11.5,
+    fontSize: 12,
     color: colors.inkSoft,
     lineHeight: 16,
     marginBottom: 12,
@@ -494,13 +494,13 @@ const createStyles = (colors: any, isDark: boolean) =>
     gap: 8,
   },
   tableKey: {
-    fontSize: 10.5,
+    fontSize: 11,
     fontWeight: '700',
     color: colors.inkSoft,
     width: '38%',
   },
   tableVal: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.navy,
     width: '62%',
     fontWeight: '600',
@@ -517,7 +517,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginBottom: 8,
   },
   clauseText: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.inkSoft,
     lineHeight: 16,
     marginBottom: 6,
@@ -533,7 +533,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     marginTop: 4,
   },
   signatureText: {
-    fontSize: 10.5,
+    fontSize: 11,
     fontWeight: '600',
     color: '#166534',
     flex: 1,

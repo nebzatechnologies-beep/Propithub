@@ -429,7 +429,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     bellBadgeText: {
       color: '#FFFFFF',
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
     },
     avatarBtn: {
@@ -491,7 +491,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 999,
     },
     payerBadgeText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '600',
     },
     statusPill: {
@@ -500,7 +500,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 999,
     },
     statusPillText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
     },
     amountMethodRow: {

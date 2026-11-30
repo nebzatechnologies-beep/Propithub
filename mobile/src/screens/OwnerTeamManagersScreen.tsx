@@ -1064,7 +1064,7 @@ export const OwnerTeamManagersScreen: React.FC<OwnerTeamManagersScreenProps> = (
                       <Text style={{ fontWeight: '700', fontSize: 13, color: isSelected ? '#2563EB' : colors.navy }}>
                         {prop.name}
                       </Text>
-                      <Text style={{ fontSize: 11, color: colors.inkSoft, marginTop: 2 }} numberOfLines={1}>
+                      <Text style={{ fontSize: 12, color: colors.inkSoft, marginTop: 2 }} numberOfLines={1}>
                         {propAddr}
                       </Text>
                     </View>
@@ -1163,7 +1163,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     headerSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     ownerBadge: {
@@ -1173,7 +1173,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     ownerBadgeText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       color: colors.inkSoft,
     },
@@ -1247,7 +1247,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     sectionSub: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -1357,7 +1357,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 1,
     },
     managerPhone: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -1368,7 +1368,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     activePillText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       color: isDark ? '#34D399' : '#15803D',
     },
@@ -1379,7 +1379,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 10,
     },
     assignedHeading: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       letterSpacing: 0.5,
@@ -1402,7 +1402,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       gap: 4,
     },
     propTagText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.ink,
       fontWeight: '600',
     },
@@ -1469,7 +1469,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: colors.line,
     },
     payoutStatLabel: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       fontWeight: '600',
       marginBottom: 4,
@@ -1498,7 +1498,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     payoutMonth: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -1518,7 +1518,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 2,
     },
     payoutStatusText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: isDark ? '#34D399' : '#15803D',
     },
@@ -1530,11 +1530,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingTop: 6,
     },
     payoutRef: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     payoutMethod: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.ink,
       fontWeight: '600',
     },
@@ -1567,7 +1567,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     modalSub: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -1625,7 +1625,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 10,
     },
     passHint: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 4,
       marginBottom: 12,
@@ -1780,7 +1780,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.ink,
     },
     managerSelectChipProp: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },

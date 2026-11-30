@@ -808,7 +808,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#10B981',
     },
     subTabPillText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -833,7 +833,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     primaryCtaBtnText: {
       color: '#FFFFFF',
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
     },
     scroll: {
@@ -862,7 +862,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: '#10B981',
     },
     chipText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -916,7 +916,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? '#1E293B' : '#F1F5F9',
     },
     priorityPillText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
     },
     statusPill: {
@@ -931,7 +931,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: 'rgba(245, 158, 11, 0.16)',
     },
     statusPillText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
     },
     issueRow: {
@@ -964,7 +964,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     gridLabel: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: colors.inkSoft,
       letterSpacing: 0.3,
@@ -994,7 +994,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flexDirection: 'row',
       gap: 5,
       paddingVertical: 6,
-      borderRadius: 7,
+      borderRadius: 8,
       backgroundColor: isDark ? '#1E293B' : '#F8FAFC',
       borderWidth: 1,
       borderColor: colors.line,
@@ -1002,20 +1002,20 @@ const createStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'center',
     },
     footerBtnText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.navy,
     },
     footerBtnPrimary: {
       flex: 1,
       paddingVertical: 6,
-      borderRadius: 7,
+      borderRadius: 8,
       backgroundColor: '#10B981',
       alignItems: 'center',
       justifyContent: 'center',
     },
     footerBtnPrimaryText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
       color: '#FFFFFF',
     },
@@ -1027,7 +1027,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingHorizontal: 2,
     },
     quotaText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     avatarCircle: {
@@ -1084,7 +1084,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 12,
     },
     inputLabel: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.inkSoft,
       marginBottom: 5,
@@ -1138,7 +1138,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     primaryBtn: {
       backgroundColor: '#10B981',
-      borderRadius: 9,
+      borderRadius: 10,
       paddingVertical: 11,
       alignItems: 'center',
       justifyContent: 'center',

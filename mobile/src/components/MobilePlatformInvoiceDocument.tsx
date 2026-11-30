@@ -274,7 +274,7 @@ export const MobilePlatformInvoiceDocument: React.FC<MobilePlatformInvoiceDocume
             Payment Due Date: <Text style={{ fontWeight: '700' }}>{formatDisplayDate(invoice.dueDate)}</Text>
           </Text>
           {f.status === 'paid' ? (
-            <Text style={{ color: '#059669', fontWeight: '700', fontSize: 11, marginTop: 3, textAlign: 'right' }}>
+            <Text style={{ color: '#059669', fontWeight: '700', fontSize: 12, marginTop: 3, textAlign: 'right' }}>
               ✓ Paid{invoice.paymentMethod ? ` via ${invoice.paymentMethod}` : ''}
               {invoice.paidAt ? ` (${formatDisplayDate(invoice.paidAt)})` : ''}
             </Text>
@@ -294,11 +294,11 @@ export const MobilePlatformInvoiceDocument: React.FC<MobilePlatformInvoiceDocume
             <Text style={{ fontWeight: '700', color: '#111827', fontSize: 12 }}>
               Propithub {invoice.planName} SaaS License
             </Text>
-            <Text style={{ fontSize: 10.5, color: '#6B7280', marginTop: 2 }}>
+            <Text style={{ fontSize: 11, color: '#6B7280', marginTop: 2 }}>
               {invoice.notes || 'Monthly SaaS subscription & cloud property management platform'}
             </Text>
           </View>
-          <Text style={{ flex: 1, textAlign: 'center', color: '#4B5563', fontSize: 10.5 }}>
+          <Text style={{ flex: 1, textAlign: 'center', color: '#4B5563', fontSize: 11 }}>
             {f.periodStart} – {f.periodEnd}
           </Text>
           <Text style={{ width: 72, textAlign: 'right', fontWeight: '700', fontSize: 13, color: '#111827' }}>
@@ -311,15 +311,15 @@ export const MobilePlatformInvoiceDocument: React.FC<MobilePlatformInvoiceDocume
       <View style={styles.totalsWrap}>
         <View style={styles.totalsBox}>
           <View style={styles.totalRow}>
-            <Text style={{ color: '#4B5563', fontSize: 11.5 }}>Subtotal:</Text>
-            <Text style={{ fontWeight: '600', color: '#111827', fontSize: 11.5 }}>
+            <Text style={{ color: '#4B5563', fontSize: 12 }}>Subtotal:</Text>
+            <Text style={{ fontWeight: '600', color: '#111827', fontSize: 12 }}>
               {f.currencySymbol}{f.amount.toFixed(2)}
             </Text>
           </View>
           {f.tax > 0 ? (
             <View style={styles.totalRow}>
-              <Text style={{ color: '#4B5563', fontSize: 11.5 }}>{f.tmpl.taxLabel || 'Tax'}:</Text>
-              <Text style={{ fontWeight: '600', color: '#111827', fontSize: 11.5 }}>
+              <Text style={{ color: '#4B5563', fontSize: 12 }}>{f.tmpl.taxLabel || 'Tax'}:</Text>
+              <Text style={{ fontWeight: '600', color: '#111827', fontSize: 12 }}>
                 {f.currencySymbol}{f.tax.toFixed(2)}
               </Text>
             </View>
@@ -346,19 +346,19 @@ export const MobilePlatformInvoiceDocument: React.FC<MobilePlatformInvoiceDocume
       {/* Footer & Signatory */}
       <View style={styles.footer}>
         <View style={{ flex: 1, paddingRight: 10 }}>
-          <Text style={{ fontWeight: '600', color: '#374151', fontSize: 11 }}>{f.issuerName}</Text>
-          {f.footerNote ? <Text style={{ color: '#4B5563', fontSize: 10.5, marginTop: 2 }}>{f.footerNote}</Text> : null}
-          <Text style={{ color: '#6B7280', fontSize: 10.5, marginTop: 2 }}>
+          <Text style={{ fontWeight: '600', color: '#374151', fontSize: 12 }}>{f.issuerName}</Text>
+          {f.footerNote ? <Text style={{ color: '#4B5563', fontSize: 11, marginTop: 2 }}>{f.footerNote}</Text> : null}
+          <Text style={{ color: '#6B7280', fontSize: 11, marginTop: 2 }}>
             Electronic presentation valid without physical stamp.
           </Text>
         </View>
         <View style={styles.signatoryBox}>
           <View style={styles.signatoryLine}>
-            <Text style={{ fontWeight: '700', color: '#111827', fontSize: 11.5, textAlign: 'center' }}>
+            <Text style={{ fontWeight: '700', color: '#111827', fontSize: 12, textAlign: 'center' }}>
               {f.signatory}
             </Text>
           </View>
-          <Text style={{ fontSize: 10, color: '#6B7280', textAlign: 'center', marginTop: 2 }}>
+          <Text style={{ fontSize: 11, color: '#6B7280', textAlign: 'center', marginTop: 2 }}>
             {f.signatoryRole}
           </Text>
         </View>
@@ -385,13 +385,13 @@ const styles = StyleSheet.create({
   },
   brand: { fontSize: 18, fontWeight: '900', marginBottom: 4 },
   issuerName: { fontWeight: '700', fontSize: 12.5, color: '#111827' },
-  muted: { fontSize: 10.5, color: '#6B7280', lineHeight: 15 },
-  taxText: { color: '#059669', fontWeight: '700', fontSize: 10.5, marginTop: 2 },
+  muted: { fontSize: 11, color: '#6B7280', lineHeight: 15 },
+  taxText: { color: '#059669', fontWeight: '700', fontSize: 11, marginTop: 2 },
   docTitle: { fontSize: 16, fontWeight: '800', color: '#111827' },
-  docSubtitle: { fontSize: 9.5, fontWeight: '600', color: '#6B7280', marginTop: 2 },
-  invId: { fontFamily: 'monospace', fontWeight: '700', color: '#059669', fontSize: 11, marginTop: 4 },
+  docSubtitle: { fontSize: 11, fontWeight: '600', color: '#6B7280', marginTop: 2 },
+  invId: { fontFamily: 'monospace', fontWeight: '700', color: '#059669', fontSize: 12, marginTop: 4 },
   badge: { marginTop: 6, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10 },
-  badgeText: { fontSize: 9.5, fontWeight: '700' },
+  badgeText: { fontSize: 11, fontWeight: '700' },
   gridRow: { flexDirection: 'row', gap: 10, marginBottom: 14 },
   infoCard: {
     flex: 1,
@@ -401,10 +401,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#E5E7EB',
   },
-  cardLabel: { fontSize: 9.5, fontWeight: '700', color: '#6B7280', marginBottom: 4 },
+  cardLabel: { fontSize: 11, fontWeight: '700', color: '#6B7280', marginBottom: 4 },
   ownerName: { fontSize: 12.5, fontWeight: '700', color: '#111827' },
-  cardText: { fontSize: 10.5, color: '#374151', lineHeight: 15 },
-  cardMuted: { fontSize: 10, color: '#6B7280', lineHeight: 14 },
+  cardText: { fontSize: 11, color: '#374151', lineHeight: 15 },
+  cardMuted: { fontSize: 11, color: '#6B7280', lineHeight: 14 },
   tableBox: { marginBottom: 14 },
   tableHead: {
     flexDirection: 'row',
@@ -414,7 +414,7 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     paddingHorizontal: 6,
   },
-  th: { fontSize: 9, fontWeight: '700', color: '#4B5563' },
+  th: { fontSize: 11, fontWeight: '700', color: '#4B5563' },
   tableRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -441,8 +441,8 @@ const styles = StyleSheet.create({
     padding: 10,
     marginBottom: 14,
   },
-  termsTitle: { fontWeight: '700', color: '#111827', fontSize: 9.5, marginBottom: 4 },
-  termsBody: { fontSize: 10, color: '#6B7280', lineHeight: 15 },
+  termsTitle: { fontWeight: '700', color: '#111827', fontSize: 11, marginBottom: 4 },
+  termsBody: { fontSize: 11, color: '#6B7280', lineHeight: 15 },
   footer: {
     flexDirection: 'row',
     justifyContent: 'space-between',

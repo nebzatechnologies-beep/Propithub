@@ -1877,7 +1877,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                         </Text>
                       </View>
                       <View style={{ backgroundColor: uploadedCount === requiredIds.length ? '#D1FAE5' : '#FEF3C7', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10 }}>
-                        <Text style={{ fontSize: 11, fontWeight: '700', color: uploadedCount === requiredIds.length ? '#065F46' : '#92400E' }}>
+                        <Text style={{ fontSize: 12, fontWeight: '700', color: uploadedCount === requiredIds.length ? '#065F46' : '#92400E' }}>
                           {uploadedCount}/{requiredIds.length}
                         </Text>
                       </View>
@@ -1902,7 +1902,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                             {uploaded ? (
                               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                                 <Feather name="check-circle" size={14} color="#059669" />
-                                <Text style={{ fontSize: 11.5, color: '#065F46', flex: 1 }} numberOfLines={1}>
+                                <Text style={{ fontSize: 12, color: '#065F46', flex: 1 }} numberOfLines={1}>
                                   {uploaded.fileName}
                                 </Text>
                                 <TouchableOpacity
@@ -1910,7 +1910,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                                   style={{ paddingHorizontal: 8, paddingVertical: 4, backgroundColor: '#E0E7FF', borderRadius: 6 }}
                                   activeOpacity={0.8}
                                 >
-                                  <Text style={{ fontSize: 10.5, fontWeight: '700', color: '#4338CA' }}>Replace</Text>
+                                  <Text style={{ fontSize: 11, fontWeight: '700', color: '#4338CA' }}>Replace</Text>
                                 </TouchableOpacity>
                                 <TouchableOpacity
                                   onPress={() => {
@@ -1921,7 +1921,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                                   style={{ paddingHorizontal: 8, paddingVertical: 4, backgroundColor: '#FEE2E2', borderRadius: 6 }}
                                   activeOpacity={0.8}
                                 >
-                                  <Text style={{ fontSize: 10.5, fontWeight: '700', color: '#DC2626' }}>Remove</Text>
+                                  <Text style={{ fontSize: 11, fontWeight: '700', color: '#DC2626' }}>Remove</Text>
                                 </TouchableOpacity>
                               </View>
                             ) : (
@@ -1936,7 +1936,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                                   borderWidth: 1,
                                   borderStyle: 'dashed',
                                   borderColor: '#CBD5E1',
-                                  borderRadius: 7,
+                                  borderRadius: 8,
                                 }}
                                 onPress={() => handleUploadTenantIdDocument(reqId)}
                                 activeOpacity={0.8}
@@ -2049,7 +2049,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                 <Text style={styles.modalTitle}>
                   {currentMoveOutStep >= 3 ? 'Inspection Assessment Report' : 'Inspection Handover Checklist'}
                 </Text>
-                <Text style={{ fontSize: 11.5, color: '#64748B', marginTop: 2 }}>
+                <Text style={{ fontSize: 12, color: '#64748B', marginTop: 2 }}>
                   {currentMoveOutStep >= 3
                     ? `Walkthrough results for Unit ${activeMoveOut?.unit || primaryAgreement?.unit}`
                     : `Pre-walkthrough standards for Unit ${activeMoveOut?.unit || primaryAgreement?.unit}`}
@@ -2070,7 +2070,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                       Walkthrough Inspection Not Yet Conducted
                     </Text>
                   </View>
-                  <Text style={{ fontSize: 11.5, color: '#92400E', lineHeight: 16 }}>
+                  <Text style={{ fontSize: 12, color: '#92400E', lineHeight: 16 }}>
                     {activeMoveOut?.inspectionDate
                       ? `Walkthrough inspection is scheduled for ${activeMoveOut.inspectionDate}. Your unit has NOT been evaluated yet.`
                       : 'The physical on-site walkthrough will be scheduled by your landlord shortly.'}{' '}
@@ -2085,7 +2085,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                       Walkthrough Inspection Completed
                     </Text>
                   </View>
-                  <Text style={{ fontSize: 11.5, color: '#047857', lineHeight: 16 }}>
+                  <Text style={{ fontSize: 12, color: '#047857', lineHeight: 16 }}>
                     Inspected on {activeMoveOut?.inspectionDate || 'Walkthrough'}.{' '}
                     {(activeMoveOut?.totalDeductions || 0) > 0
                       ? `${format(activeMoveOut?.totalDeductions || 0, activeMoveOut?.currency || activeCurrency)} in deductions assessed. Review details below.`
@@ -2312,7 +2312,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                     Renewal Consideration Request
                   </Text>
                 </View>
-                <Text style={{ fontSize: 11.5, color: '#047857', lineHeight: 16 }}>
+                <Text style={{ fontSize: 12, color: '#047857', lineHeight: 16 }}>
                   {/* Submitting a renewal request notifies your landlord that you wish to extend your lease. Your landlord will review your request and issue official proposed renewal terms (proposed rent & new lease dates) for your review and signature. */}
                 </Text>
               </View>
@@ -2418,7 +2418,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                         <Text style={{ fontSize: 13, fontWeight: '700', color: '#166534' }}>
                           {reviewingRenewal.ownerAgreementFileName || 'Renewal_Agreement_Draft.pdf'}
                         </Text>
-                        <Text style={{ fontSize: 11, color: '#15803D' }}>
+                        <Text style={{ fontSize: 12, color: '#15803D' }}>
                           Draft agreement dispatched by your landlord {reviewingRenewal.ownerAgreementFileSize ? `• ${reviewingRenewal.ownerAgreementFileSize} KB` : ''}
                         </Text>
                       </View>
@@ -2481,7 +2481,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                           {tenantRenewalSignedFileName}
                         </Text>
                         {tenantRenewalSignedFileSize ? (
-                          <Text style={{ fontSize: 11, color: '#15803D' }}>{tenantRenewalSignedFileSize} KB</Text>
+                          <Text style={{ fontSize: 12, color: '#15803D' }}>{tenantRenewalSignedFileSize} KB</Text>
                         ) : null}
                       </View>
                     </View>
@@ -2494,7 +2494,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                       }}
                       style={{ paddingHorizontal: 8, paddingVertical: 4, backgroundColor: '#FEE2E2', borderRadius: 4 }}
                     >
-                      <Text style={{ fontSize: 11, fontWeight: '700', color: '#DC2626' }}>Remove</Text>
+                      <Text style={{ fontSize: 12, fontWeight: '700', color: '#DC2626' }}>Remove</Text>
                     </TouchableOpacity>
                   </View>
                 ) : (
@@ -2590,7 +2590,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                   >
                     <Text
                       style={{
-                        fontSize: 11.5,
+                        fontSize: 12,
                         fontWeight: '600',
                         color: declineReasonText === reason ? '#FFFFFF' : '#475569',
                       }}
@@ -2842,7 +2842,7 @@ export const TenantLeaseScreen: React.FC<TenantLeaseScreenProps> = ({ onGiveNoti
                       {settlementInputError ? (
                         <View style={{ backgroundColor: '#FEF2F2', borderColor: '#FECACA', borderWidth: 1, borderRadius: 8, padding: 8, marginTop: 10, flexDirection: 'row', alignItems: 'center' }}>
                           <Feather name="alert-circle" size={14} color="#DC2626" style={{ marginRight: 6 }} />
-                          <Text style={{ fontSize: 11.5, color: '#DC2626', flex: 1 }}>{settlementInputError}</Text>
+                          <Text style={{ fontSize: 12, color: '#DC2626', flex: 1 }}>{settlementInputError}</Text>
                         </View>
                       ) : null}
 
@@ -2953,7 +2953,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     headerSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     noticeHeaderBtn: {
@@ -3051,7 +3051,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: colors.surface,
       borderWidth: 1,
       borderColor: colors.line,
-      borderRadius: 7,
+      borderRadius: 8,
       paddingVertical: 8,
     },
     bannerBtnSecondaryText: {
@@ -3065,7 +3065,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: '#10B981',
-      borderRadius: 7,
+      borderRadius: 8,
       paddingVertical: 8,
     },
     bannerBtnPrimaryText: {
@@ -3144,7 +3144,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 2,
     },
     agreementIdText: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -3154,7 +3154,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     statusBadgeText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
     },
     divider: {
@@ -3174,7 +3174,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       padding: 9,
     },
     specLabel: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginBottom: 2,
     },
@@ -3208,7 +3208,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: '#166534',
     },
     auditSub: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: '#15803D',
       marginTop: 1,
     },
@@ -3219,7 +3219,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 2,
     },
     verifiedTagText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: '#15803D',
     },
@@ -3278,7 +3278,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     moveOutCardSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -3289,7 +3289,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 3,
     },
     stageCapsuleText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '800',
       color: '#2563EB',
     },
@@ -3324,7 +3324,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     stageDateText: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginLeft: 22,
     },
@@ -3344,7 +3344,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 9,
     },
     checklistBtnText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.navy,
     },
@@ -3358,7 +3358,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 9,
     },
     giveNoticeBtnText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
       color: '#FFFFFF',
     },
@@ -3387,22 +3387,22 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: '#065F46',
     },
     renewalHeroSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: '#047857',
       marginTop: 2,
-      lineHeight: 15,
+      lineHeight: 16,
     },
     requestRenewalBtn: {
       flexDirection: 'row',
       alignItems: 'center',
       backgroundColor: '#059669',
-      borderRadius: 7,
+      borderRadius: 8,
       paddingHorizontal: 10,
       paddingVertical: 7,
       marginLeft: 8,
     },
     requestRenewalBtnText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
       color: '#FFFFFF',
     },
@@ -3416,12 +3416,12 @@ const createStyles = (colors: any, isDark: boolean) =>
       flexDirection: 'row',
       alignItems: 'center',
       backgroundColor: isDark ? colors.surfaceSunken : '#F8FAFC',
-      borderRadius: 7,
+      borderRadius: 8,
       padding: 8,
       marginVertical: 10,
     },
     renewalNoteText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       fontStyle: 'italic',
     },
@@ -3492,7 +3492,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 8,
     },
     uploadFileSize: {
-      fontSize: 11,
+      fontSize: 12,
       color: '#059669',
       marginTop: 2,
       marginBottom: 10,
@@ -3508,7 +3508,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 6,
     },
     chooseFileBtnText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.navy,
     },
@@ -3534,7 +3534,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     declarationText: {
       flex: 1,
-      fontSize: 11,
+      fontSize: 12,
       color: colors.ink,
       lineHeight: 16,
     },
@@ -3548,7 +3548,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     noticeInfoText: {
       flex: 1,
-      fontSize: 11,
+      fontSize: 12,
       color: isDark ? '#FBBF24' : '#92400E',
       lineHeight: 16,
     },
@@ -3588,7 +3588,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     checklistSpec: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -3600,7 +3600,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginLeft: 6,
     },
     checklistStatusTagText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: '#15803D',
     },
@@ -3729,7 +3729,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       textAlign: 'center',
     },
     pdfPaperSub: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.inkSoft,
       textAlign: 'center',
       marginTop: 2,
@@ -3740,7 +3740,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginVertical: 10,
     },
     pdfPaperBody: {
-      fontSize: 11.5,
+      fontSize: 12,
       lineHeight: 18,
       color: colors.ink,
     },
@@ -3757,7 +3757,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: isDark ? '#34D399' : '#15803D',
     },
     moveOutActiveNoticeSub: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: isDark ? '#6EE7B7' : '#166534',
       marginTop: 2,
       lineHeight: 16,
@@ -3879,7 +3879,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: '#059669',
     },
     payoutRailPillText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },

@@ -448,7 +448,7 @@ export const AccountSettingsScreen: React.FC<AccountSettingsProps> = ({
                     borderColor: isDark ? 'rgba(16, 185, 129, 0.35)' : '#A7F3D0',
                   }}
                 >
-                  <Text style={{ fontSize: 9.5, fontWeight: '800', color: isDark ? '#34D399' : '#059669', letterSpacing: 0.5 }}>
+                  <Text style={{ fontSize: 11, fontWeight: '800', color: isDark ? '#34D399' : '#059669', letterSpacing: 0.5 }}>
                     {isDark ? '🌙 NIGHT ACTIVE' : '☀️ LIGHT ACTIVE'}
                   </Text>
                 </View>
@@ -496,7 +496,7 @@ export const AccountSettingsScreen: React.FC<AccountSettingsProps> = ({
                         justifyContent: 'center',
                         paddingVertical: 10,
                         paddingHorizontal: 6,
-                        borderRadius: 9,
+                        borderRadius: 10,
                         backgroundColor: isSelected ? (isDark ? '#1E293B' : '#FFFFFF') : 'transparent',
                         borderWidth: 1,
                         borderColor: isSelected ? (isDark ? '#334155' : '#E2E8F0') : 'transparent',
@@ -805,7 +805,7 @@ export const AccountSettingsScreen: React.FC<AccountSettingsProps> = ({
                 <Text style={{ fontSize: 13.5, fontWeight: '700', color: colors.ink }}>
                   Delete Account
                 </Text>
-                <Text style={{ fontSize: 11.5, color: colors.inkSoft, marginTop: 2 }}>
+                <Text style={{ fontSize: 12, color: colors.inkSoft, marginTop: 2 }}>
                   Deletes after 3 days. Can be cancelled anytime.
                 </Text>
               </View>
@@ -1037,7 +1037,7 @@ export const AccountSettingsScreen: React.FC<AccountSettingsProps> = ({
                       }}
                     >
                       <Feather name="bell" size={14} color="#059669" />
-                      <Text style={{ fontSize: 11.5, color: isDark ? '#A7F3D0' : '#065F46', flex: 1, lineHeight: 16 }}>
+                      <Text style={{ fontSize: 12, color: isDark ? '#A7F3D0' : '#065F46', flex: 1, lineHeight: 16 }}>
                         Active Policy: Tenants will see countdown reminders and receive native 9:00 AM OS notifications {parseInt(customDaysStr, 10) || ownerReminderDays || 10} days before rent is due.
                       </Text>
                     </View>
@@ -1287,7 +1287,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     borderRadius: 6,
   },
   roleBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '800',
   },
   tabContainer: {
@@ -1381,7 +1381,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     fontWeight: '600',
   },
   toggleSub: {
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 2,
   },
   toggleDivider: {
@@ -1390,7 +1390,7 @@ const createStyles = (colors: any, isDark: boolean) =>
   },
   versionFooter: {
     textAlign: 'center',
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 10,
   },
   modalOverlay: {

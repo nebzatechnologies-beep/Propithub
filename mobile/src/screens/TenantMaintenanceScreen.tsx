@@ -279,7 +279,7 @@ export const TenantMaintenanceScreen: React.FC<TenantMaintenanceScreenProps> = (
                 <View style={styles.ticketTopRow}>
                   <View style={{ flex: 1, marginRight: 8 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 4, flexWrap: 'wrap' }}>
-                      <Text style={{ fontSize: 11, fontWeight: '700', color: colors.inkSoft }}>#{t.id}</Text>
+                      <Text style={{ fontSize: 12, fontWeight: '700', color: colors.inkSoft }}>#{t.id}</Text>
                       <Text style={styles.ticketSub}>
                         Unit {t.unit}{t.propertyName ? ` · ${t.propertyName}` : ''}
                       </Text>
@@ -288,7 +288,7 @@ export const TenantMaintenanceScreen: React.FC<TenantMaintenanceScreenProps> = (
                   </View>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <View style={{ paddingHorizontal: 7, paddingVertical: 3, borderRadius: 6, backgroundColor: colors.surfaceSunken }}>
-                      <Text style={{ fontSize: 10, fontWeight: '700', color: colors.inkSoft }}>{t.priority}</Text>
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: colors.inkSoft }}>{t.priority}</Text>
                     </View>
                     <View
                       style={[
@@ -610,7 +610,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     headerSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     newTicketHeaderBtn: {
@@ -664,7 +664,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: isDark ? '#34D399' : '#065F46',
     },
     raiseBannerSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: isDark ? '#A7F3D0' : '#047857',
       marginTop: 2,
     },
@@ -715,20 +715,20 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     ticketSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },
     statusPill: {
       paddingHorizontal: 7,
       paddingVertical: 3,
-      borderRadius: 5,
+      borderRadius: 6,
     },
     openPill: {
       backgroundColor: isDark ? 'rgba(59, 130, 246, 0.2)' : '#EFF6FF',
     },
     openPillText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: isDark ? '#60A5FA' : '#1D4ED8',
     },
@@ -736,7 +736,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? 'rgba(245, 158, 11, 0.2)' : '#FEF3C7',
     },
     inProgressPillText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: isDark ? '#FBBF24' : '#B45309',
     },
@@ -744,10 +744,10 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? 'rgba(16, 185, 129, 0.2)' : '#DCFCE7',
       paddingHorizontal: 7,
       paddingVertical: 3,
-      borderRadius: 5,
+      borderRadius: 6,
     },
     resolvedPillText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '800',
       color: isDark ? '#34D399' : '#15803D',
     },
@@ -761,7 +761,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginVertical: 6,
     },
     assignedLabel: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     assignedName: {
@@ -788,7 +788,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: '#DC2626',
     },
     chargeSub: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: isDark ? '#FCA5A5' : '#B91C1C',
       marginTop: 1,
     },
@@ -799,7 +799,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 6,
     },
     payChargeText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
       color: '#FFFFFF',
     },
@@ -832,7 +832,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: '#10B981',
-      borderRadius: 7,
+      borderRadius: 8,
       paddingVertical: 9,
     },
     submitReviewText: {
@@ -851,7 +851,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 6,
     },
     ratedDoneText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: isDark ? '#34D399' : '#15803D',
       marginLeft: 6,
@@ -882,7 +882,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     modalSub: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -890,7 +890,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 4,
     },
     modalInputLabel: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.navy,
       marginBottom: 6,
@@ -921,7 +921,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#10B981',
     },
     categoryPillText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -944,7 +944,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#10B981',
     },
     priorityPillText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },

@@ -2081,7 +2081,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                   >
                     <Text
                       style={{
-                        fontSize: 10.5,
+                        fontSize: 11,
                         fontWeight: '700',
                         color: activeAgreement.autopay?.status === 'active' ? '#166534' : '#92400E',
                       }}
@@ -2676,7 +2676,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                 <View style={styles.depositAmountBox}>
                   <Text style={styles.depositAmountLabel}>Total Deposit Held: {format(0, pendingDepositRecord?.currency || activeAgreement?.currency || activeCurrency)}</Text>
                   <View style={{ marginTop: 6 }}>
-                    <Text style={{ fontSize: 11, fontWeight: '700', color: '#B45309', textTransform: 'uppercase' }}>
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: '#B45309', textTransform: 'uppercase' }}>
                       Deposit Due - Pending Payment
                     </Text>
                     <Text style={[styles.depositAmountBig, { color: '#0F172A', marginTop: 2 }]}>
@@ -2894,7 +2894,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                         {availableGateways.find((gw) => gw.key === payMethod)?.label || 'Select Payment Gateway'}
                       </Text>
                       {availableGateways.find((gw) => gw.key === payMethod)?.subtitle ? (
-                        <Text style={{ fontSize: 11, color: colors.inkSoft }}>
+                        <Text style={{ fontSize: 12, color: colors.inkSoft }}>
                           {availableGateways.find((gw) => gw.key === payMethod)?.subtitle}
                         </Text>
                       ) : null}
@@ -2946,7 +2946,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                               <Text style={{ fontSize: 13, fontWeight: isSelected ? '700' : '500', color: colors.navy }}>
                                 {gw.label}
                               </Text>
-                              <Text style={{ fontSize: 11, color: colors.inkSoft }}>{gw.subtitle}</Text>
+                              <Text style={{ fontSize: 12, color: colors.inkSoft }}>{gw.subtitle}</Text>
                             </View>
                           </View>
                           {isSelected && <Ionicons name="checkmark-circle" size={18} color="#059669" />}
@@ -3583,7 +3583,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                           <Ionicons name={gw.icon} size={18} color={isSelected ? colors.brass : colors.inkSoft} />
                           <View style={{ flex: 1 }}>
                             <Text style={{ fontSize: 13, fontWeight: isSelected ? '700' : '500', color: colors.ink }}>{gw.name}</Text>
-                            <Text style={{ fontSize: 11, color: colors.inkSoft }}>{gw.description}</Text>
+                            <Text style={{ fontSize: 12, color: colors.inkSoft }}>{gw.description}</Text>
                           </View>
                         </View>
                         {isSelected && <Ionicons name="checkmark" size={18} color={colors.brass} />}
@@ -3597,7 +3597,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
               <View style={{ backgroundColor: colors.surfaceSunken, borderRadius: 10, padding: 14, marginVertical: 10, borderWidth: 1, borderColor: colors.line }}>
                 {selectedMobileGateway === 'stripe' && (
                   <View style={{ gap: 10 }}>
-                    <Text style={{ fontSize: 11, fontWeight: '700', color: colors.navy, textTransform: 'uppercase' }}>
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: colors.navy, textTransform: 'uppercase' }}>
                       Credit / Debit Card
                     </Text>
                     <TextInput
@@ -3662,7 +3662,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                         }}
                         onPress={() => setMandateRzpSubMode('upi')}
                       >
-                        <Text style={{ fontSize: 11, fontWeight: '700', color: mandateRzpSubMode === 'upi' ? '#065F46' : colors.inkSoft }}>UPI AutoPay</Text>
+                        <Text style={{ fontSize: 12, fontWeight: '700', color: mandateRzpSubMode === 'upi' ? '#065F46' : colors.inkSoft }}>UPI AutoPay</Text>
                       </TouchableOpacity>
                       <TouchableOpacity
                         style={{
@@ -3676,7 +3676,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                         }}
                         onPress={() => setMandateRzpSubMode('card')}
                       >
-                        <Text style={{ fontSize: 11, fontWeight: '700', color: mandateRzpSubMode === 'card' ? '#065F46' : colors.inkSoft }}>Debit / Credit Card</Text>
+                        <Text style={{ fontSize: 12, fontWeight: '700', color: mandateRzpSubMode === 'card' ? '#065F46' : colors.inkSoft }}>Debit / Credit Card</Text>
                       </TouchableOpacity>
                     </View>
 
@@ -3700,7 +3700,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                                 setMandateUpiId(`${prefix}${h}`);
                               }}
                             >
-                              <Text style={{ fontSize: 11, color: colors.ink }}>{h}</Text>
+                              <Text style={{ fontSize: 12, color: colors.ink }}>{h}</Text>
                             </TouchableOpacity>
                           ))}
                         </View>
@@ -3742,7 +3742,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
 
                 {selectedMobileGateway === 'easebuzz' && (
                   <View style={{ gap: 8 }}>
-                    <Text style={{ fontSize: 11, fontWeight: '700', color: colors.navy }}>e-NACH NetBanking</Text>
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: colors.navy }}>e-NACH NetBanking</Text>
                     <TextInput
                       style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink }}
                       placeholder="Savings Account Number"
@@ -3756,7 +3756,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
 
                 {selectedMobileGateway === 'paypal' && (
                   <View style={{ gap: 8 }}>
-                    <Text style={{ fontSize: 11, fontWeight: '700', color: colors.navy }}>PayPal Account Email</Text>
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: colors.navy }}>PayPal Account Email</Text>
                     <TextInput
                       style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 6, padding: 10, fontSize: 13, color: colors.ink }}
                       placeholder="user@example.com"
@@ -3781,7 +3781,7 @@ export const TenantPaymentsScreen: React.FC<TenantPaymentsScreenProps> = ({
                   color={mandateConsentChecked ? '#10B981' : colors.inkSoft}
                   style={{ marginTop: 2 }}
                 />
-                <Text style={{ flex: 1, fontSize: 11, color: colors.ink, lineHeight: 16 }}>
+                <Text style={{ flex: 1, fontSize: 12, color: colors.ink, lineHeight: 16 }}>
                   I authorize Propithub to register an automated recurring mandate on this payment instrument for my monthly rent with 48h advance notice.
                 </Text>
               </TouchableOpacity>
@@ -3845,7 +3845,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     headerSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     payNowHeaderBtn: {
@@ -3911,11 +3911,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: colors.surface,
       borderWidth: 1,
       borderColor: colors.line,
-      borderRadius: 7,
+      borderRadius: 8,
       paddingVertical: 8,
     },
     declineClaimBtnText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.navy,
     },
@@ -3925,11 +3925,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: '#D97706',
-      borderRadius: 7,
+      borderRadius: 8,
       paddingVertical: 8,
     },
     confirmClaimBtnText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
       color: '#FFFFFF',
     },
@@ -3948,7 +3948,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flex: 1,
     },
     balanceHeroLabel: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: colors.inkSoft,
       textTransform: 'uppercase',
@@ -3961,7 +3961,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginVertical: 2,
     },
     balanceHeroSub: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     heroPayBtn: {
@@ -3997,7 +3997,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: colors.line,
     },
     tabBtnText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -4015,7 +4015,7 @@ const createStyles = (colors: any, isDark: boolean) =>
     },
     scheduleInfoText: {
       flex: 1,
-      fontSize: 11.5,
+      fontSize: 12,
       color: '#1E40AF',
       lineHeight: 16,
     },
@@ -4039,7 +4039,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     scheduleDueSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -4059,7 +4059,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 6,
     },
     schedulePayBtnText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
       color: '#FFFFFF',
     },
@@ -4103,17 +4103,17 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     invoiceIdText: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },
     statusPill: {
       paddingHorizontal: 7,
       paddingVertical: 3,
-      borderRadius: 5,
+      borderRadius: 6,
     },
     statusPillText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
     },
     divider: {
@@ -4149,11 +4149,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? colors.surfaceSunken : '#F8FAFC',
       borderWidth: 1,
       borderColor: colors.line,
-      borderRadius: 7,
+      borderRadius: 8,
       paddingVertical: 8,
     },
     invoiceDocBtnText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.navy,
     },
@@ -4163,11 +4163,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: '#10B981',
-      borderRadius: 7,
+      borderRadius: 8,
       paddingVertical: 8,
     },
     invoicePayBtnText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '700',
       color: '#FFFFFF',
     },
@@ -4194,10 +4194,10 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: '#1E3A8A',
     },
     inflowPendingSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: '#2563EB',
       marginTop: 2,
-      lineHeight: 15,
+      lineHeight: 16,
     },
     inflowPendingBadge: {
       backgroundColor: '#DBEAFE',
@@ -4207,7 +4207,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       alignSelf: 'flex-start',
     },
     inflowPendingBadgeText: {
-      fontSize: 9.5,
+      fontSize: 11,
       fontWeight: '700',
       color: '#1D4ED8',
     },
@@ -4217,7 +4217,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 4,
     },
     directionBadgeText: {
-      fontSize: 9,
+      fontSize: 11,
       fontWeight: '700',
     },
     statusTagBadge: {
@@ -4227,7 +4227,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 4,
     },
     statusTagText: {
-      fontSize: 8.5,
+      fontSize: 11,
       fontWeight: '800',
     },
     declineNoteBox: {
@@ -4240,9 +4240,9 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 8,
     },
     declineNoteText: {
-      fontSize: 11,
+      fontSize: 12,
       color: '#DC2626',
-      lineHeight: 15,
+      lineHeight: 16,
     },
     ledgerCard: {
       backgroundColor: colors.surface,
@@ -4271,7 +4271,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     ledgerSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -4284,7 +4284,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     settledTagText: {
-      fontSize: 9,
+      fontSize: 11,
       fontWeight: '800',
       color: '#15803D',
     },
@@ -4300,7 +4300,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
     },
     viewReceiptBtnText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: '#2563EB',
     },
@@ -4332,7 +4332,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     depositHeroSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -4344,7 +4344,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
     },
     depositAmountLabel: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       textTransform: 'uppercase',
     },
@@ -4366,7 +4366,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       padding: 8,
     },
     depositSpecLabel: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.inkSoft,
     },
     depositSpecVal: {
@@ -4439,7 +4439,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     modalSub: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 1,
     },
@@ -4447,7 +4447,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 4,
     },
     modalInputLabel: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.navy,
       marginBottom: 6,
@@ -4495,7 +4495,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: '#059669',
     },
     methodCardSubtext: {
-      fontSize: 9.5,
+      fontSize: 11,
       color: colors.inkMuted,
       marginTop: 1,
     },
@@ -4514,7 +4514,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     detailBoxSub: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -4554,7 +4554,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginRight: 8,
     },
     docStamp: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       backgroundColor: '#DCFCE7',
       color: '#15803D',
@@ -4564,7 +4564,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       flexShrink: 0,
     },
     docMeta: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       lineHeight: 16,
       marginBottom: 10,
@@ -4585,11 +4585,11 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 4,
     },
     docColDesc: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.navy,
     },
     docColAmt: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.navy,
     },
     receiptCardBox: {
@@ -4605,13 +4605,13 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 6,
     },
     receiptSettledText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       color: '#059669',
       marginTop: 2,
     },
     receiptMetaText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       lineHeight: 18,
       textAlign: 'center',
@@ -4633,7 +4633,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#10B981',
     },
     decisionTabText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -4672,7 +4672,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     rentDueHeroStatusBadgeText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       letterSpacing: 0.5,
     },
@@ -4683,7 +4683,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     moveInBadgeText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '700',
       color: '#059669',
     },
@@ -4772,10 +4772,10 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderTopColor: 'rgba(0,0,0,0.06)',
     },
     trustNoteText: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       flex: 1,
-      lineHeight: 15,
+      lineHeight: 16,
     },
     allSettledCard: {
       flexDirection: 'row',
@@ -4794,7 +4794,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 2,
     },
     allSettledSub: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: '#166534',
       lineHeight: 16,
     },
@@ -4815,7 +4815,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 2,
     },
     noScheduleSub: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       textAlign: 'center',
       lineHeight: 16,
@@ -4847,7 +4847,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       backgroundColor: '#10B981',
     },
     rentDueCapsuleText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -4860,7 +4860,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginBottom: 8,
     },
     cycleSummaryText: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
     },
     cycleCard: {
@@ -4891,7 +4891,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       color: colors.navy,
     },
     cycleCardSub: {
-      fontSize: 11.5,
+      fontSize: 12,
       color: colors.inkSoft,
       marginTop: 2,
     },
@@ -4901,7 +4901,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     cycleStatusPillText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
     },
     cycleCardBody: {
@@ -4917,7 +4917,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       gap: 2,
     },
     cycleDetailLbl: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.inkSoft,
     },
     cycleDetailVal: {
@@ -4937,7 +4937,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       marginTop: 4,
     },
     cycleNoteText: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       flex: 1,
       marginRight: 8,
@@ -4949,7 +4949,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     awaitingTextBadgeText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '700',
       color: '#B45309',
     },
@@ -4971,7 +4971,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     scheduledPillText: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '600',
       color: colors.inkSoft,
     },
@@ -4986,7 +4986,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 8,
     },
     cycleReceiptBtnText: {
-      fontSize: 11.5,
+      fontSize: 12,
       fontWeight: '600',
       color: colors.navy,
     },
@@ -5016,13 +5016,13 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
     },
     depositRequiredBadgeText: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: '800',
       color: '#059669',
       letterSpacing: 0.5,
     },
     depositRequiredStatusTag: {
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: '800',
       color: '#059669',
     },
@@ -5052,7 +5052,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       alignItems: 'baseline',
     },
     depositRequiredAmountLabel: {
-      fontSize: 11,
+      fontSize: 12,
       color: colors.inkSoft,
       fontWeight: '600',
     },
@@ -5096,7 +5096,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 6,
     },
     cyclePayBtnLockedText: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       color: colors.inkSoft,
     },
