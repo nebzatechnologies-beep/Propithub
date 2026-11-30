@@ -1,0 +1,47 @@
+name: Publish build to a draft release
+
+# Turns the files from a finished "Build Android app" run into a draft GitHub Release,
+# so the .aab (for Google Play) and .apk (for a phone) download as plain files, not zips.
+# Run: Actions > "Publish build to a draft release" > Run workflow > paste the build run number
+# (the long number at the end of the build run's URL). Draft releases are only visible to
+# people with write access to this repository.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Run ID of the finished "Build Android app (EAS)" run'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the build files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dl && cd dl
+          gh run download "${{ inputs.run_id }}" --repo "$GITHUB_REPOSITORY" --pattern 'propithub-play-bundle-*'
+          gh run download "${{ inputs.run_id }}" --repo "$GITHUB_REPOSITORY" --pattern 'propithub-installable-apk-*'
+          find . -type f | sort
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          AAB=$(find dl -name '*.aab' | head -1)
+          APK=$(find dl -name '*.apk' | head -1)
+          [ -n "$AAB" ] && [ -n "$APK" ] || { echo "::error::Missing .aab or .apk in run ${{ inputs.run_id }}"; exit 1; }
+          DIR=$(basename "$(dirname "$AAB")")      # e.g. propithub-play-bundle-2.5.0-code13
+          TAG="build-${DIR##*-bundle-}"
+          cp "$AAB" "propithub-${DIR##*-bundle-}.aab"
+          cp "$APK" "propithub-${DIR##*-bundle-}.apk"
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft \
+            --title "Propithub Rentals ${DIR##*-bundle-}" \
+            --notes "Build run ${{ inputs.run_id }}. Upload the .aab to Google Play (Internal testing); install the .apk directly on a phone." \
+            propithub-*.aab propithub-*.apk
+          echo "Draft release: $TAG"
