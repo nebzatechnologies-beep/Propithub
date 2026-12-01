@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /owner
+Disallow: /tenant
+Disallow: /manager
+Disallow: /staff
+Disallow: /superadmin
+Disallow: /admin

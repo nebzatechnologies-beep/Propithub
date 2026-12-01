@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { readStoredReferral } from '../lib/referral';
 import { UserProfile, UserRole, TenantRecord, OwnerSettings } from '../types';
 import { loadState, saveState, AppState, INITIAL_STATE, saveTrialPolicyCache, loadCachedTrialDays } from '../lib/store';
 import {
@@ -506,6 +507,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       status: 'active',
       createdAt: new Date().toISOString(),
       plan: isTrial ? initialPlan : 'Starter (Subscription Required)',
+      ...(readStoredReferral() ? { referredBy: readStoredReferral() } : {}),
     };
 
     const newSettings = {

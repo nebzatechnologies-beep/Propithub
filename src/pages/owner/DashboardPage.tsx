@@ -16,6 +16,7 @@ import { getOwnerReminders, isInvoiceForVacatedTenancy } from '../../lib/reminde
 import { DashboardReminderHub } from '../../components/dashboard/DashboardReminderHub';
 import { resolveUnitOccupancy, calculatePortfolioMetrics, isDepositPayment } from '../../lib/portfolioSelectors';
 import { AddressDisplay } from '../../components/common/AddressDisplay';
+import { InviteLandlordCard } from '../../components/owner/InviteLandlordCard';
 
 // Helper to normalize any currency code or symbol into canonical code and display symbol
 const normalizeCurrency = (raw?: string): { code: string; symbol: string; label: string } => {
@@ -346,6 +347,8 @@ export const OwnerDashboardPage: React.FC = () => {
           </Link>
         </div>
       )}
+
+      <InviteLandlordCard />
 
       {/* PROPERTY & CURRENCY FILTER CARD (ALWAYS VISIBLE) */}
       <div

@@ -23,6 +23,7 @@ import { MobileProperty, MobilePaymentTransaction } from '../types';
 import { getOwnerReminders, isInvoiceForVacatedTenancy, DashboardReminder } from '../lib/reminders';
 import { usePlanLimits } from '../hooks/usePlanLimits';
 import { AddressDisplay } from '../components/AddressDisplay';
+import { InviteLandlordCard } from '../components/InviteLandlordCard';
 import { resolveEffectiveUnitStatus, isDepositPayment } from '../lib/portfolioReconcile';
 
 const STORAGE_DISMISSED_KEY = 'propithub_dismissed_reminders';
@@ -567,6 +568,8 @@ export const OwnerDashboardScreen: React.FC<OwnerDashboardScreenProps> = ({
           </View>
         </TouchableOpacity>
       )}
+
+      <InviteLandlordCard />
 
       {/* Modern Minimal Filter Pills (Single Horizontal Row) */}
       <TourTarget id="owner-radar-controls" style={styles.controlsRow}>
