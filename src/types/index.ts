@@ -9,6 +9,7 @@ export interface UserProfile {
   displayName: string;
   phone: string;
   avatarUrl?: string | null;
+  referredBy?: string; // invite code of the owner who referred this account
   status: 'active' | 'suspended' | 'pending_activation' | 'past_due' | 'invited';
   plan?: string;
   mrr?: number;

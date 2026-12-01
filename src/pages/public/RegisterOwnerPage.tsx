@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { loadCachedTrialDays } from '../../lib/store';
 import { Eye, EyeOff, Home, User } from 'lucide-react';
+import { captureReferralFromUrl } from '../../lib/referral';
 import { PropithubIcon } from '../../components/common/PropithubLogo';
 import { ButtonProcessing } from '../../components/common/Spinner';
 
@@ -20,6 +21,9 @@ const COUNTRIES = [
 export const RegisterOwnerPage: React.FC = () => {
   const { registerOwner, registerTenant } = useAuth();
   const navigate = useNavigate();
+  useEffect(() => {
+    captureReferralFromUrl();
+  }, []);
 
   // Role selector: 'owner' vs 'tenant'
   const [selectedRole, setSelectedRole] = useState<'owner' | 'tenant'>('owner');
