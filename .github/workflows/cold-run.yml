@@ -36,10 +36,9 @@ jobs:
       - name: Serve the build
         run: (npx --yes vite preview --port 4173 --host 127.0.0.1 > /tmp/preview.log 2>&1 &) ; sleep 5
       - name: Cold run
-        working-directory: e2e
         run: >
           npx --yes firebase-tools@13 emulators:exec --only auth,firestore --project demo-propithub
-          --config firebase.e2e.json "node seed.mjs && node cold-run.mjs"
+          --config firebase.e2e.json "cd e2e && node seed.mjs && node cold-run.mjs"
       - name: Upload report and screenshots
         if: always()
         uses: actions/upload-artifact@v4
