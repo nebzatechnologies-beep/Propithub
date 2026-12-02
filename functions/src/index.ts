@@ -1003,6 +1003,32 @@ export const setClaimsOnRequest = functions.firestore
       return;
     }
 
+    // SECURITY: this document is written by clients, so never trust it for privileged roles.
+    // Only residents and team members can be granted a claim this way; admin roles are never
+    // granted from a client-written document, and an existing admin's claims are never overwritten.
+    if (!['tenant', 'staff', 'manager'].includes(String(role))) {
+      functions.logger.error(`[setClaimsOnRequest] Refused role "${role}" for ${uid}`);
+      await db.collection('userClaimRequests').doc(uid).set(
+        { processed: true, refused: true, refusedReason: 'role not allowed', processedAt: admin.firestore.FieldValue.serverTimestamp() },
+        { merge: true }
+      );
+      return;
+    }
+    try {
+      const existing = await auth.getUser(uid);
+      const existingRole = (existing.customClaims || {}).role;
+      if (existingRole === 'superadmin' || existingRole === 'admin') {
+        functions.logger.error(`[setClaimsOnRequest] Refused to overwrite admin claims for ${uid}`);
+        await db.collection('userClaimRequests').doc(uid).set(
+          { processed: true, refused: true, refusedReason: 'target is an admin', processedAt: admin.firestore.FieldValue.serverTimestamp() },
+          { merge: true }
+        );
+        return;
+      }
+    } catch (lookupErr) {
+      // Auth user missing: fall through, the claims step below is best-effort anyway.
+    }
+
     try {
       // Claims are best-effort: a failure here (e.g. the auth user is missing) must NEVER block
       // the credentials email, otherwise the new staff/manager gets nothing.
@@ -1298,6 +1324,11 @@ export const provisionUserAccount = functions.https.onCall(async (data, context)
   const { email, displayName, phone, role, specialty } = data;
   if (!email || !displayName || !role) {
     throw new functions.https.HttpsError('invalid-argument', 'Missing required user parameters (email, displayName, role).');
+  }
+
+  // SECURITY: an owner may only create residents and team members, never another owner or an admin.
+  if (callerRole === 'owner' && !['tenant', 'staff', 'manager'].includes(String(role))) {
+    throw new functions.https.HttpsError('permission-denied', 'Owners can only provision tenant, staff or manager accounts.');
   }
 
   // Check Owner subscription status & plan limits if called by owner

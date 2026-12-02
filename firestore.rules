@@ -104,19 +104,31 @@ service cloud.firestore {
     }
 
     // Master Users Directory
+    // SECURITY: `role` decides who is a superadmin (see isSuperAdmin above), so no client may ever
+    // create a profile with an admin role or change a role. Only a superadmin can do either.
+    function isPlainRole(r) {
+      return r in ['owner', 'tenant', 'manager', 'staff'];
+    }
     match /users/{userId} {
       allow read: if isAuthenticated();
-      allow create: if isAuthenticated() && (isUser(userId) || isOwner() || isManager() || isSuperAdmin());
+      allow create: if isSuperAdmin() ||
+        // Self sign-up / first-login profile
+        (isAuthenticated() && request.auth.uid == userId && isPlainRole(request.resource.data.role)) ||
+        // An owner or manager provisioning a tenant, staff member or manager
+        ((isOwner() || isManager()) && request.resource.data.role in ['tenant', 'staff', 'manager']);
       allow update: if isSuperAdmin() ||
-        (isUser(userId) && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'deletionStatus', 'scheduledPermanentDeletionAt']))) ||
-        (isOwner() && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['deletionStatus', 'scheduledPermanentDeletionAt']))) ||
-        (isManager() && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['deletionStatus', 'scheduledPermanentDeletionAt'])));
+        (!(resource.data.role in ['superadmin', 'admin']) &&
+         !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'deletionStatus', 'scheduledPermanentDeletionAt']) &&
+         (isUser(userId) || isOwner() || isManager()));
       allow delete: if isSuperAdmin();
     }
 
-    // User Claim Requests (triggers Cloud Function for role claims)
+    // User Claim Requests (triggers Cloud Function for role claims).
+    // Only for provisioning team members/residents; the function also refuses admin roles.
     match /userClaimRequests/{claimId} {
-      allow write: if isAuthenticated();
+      allow create, update: if (isOwner() || isManager()) &&
+        request.resource.data.role in ['tenant', 'staff', 'manager'];
+      allow delete: if false;
       allow read: if isSuperAdmin();
     }
 
@@ -167,7 +179,10 @@ service cloud.firestore {
     }
     match /units/{unitId} {
       allow read: if isAuthenticated();
-      allow write: if isOwner() || isManager() || isSuperAdmin() || isTenant();
+      allow write: if isOwner() || isManager() || isSuperAdmin();
+      // A resident's deposit payment marks the unit occupied; nothing else about a unit.
+      allow update: if isTenant() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'tenant', 'currentTenantId']);
     }
 
     // Agreements
@@ -178,13 +193,20 @@ service cloud.firestore {
     }
 
     // Payments & Invoices
+    // A resident may only create/change their own payments and invoices.
     match /payments/{paymentId} {
       allow read: if isAuthenticated();
-      allow write: if isOwner() || isManager() || isSuperAdmin() || isTenant();
+      allow write: if isOwner() || isManager() || isSuperAdmin();
+      allow create: if isTenant() && request.resource.data.tenantId == request.auth.uid;
+      allow update: if isTenant() && resource.data.tenantId == request.auth.uid &&
+        request.resource.data.tenantId == request.auth.uid;
     }
     match /invoices/{invoiceId} {
       allow read: if isAuthenticated();
-      allow write: if isOwner() || isManager() || isSuperAdmin() || isTenant();
+      allow write: if isOwner() || isManager() || isSuperAdmin();
+      allow create: if isTenant() && request.resource.data.tenantId == request.auth.uid;
+      allow update: if isTenant() && resource.data.tenantId == request.auth.uid &&
+        request.resource.data.tenantId == request.auth.uid;
     }
 
     // Maintenance Tickets
