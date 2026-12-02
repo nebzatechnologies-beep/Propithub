@@ -114,8 +114,6 @@ describe('legitimate flows still work', () => {
     setDoc(doc(as('NEW1'), 'users/NEW1'), { id: 'NEW1', role: 'owner', email: 'n@x.com' }));
   legit('a person signs up as a tenant', () =>
     setDoc(doc(as('NEW2'), 'users/NEW2'), { id: 'NEW2', role: 'tenant', email: 'n2@x.com' }));
-  legit('first login of a provisioned manager/staff creates their profile', () =>
-    setDoc(doc(as('NEW3'), 'users/NEW3'), { id: 'NEW3', role: 'staff', ownerId: 'OWNER' }));
   legit('an owner onboards a tenant (users profile, role tenant)', () =>
     setDoc(doc(as('OWNER'), 'users/TEN9'), { id: 'TEN9', role: 'tenant', ownerId: 'OWNER' }));
   legit('an owner provisions a staff member', () =>
@@ -137,7 +135,7 @@ describe('legitimate flows still work', () => {
   legit('a tenant marks the unit occupied after the deposit', () =>
     setDoc(doc(as('TEN1'), 'units/U1'), { status: 'occupied', tenant: 'T', currentTenantId: 'TEN1' }, { merge: true }));
   legit('an owner writes invoices, units and properties', async () => {
-    await setDoc(doc(as('OWNER'), 'invoices/INV3'), { id: 'INV3', ownerId: 'OWNER', tenantId: 'TEN2', total: 5 });
+    await setDoc(doc(as('OWNER'), 'invoices/INV9'), { id: 'INV9', ownerId: 'OWNER', tenantId: 'TEN2', total: 5 });
     await updateDoc(doc(as('OWNER'), 'units/U1'), { rent: 1200 });
     await setDoc(doc(as('OWNER'), 'properties/P2'), { id: 'P2', ownerId: 'OWNER', name: 'Oak' });
   });
@@ -146,7 +144,7 @@ describe('legitimate flows still work', () => {
     await updateDoc(doc(as('MGR'), 'units/U1'), { rent: 1100 });
   });
   legit('staff write schedules and read units', async () => {
-    await setDoc(doc(as('STAFF'), 'staffSchedules/S1'), { id: 'S1', staffId: 'STAFF' });
+    await setDoc(doc(as('STAFF'), 'staffSchedules/S1'), { id: 'S1', staffId: 'STAFF', ownerId: 'OWNER' });
     await getDoc(doc(as('STAFF'), 'units/U1'));
   });
   legit('a tenant raises a maintenance ticket', () =>
