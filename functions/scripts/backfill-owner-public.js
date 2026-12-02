@@ -1,10 +1,11 @@
 // One-off / idempotent: (re)builds ownerPublic/{ownerId} for every owner. Run after deploy with admin credentials.
-const admin = require('firebase-admin');
+// Uses the Firestore client directly: firebase-admin's credential loader rejects the keyless (workload identity)
+// credential file the deploy workflow uses, while google-auth-library accepts it.
+const { Firestore } = require('@google-cloud/firestore');
 const { buildOwnerPublic } = require('../lib/ownerPublic');
 
 (async () => {
-  admin.initializeApp();
-  const db = admin.firestore();
+  const db = new Firestore({ projectId: process.env.GCLOUD_PROJECT || 'propithub' });
   const owners = await db.collection('owners').get();
   let n = 0;
   for (const o of owners.docs) {

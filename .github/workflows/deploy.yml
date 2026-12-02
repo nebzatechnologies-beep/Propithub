@@ -74,5 +74,4 @@ jobs:
       - name: Backfill the key-free owner profiles
         if: ${{ !cancelled() }}
         working-directory: functions
-        continue-on-error: true
         run: GCLOUD_PROJECT=propithub node scripts/backfill-owner-public.js
