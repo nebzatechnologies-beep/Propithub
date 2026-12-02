@@ -72,6 +72,7 @@ jobs:
       # Residents and team members read ownerPublic/{owner}, a key-free copy of the owner account. New writes keep it
       # in step automatically; this fills it for accounts that existed before. Safe to repeat.
       - name: Backfill the key-free owner profiles
+        if: ${{ !cancelled() }}
         working-directory: functions
         continue-on-error: true
         run: GCLOUD_PROJECT=propithub node scripts/backfill-owner-public.js
