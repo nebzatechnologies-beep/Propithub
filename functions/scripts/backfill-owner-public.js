@@ -5,7 +5,7 @@ const { Firestore } = require('@google-cloud/firestore');
 const { buildOwnerPublic } = require('../lib/ownerPublic');
 
 (async () => {
-  const db = new Firestore({ projectId: process.env.GCLOUD_PROJECT || 'propithub' });
+  const db = new Firestore({ projectId: process.env.GCLOUD_PROJECT || 'propithub', ignoreUndefinedProperties: true });
   const owners = await db.collection('owners').get();
   let n = 0;
   for (const o of owners.docs) {
