@@ -294,21 +294,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const cred = await signInWithEmailAndPassword(auth, trimmed, password);
         const userDoc = await getDoc(doc(db, 'users', cred.user.uid));
 
-        // If admin logs in for the first time in Firebase, auto-provision their superadmin Firestore profile
+        // SECURITY: a platform admin profile is never created from the browser. A superadmin is
+        // granted by an existing superadmin (or by the project owner in the Firebase console).
         if (!userDoc.exists() && (portalType === 'admin' || trimmed === 'admin@gmail.com')) {
-          const adminProfile: UserProfile = {
-            id: cred.user.uid,
-            email: trimmed,
-            displayName: cred.user.displayName || 'Propithub Platform Admin',
-            role: 'superadmin',
-            phone: '',
-            status: 'active',
-            createdAt: new Date().toISOString(),
-          };
-          await setDoc(doc(db, 'users', cred.user.uid), adminProfile);
-          setCurrentUser(adminProfile);
-          localStorage.setItem('keystone_active_user_id', adminProfile.id);
-          return { success: true, role: 'superadmin' };
+          await signOut(auth).catch(() => {});
+          return { success: false, error: 'This account does not have platform admin access.' };
         }
 
         // If owner logs in for the first time in Firebase without a Firestore record
