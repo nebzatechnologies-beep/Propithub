@@ -303,7 +303,7 @@ export const RentalInvoiceStudioScreen: React.FC<{
       {activeTab === 'edit' ? (
         <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           {/* Category Selector: All 5 Categories */}
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }} contentContainerStyle={{ gap: 8 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, { marginBottom: 12 }]} contentContainerStyle={{ gap: 8 }}>
             {([
               { key: 'rent', label: 'Rent Invoice' },
               { key: 'deposit', label: 'Deposit Voucher' },
@@ -355,7 +355,7 @@ export const RentalInvoiceStudioScreen: React.FC<{
             </View>
 
             <Text style={styles.inputLabel}>Select Unit</Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexDirection: 'row', marginVertical: 6 }}>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, { flexDirection: 'row', marginVertical: 6 }]}>
               {occupiedUnits.map((u) => {
                 const isSelected = u.id === selectedUnit?.id;
                 return (

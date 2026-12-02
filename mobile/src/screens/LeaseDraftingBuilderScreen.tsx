@@ -444,7 +444,7 @@ export const LeaseDraftingBuilderScreen: React.FC<{ onBack?: () => void; onSucce
             {unitsInProp.length === 0 ? (
               <Text style={styles.emptyHelperText}>No vacant units in this property.</Text>
             ) : (
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexDirection: 'row', marginVertical: 6 }}>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, { flexDirection: 'row', marginVertical: 6 }]}>
                 {unitsInProp.map((u) => {
                   const isSelected = u.unitNumber === selectedUnitNum;
                   return (

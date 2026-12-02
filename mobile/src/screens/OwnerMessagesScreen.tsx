@@ -713,7 +713,7 @@ export const OwnerMessagesScreen: React.FC<OwnerMessagesScreenProps> = ({
       {showFilters && (
         <View style={[styles.filtersPanel, { backgroundColor: colors.surface, borderColor: colors.line }]}>
           <Text style={[styles.filterGroupLabel, { color: colors.inkSoft }]}>Property</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 8 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, { marginBottom: 8 }]}>
             <View style={{ flexDirection: 'row', gap: 6 }}>
               <TouchableOpacity
                 style={[styles.pillOption, selectedPropertyFilter === 'all' && styles.pillOptionActive]}
@@ -738,7 +738,7 @@ export const OwnerMessagesScreen: React.FC<OwnerMessagesScreenProps> = ({
           </ScrollView>
 
           <Text style={[styles.filterGroupLabel, { color: colors.inkSoft }]}>Category</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 8 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, { marginBottom: 8 }]}>
             <View style={{ flexDirection: 'row', gap: 6 }}>
               {(['all', 'general', 'maintenance', 'emergency', 'rules', 'event'] as const).map((cat) => (
                 <TouchableOpacity

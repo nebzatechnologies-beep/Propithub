@@ -646,7 +646,7 @@ export const ManagerLeaseDocumentsScreen: React.FC<ManagerLeaseDocumentsScreenPr
 
       {/* Top Navigation & Primary CTA Bar */}
       <View style={styles.subTabBar}>
-        <ScrollView
+        <ScrollView style={{ flexGrow: 0 }}
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.subTabScroll}
@@ -1012,7 +1012,7 @@ export const ManagerLeaseDocumentsScreen: React.FC<ManagerLeaseDocumentsScreenPr
         {activeTab === 'library' && (
           <View>
             <View style={styles.searchBarRow}>
-              <ScrollView
+              <ScrollView style={{ flexGrow: 0 }}
                 horizontal
                 showsHorizontalScrollIndicator={false}
                 contentContainerStyle={{ gap: 6, alignItems: 'center' }}
@@ -1817,7 +1817,7 @@ export const ManagerLeaseDocumentsScreen: React.FC<ManagerLeaseDocumentsScreenPr
 
               <View style={styles.inputGroup}>
                 <Text style={styles.inputLabel}>Property</Text>
-                <ScrollView
+                <ScrollView style={{ flexGrow: 0 }}
                   horizontal
                   showsHorizontalScrollIndicator={false}
                   contentContainerStyle={{ gap: 6 }}

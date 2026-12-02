@@ -342,7 +342,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
           </View>
 
           {/* Compact Filter & Sort Strip */}
-          <ScrollView
+          <ScrollView style={{ flexGrow: 0 }}
             horizontal
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={{ gap: 8, paddingVertical: 2 }}
@@ -797,7 +797,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
                 <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingBottom: 12 }}>
                   {/* Photo Gallery Strip */}
                   {photos.length > 0 ? (
-                    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+                    <ScrollView style={{ flexGrow: 0 }} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
                       {photos.map((imgUrl, idx) => (
                         <TouchableOpacity
                           key={idx}
@@ -908,7 +908,7 @@ export const TenantFindHomeScreen: React.FC<TenantFindHomeScreenProps> = ({
                       </View>
 
                       {amenityPhotos.length > 0 && (
-                        <ScrollView
+                        <ScrollView style={{ flexGrow: 0 }}
                           horizontal
                           showsHorizontalScrollIndicator={false}
                           contentContainerStyle={{ gap: 8, marginTop: 8 }}

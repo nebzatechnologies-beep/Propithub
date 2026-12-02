@@ -2093,7 +2093,7 @@ export const PropertyCreateWizardScreen: React.FC<PropertyCreateWizardScreenProp
                 <Text style={[styles.galleryEmptyText, { color: colors.navy }]}>No property photos added yet</Text>
               </TouchableOpacity>
             ) : (
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.galleryScroll}>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, styles.galleryScroll]}>
                 {propImages.map((imgUrl, idx) => (
                   <View key={idx} style={styles.galleryCard}>
                     <Image source={{ uri: imgUrl }} style={styles.galleryThumb} />
@@ -2130,7 +2130,7 @@ export const PropertyCreateWizardScreen: React.FC<PropertyCreateWizardScreenProp
                 <Text style={styles.reviewSectionTitle}>
                   AMENITY PHOTOS SHOWCASE ({Object.keys(propAmenityPhotos).length})
                 </Text>
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 8 }}>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, { marginTop: 8 }]}>
                   {Object.entries(propAmenityPhotos).map(([name, photo]) => (
                     <View key={name} style={styles.amenityReviewCard}>
                       <Image source={{ uri: photo }} style={styles.amenityReviewImg} />
@@ -2161,7 +2161,7 @@ export const PropertyCreateWizardScreen: React.FC<PropertyCreateWizardScreenProp
                   </Text>
                 </View>
               ) : (
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 8 }}>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, { marginTop: 8 }]}>
                   {initialUnits.map((u, i) => (
                     <View key={i} style={[styles.unitReviewTile, { backgroundColor: colors.surface, borderColor: colors.line }]}>
                       {u.images && u.images[0] ? (

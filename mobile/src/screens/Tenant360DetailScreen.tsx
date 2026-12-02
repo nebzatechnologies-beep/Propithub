@@ -162,7 +162,7 @@ export const Tenant360DetailScreen: React.FC<Tenant360DetailScreenProps> = ({
         showsVerticalScrollIndicator={false}
       >
         {/* Tenant Selector Pill Bar */}
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tenantPillsRow}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, styles.tenantPillsRow]}>
           {myTenants.map((t) => {
             const isSelected = t.id === tenant?.id;
             return (

@@ -640,7 +640,7 @@ export const ManagerPropertiesScreen: React.FC<ManagerPropertiesScreenProps> = (
         </View>
 
         {/* Category Filter Chips */}
-        <ScrollView
+        <ScrollView style={{ flexGrow: 0 }}
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.chipsScroll}
@@ -805,7 +805,7 @@ export const ManagerPropertiesScreen: React.FC<ManagerPropertiesScreenProps> = (
 
                     {/* Inline Amenity Chips with Photo Preview */}
                     {p.amenities && p.amenities.length > 0 && (
-                      <ScrollView
+                      <ScrollView style={{ flexGrow: 0 }}
                         horizontal
                         showsHorizontalScrollIndicator={false}
                         contentContainerStyle={styles.inlineAmenityScroll}
@@ -1139,7 +1139,7 @@ export const ManagerPropertiesScreen: React.FC<ManagerPropertiesScreenProps> = (
 
               <View style={styles.inputGroup}>
                 <Text style={styles.inputLabel}>Layout</Text>
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
+                <ScrollView style={{ flexGrow: 0 }} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
                   {availableAddTypes.map((t) => (
                     <TouchableOpacity
                       key={t}
@@ -1233,7 +1233,7 @@ export const ManagerPropertiesScreen: React.FC<ManagerPropertiesScreenProps> = (
                       </>
                     )}
                   </TouchableOpacity>
-                  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+                  <ScrollView style={{ flexGrow: 0 }} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
                     {newUnitPhotos.map((uri, idx) => (
                       <View key={idx} style={{ position: 'relative' }}>
                         <Image source={{ uri }} style={styles.uploadedThumb} />
@@ -1301,7 +1301,7 @@ export const ManagerPropertiesScreen: React.FC<ManagerPropertiesScreenProps> = (
 
               <View style={styles.inputGroup}>
                 <Text style={styles.inputLabel}>Layout</Text>
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
+                <ScrollView style={{ flexGrow: 0 }} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
                   {availableEditTypes.map((t) => (
                     <TouchableOpacity
                       key={t}
@@ -1426,7 +1426,7 @@ export const ManagerPropertiesScreen: React.FC<ManagerPropertiesScreenProps> = (
                       </>
                     )}
                   </TouchableOpacity>
-                  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+                  <ScrollView style={{ flexGrow: 0 }} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
                     {editUnitImages.map((uri, idx) => (
                       <View key={idx} style={{ position: 'relative' }}>
                         <Image source={{ uri }} style={styles.uploadedThumb} />
@@ -1485,7 +1485,7 @@ export const ManagerPropertiesScreen: React.FC<ManagerPropertiesScreenProps> = (
             {viewingUnit && (
               <ScrollView showsVerticalScrollIndicator={false}>
                 {!!(((viewingUnit.images && viewingUnit.images.length > 0) || viewingUnit.image)) && (
-                  <ScrollView
+                  <ScrollView style={{ flexGrow: 0 }}
                     horizontal
                     showsHorizontalScrollIndicator={false}
                     contentContainerStyle={{ gap: 8, marginBottom: 14 }}

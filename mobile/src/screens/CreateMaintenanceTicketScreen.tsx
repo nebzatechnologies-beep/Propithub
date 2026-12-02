@@ -152,7 +152,7 @@ export const CreateMaintenanceTicketScreen: React.FC<{ onBack?: () => void; onSu
       >
         <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.line }]}>
           <Text style={[styles.cardTitle, { color: colors.navy }]}>1. Target Apartment</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexDirection: 'row', marginVertical: 6 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, { flexDirection: 'row', marginVertical: 6 }]}>
             {availableUnits.map((u) => {
               const isSelected = u.id === selectedUnit?.id;
               return (

@@ -362,47 +362,35 @@ export const OwnerHelpdeskScreen: React.FC<OwnerHelpdeskScreenProps> = ({
         </TouchableOpacity>
       </View>
 
-      {/* Status Filter Tabs */}
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={[styles.tabContainer, { backgroundColor: isDark ? '#1E293B' : '#E2E8F0' }]}
-        style={{ marginBottom: 16 }}
-      >
+      {/* Status Filter Tabs: four equal segments; counts are already in the summary strip above */}
+      <View style={[styles.tabContainer, { backgroundColor: isDark ? '#1E293B' : '#E2E8F0' }]}>
         {(['all', 'open', 'waiting_on_us', 'resolved'] as const).map((tab) => {
-          const count =
-            tab === 'all'
-              ? stats.total
-              : tab === 'open'
-              ? stats.open
-              : tab === 'waiting_on_us'
-              ? stats.replied
-              : stats.resolved;
           const label =
-            tab === 'all'
-              ? 'All'
-              : tab === 'open'
-              ? 'Open'
-              : tab === 'waiting_on_us'
-              ? 'Replied'
-              : 'Resolved';
+            tab === 'all' ? 'All' : tab === 'open' ? 'Open' : tab === 'waiting_on_us' ? 'Replied' : 'Resolved';
+          const active = statusFilter === tab;
           return (
             <TouchableOpacity
               key={tab}
               style={[
                 styles.tabButton,
-                statusFilter === tab && [styles.tabButtonActive, { backgroundColor: colors.surface, borderColor: colors.line }],
+                active && [styles.tabButtonActive, { backgroundColor: colors.surface, borderColor: colors.line }],
               ]}
               onPress={() => setStatusFilter(tab)}
               activeOpacity={0.8}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: active }}
             >
-              <Text style={[styles.tabText, statusFilter === tab && [styles.tabTextActive, { color: colors.navy }]]}>
-                {label} ({count})
+              <Text
+                style={[styles.tabText, active && [styles.tabTextActive, { color: colors.navy }]]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+              >
+                {label}
               </Text>
             </TouchableOpacity>
           );
         })}
-      </ScrollView>
+      </View>
 
       {/* Tickets Section */}
       <Text style={[styles.sectionHeading, { color: colors.inkSoft }]}>
@@ -954,29 +942,34 @@ const createStyles = (colors: any, isDark: boolean) =>
     raiseActionBtn: {
       flexDirection: 'row',
       alignItems: 'center',
+      justifyContent: 'center',
       backgroundColor: '#059669',
       paddingHorizontal: 14,
-      paddingVertical: 11,
+      height: 46,
       borderRadius: 12,
-      gap: 5,
+      gap: 6,
     },
     raiseActionBtnText: {
       color: '#FFFFFF',
-      fontSize: 12.5,
+      fontSize: 14,
       fontWeight: '800',
     },
     tabContainer: {
       flexDirection: 'row',
-      borderRadius: 10,
-      padding: 3,
+      borderRadius: 12,
+      padding: 4,
       gap: 4,
+      marginBottom: 18,
     },
     tabButton: {
-      paddingVertical: 8,
-      paddingHorizontal: 12,
+      flex: 1,
+      minHeight: 38,
+      paddingHorizontal: 6,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: 8,
+      borderRadius: 9,
+      borderWidth: 1,
+      borderColor: 'transparent',
     },
     tabButtonActive: {
       backgroundColor: colors.surface,
@@ -984,7 +977,7 @@ const createStyles = (colors: any, isDark: boolean) =>
       borderColor: colors.line,
     },
     tabText: {
-      fontSize: 12,
+      fontSize: 13,
       fontWeight: '500',
       color: colors.inkSoft,
     },
@@ -1371,15 +1364,15 @@ const createStyles = (colors: any, isDark: boolean) =>
     searchBar: {
       flexDirection: 'row',
       alignItems: 'center',
-      borderRadius: 10,
+      borderRadius: 12,
       borderWidth: 1,
       paddingHorizontal: 12,
-      paddingVertical: 8,
+      height: 46,
       marginBottom: 12,
     },
     searchInput: {
       flex: 1,
-      fontSize: 13,
+      fontSize: 14,
       padding: 0,
     },
   });
