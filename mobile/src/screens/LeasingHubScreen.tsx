@@ -22,7 +22,7 @@ import { Ionicons, Feather } from '@expo/vector-icons';
 import { Header } from '../components/Header';
 import { ScreenStatusBar } from '../components/ScreenStatusBar';
 import { useMobileAppData } from '../context/MobileAppDataContext';
-import { collection, getDocs, doc, setDoc } from 'firebase/firestore';
+import { collection, getDocs, doc, setDoc, query, where } from 'firebase/firestore';
 import { db, isFirebaseConfigured, createSecondaryAuthUser } from '../lib/firebase';
 import { useMobileAuth } from '../context/MobileAuthContext';
 import { useMobileCurrency } from '../context/MobileCurrencyContext';
@@ -496,11 +496,12 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
     if (isFirebaseConfigured && db) {
       setIsLoadingCandidates(true);
       Promise.all([
-        getDocs(collection(db, 'users')).catch((err) => {
+        // Only the residents of this owner's own tree: an owner cannot browse every user on the platform.
+        getDocs(query(collection(db, 'users'), where('ownerId', '==', ownerId), where('role', '==', 'tenant'))).catch((err) => {
           console.warn('[LeasingHub] Could not load users from Firestore:', err);
           return null;
         }),
-        getDocs(collection(db, 'tenants')).catch((err) => {
+        getDocs(query(collection(db, 'tenants'), where('ownerId', '==', ownerId))).catch((err) => {
           console.warn('[LeasingHub] Could not load tenants from Firestore:', err);
           return null;
         }),

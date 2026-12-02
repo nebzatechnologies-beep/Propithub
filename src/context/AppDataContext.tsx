@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useRef } from 'react';
 import { AppState, loadState, saveState, saveLandingConfigCache, saveTrialPolicyCache, loadCachedTrialDays, INITIAL_STATE, DEFAULT_BOOST_PLANS } from '../lib/store';
-import { collection, doc, onSnapshot, setDoc, getDoc, deleteDoc, query, where, or } from 'firebase/firestore';
+import { collection, doc, onSnapshot, setDoc, getDoc, deleteDoc, query, where, or, type Query, type QuerySnapshot, type DocumentData } from 'firebase/firestore';
 import { onAuthStateChanged } from 'firebase/auth';
 import { httpsCallable } from 'firebase/functions';
 import { useAuth } from './AuthContext';
@@ -195,16 +195,16 @@ const AppDataContext = createContext<AppDataContextType | undefined>(undefined);
 
 export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user: scopeUser, isLoading: authLoading } = useAuth();
-  // Owners only need their own records; other roles keep the existing behaviour for now.
-  const scopeOwnerId = scopeUser && scopeUser.role === 'owner' ? scopeUser.id : null;
-  // Tenants only need their landlord's records plus anything that is theirs. A tenant with no landlord yet
-  // (or a detached one) keeps the unscoped behaviour so invitations still reach them.
-  // Managers and staff work for one owner, so they get the same landlord-scoped loading (without the tenant-only clauses).
-  const scopedRole = scopeUser && ['tenant', 'manager', 'staff'].includes(scopeUser.role as string) ? scopeUser.role : null;
-  const scopeTenantLandlord = scopedRole ? ((scopeUser as any).ownerId || null) : null;
-  const scopeTenantUid = scopeTenantLandlord ? scopeUser!.id : null;
-  const scopeIsTenant = scopedRole === 'tenant';
-  const scopeTenantEmail = scopeTenantLandlord && scopeIsTenant ? String((scopeUser as any).email || '').toLowerCase() : '';
+  // ACCESS FOLLOWS THE ORGANISATION TREE (mirrors firestore.rules - keep the two in step):
+  //   superadmin: everything | owner: records with ownerId == their uid
+  //   manager: their owner's records, minus the owner's private data | staff: maintenance only
+  //   tenant: only records carrying their own tenantId (+ their landlord's announcements and key-free profile)
+  const scopeRole = (scopeUser?.role as string | undefined) || null;
+  const scopeUid = scopeUser?.id || null;
+  const scopeEmail = String((scopeUser as any)?.email || '').toLowerCase();
+  // The owner whose tree this person belongs to.
+  const scopeTreeOwner: string | null =
+    scopeRole === 'owner' ? scopeUid : scopeRole && ['manager', 'staff', 'tenant'].includes(scopeRole) ? ((scopeUser as any).ownerId || null) : null;
   const [state, setState] = useState<AppState>(loadState);
   const [toasts, setToasts] = useState<{ id: string; msg: string }[]>([]);
 
@@ -258,23 +258,90 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
   useEffect(() => {
     if (!isFirebaseConfigured || authLoading) return;
 
-    // For owners, read only documents that belong to them (much less data to download and hold in memory).
-    const scoped = (name: string) => {
-      if (scopeOwnerId) return query(collection(db, name), where('ownerId', '==', scopeOwnerId));
-      if (scopeTenantLandlord && scopeTenantUid) {
-        const mine = [where('ownerId', '==', scopeTenantLandlord)];
-        if (!scopeIsTenant) {
-          // manager / staff: everything of their owner, nothing else
-        } else if (name === 'tenants') mine.push(where('id', '==', scopeTenantUid));
-        else if (name !== 'properties' && name !== 'units') {
-          mine.push(where('tenantId', '==', scopeTenantUid));
-          if (name === 'tenancyRequests' && scopeTenantEmail) mine.push(where('tenantEmail', '==', scopeTenantEmail));
-          if (name === 'agreements' && scopeTenantEmail) mine.push(where('tenantEmail', '==', scopeTenantEmail));
-        }
-        return mine.length === 1 ? query(collection(db, name), mine[0]) : query(collection(db, name), or(...mine));
-      }
-      return collection(db, name);
+    // One query per collection and role. Firestore rules are not filters, so every listener must ask only for
+    // what the rules allow this role to read; anything else would be rejected outright.
+    const isSA = scopeRole === 'superadmin' || scopeRole === 'admin';
+    const uidNow = scopeUid;
+    const O = scopeTreeOwner;
+    const manage = scopeRole === 'owner' || scopeRole === 'manager';
+    const isTenant = scopeRole === 'tenant';
+    const ownedBy = (n: string): Query | null => (O ? query(collection(db, n), where('ownerId', '==', O)) : null);
+    const mineOnly = (n: string): Query | null =>
+      uidNow ? query(collection(db, n), where('tenantId', '==', uidNow)) : null;
+    const mineOrEmail = (n: string, emailField: string): Query | null => {
+      if (!uidNow) return null;
+      return scopeEmail
+        ? query(collection(db, n), or(where('tenantId', '==', uidNow), where(emailField, '==', scopeEmail)))
+        : mineOnly(n);
     };
+    const scopedQuery = (name: string): Query | null => {
+      if (!scopeRole || !uidNow) return null;
+      if (isSA) return collection(db, name);
+      switch (name) {
+        case 'tenants':
+          if (manage) return ownedBy(name);
+          return isTenant ? query(collection(db, name), where('id', '==', uidNow)) : null;
+        case 'properties':
+          if (isTenant) return O ? ownedBy(name) : collection(db, name);
+          return ownedBy(name);
+        case 'units':
+          if (isTenant) return query(collection(db, name), or(where('currentTenantId', '==', uidNow), where('isListedPublicly', '==', true)));
+          return ownedBy(name);
+        case 'tickets':
+          return isTenant ? mineOnly(name) : ownedBy(name);
+        case 'staff':
+        case 'staffSchedules':
+        case 'propertyManagers':
+          return isTenant ? null : ownedBy(name);
+        case 'agreements':
+        case 'tenancyRequests':
+          return manage ? ownedBy(name) : isTenant ? mineOrEmail(name, 'tenantEmail') : null;
+        case 'invoices':
+        case 'payments':
+        case 'cashClaims':
+        case 'depositSettlements':
+        case 'payoutProfiles':
+        case 'renewals':
+        case 'moveouts':
+        case 'announcementAcknowledgments':
+          return manage ? ownedBy(name) : isTenant ? mineOnly(name) : null;
+        case 'enquiries':
+          return manage ? ownedBy(name) : isTenant ? mineOrEmail(name, 'prospectEmail') : null;
+        case 'announcements':
+          return ownedBy(name);
+        case 'agreementTemplates':
+          return manage ? ownedBy(name) : null;
+        case 'notifications':
+          return query(collection(db, name), where('userId', '==', uidNow));
+        case 'communicationLogs':
+          return manage && O
+            ? query(collection(db, name), or(where('ownerId', '==', O), where('recipientId', '==', uidNow)))
+            : query(collection(db, name), where('recipientId', '==', uidNow));
+        case 'managerPayouts':
+          return scopeRole === 'owner'
+            ? ownedBy(name)
+            : scopeRole === 'manager'
+              ? query(collection(db, name), where('managerId', '==', uidNow))
+              : null;
+        case 'platformInvoices':
+        case 'platformSupport':
+        case 'auditLog':
+          return scopeRole === 'owner' ? query(collection(db, name), where('ownerId', '==', uidNow)) : null;
+        default:
+          return collection(db, name);
+      }
+    };
+    const NOOP = () => {};
+    const listen = (name: string, next: (s: QuerySnapshot<DocumentData>) => void, err?: (e: any) => void): (() => void) => {
+      const q = scopedQuery(name);
+      return q ? onSnapshot(q, next, err) : NOOP;
+    };
+
+    // An owner's residents and team read a key-free public copy of the owner account; refresh it at sign-in so
+    // accounts that pre-date that copy get one.
+    if (scopeRole === 'owner') {
+      httpsCallable(functions, 'ensureOwnerPublic')({}).catch(() => {});
+    }
 
     // Immediate direct query on mount for instant zero-latency loading of trial policy
     getDoc(doc(db, 'platformConfig', 'trialPolicy')).then((snap) => {
@@ -296,59 +363,92 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     // (Duplicate one-off getDocs preloads removed: each collection below already has a live listener,
     // so they only doubled the reads and the startup work.)
 
-    // 1. Sync users live from Firestore
-    const unsubUsers = onSnapshot(collection(db, 'users'), (snapshot) => {
-      const fbUsers: UserProfile[] = [];
-      snapshot.forEach((d) => {
-        const u = d.data() as UserProfile;
-        if (u && u.email) {
-          fbUsers.push({
-            ...u,
-            id: u.id || d.id,
-            displayName: (u.displayName || '').replace(/PropitHubHave/gi, 'Propithub'),
+    // 1. Sync the users this role may see: self always; an owner their whole tree; a manager their residents;
+    //    everyone else in a tree gets their owner as a key-free profile built from ownerPublic.
+    const userParts: Record<string, UserProfile[]> = {};
+    const applyUsers = (fbUsers: UserProfile[]) => {
+    setState((prev) => {
+      // Build tenant records for any user who registered as a tenant
+      const existingTenantIds = new Set(prev.tenants.map((t) => t.id));
+      const existingTenantEmails = new Set(prev.tenants.map((t) => t.email.toLowerCase()));
+      const newTenantsFromUsers: TenantRecord[] = [];
+
+      fbUsers.forEach((u) => {
+        if (u.role === 'tenant' && !existingTenantIds.has(u.id) && !existingTenantEmails.has(u.email.toLowerCase())) {
+          newTenantsFromUsers.push({
+            id: u.id,
+            name: u.displayName || u.email.split('@')[0],
+            email: u.email,
+            phone: u.phone || '',
+            unit: 'Unassigned',
+            owner: 'Unassigned',
+            ownerId: '',
+            leaseStart: '',
+            leaseEnd: '',
+            rent: 0,
+            deposit: 0,
+            rating: 5.0,
+            unitsRented: [],
+            history: [],
+            kycDocuments: [],
           });
         }
       });
-      setState((prev) => {
-        // Build tenant records for any user who registered as a tenant
-        const existingTenantIds = new Set(prev.tenants.map((t) => t.id));
-        const existingTenantEmails = new Set(prev.tenants.map((t) => t.email.toLowerCase()));
-        const newTenantsFromUsers: TenantRecord[] = [];
 
-        fbUsers.forEach((u) => {
-          if (u.role === 'tenant' && !existingTenantIds.has(u.id) && !existingTenantEmails.has(u.email.toLowerCase())) {
-            newTenantsFromUsers.push({
-              id: u.id,
-              name: u.displayName || u.email.split('@')[0],
-              email: u.email,
-              phone: u.phone || '',
-              unit: 'Unassigned',
-              owner: 'Unassigned',
-              ownerId: '',
-              leaseStart: '',
-              leaseEnd: '',
-              rent: 0,
-              deposit: 0,
-              rating: 5.0,
-              unitsRented: [],
-              history: [],
-              kycDocuments: [],
-            });
-          }
-        });
-
-        return {
-          ...prev,
-          users: fbUsers,
-          tenants: newTenantsFromUsers.length > 0 ? [...prev.tenants, ...newTenantsFromUsers] : prev.tenants,
-        };
-      });
-    }, (err) => {
-      console.warn('Firestore users sync listener warning:', err);
+      return {
+        ...prev,
+        users: fbUsers,
+        tenants: newTenantsFromUsers.length > 0 ? [...prev.tenants, ...newTenantsFromUsers] : prev.tenants,
+      };
     });
+    };
+    const toProfiles = (snapshot: any): UserProfile[] => {
+    const fbUsers: UserProfile[] = [];
+    snapshot.forEach((d: any) => {
+      const u = d.data() as UserProfile;
+      if (u && u.email) {
+        fbUsers.push({
+          ...u,
+          id: u.id || d.id,
+          displayName: (u.displayName || '').replace(/PropitHubHave/gi, 'Propithub'),
+        });
+      }
+    });
+      return fbUsers;
+    };
+    const pushUsers = (key: string, list: UserProfile[]) => {
+      userParts[key] = list;
+      const merged = new Map<string, UserProfile>();
+      Object.values(userParts).forEach((l) => l.forEach((u) => merged.set(u.id, u)));
+      applyUsers(Array.from(merged.values()));
+    };
+    const usersErr = (err: any) => console.warn('Firestore users sync listener warning:', err);
+    const userUnsubs: Array<() => void> = [];
+    if (scopeRole && scopeUid) {
+      if (scopeRole === 'superadmin' || scopeRole === 'admin') {
+        userUnsubs.push(onSnapshot(collection(db, 'users'), (snap) => pushUsers('all', toProfiles(snap)), usersErr));
+      } else {
+        userUnsubs.push(onSnapshot(doc(db, 'users', scopeUid), (snap) => pushUsers('self', snap.exists() ? toProfiles({ forEach: (cb: any) => cb(snap) }) : []), usersErr));
+        if (scopeRole === 'owner') {
+          userUnsubs.push(onSnapshot(query(collection(db, 'users'), where('ownerId', '==', scopeUid)), (snap) => pushUsers('tree', toProfiles(snap)), usersErr));
+        } else if (scopeRole === 'manager' && scopeTreeOwner) {
+          userUnsubs.push(onSnapshot(query(collection(db, 'users'), where('ownerId', '==', scopeTreeOwner), where('role', '==', 'tenant')), (snap) => pushUsers('tree', toProfiles(snap)), usersErr));
+        }
+        if (scopeRole !== 'owner' && scopeTreeOwner) {
+          userUnsubs.push(onSnapshot(doc(db, 'ownerPublic', scopeTreeOwner), (snap) => {
+            const d: any = snap.exists() ? snap.data() : null;
+            pushUsers('owner', d ? [{
+              id: scopeTreeOwner, role: 'owner', email: d.email || `${scopeTreeOwner}@owner.invalid`, displayName: d.displayName || 'Property Owner',
+              phone: d.phone || '', status: 'active', createdAt: d.createdAt || '',
+            } as UserProfile] : []);
+          }, usersErr));
+        }
+      }
+    }
+    const unsubUsers = () => userUnsubs.forEach((f) => f());
 
     // 2. Sync tenants directory live from Firestore
-    const unsubTenants = onSnapshot(scoped('tenants'), (snapshot) => {
+    const unsubTenants = listen('tenants', (snapshot) => {
       const fbTenants: TenantRecord[] = [];
       snapshot.forEach((d) => {
         const t = d.data() as TenantRecord;
@@ -387,7 +487,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 3. Sync properties live from Firestore
-    const unsubProperties = onSnapshot(scoped('properties'), (snapshot) => {
+    const unsubProperties = listen('properties', (snapshot) => {
       const fbProps: Property[] = [];
       snapshot.forEach((d) => {
         const p = d.data() as Property;
@@ -408,7 +508,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 4. Sync units live from Firestore
-    const unsubUnits = onSnapshot(scoped('units'), (snapshot) => {
+    const unsubUnits = listen('units', (snapshot) => {
       const fbUnits: Unit[] = [];
       snapshot.forEach((d) => {
         const u = d.data() as Unit;
@@ -423,7 +523,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 5. Sync agreements live from Firestore
-    const unsubAgreements = onSnapshot(scoped('agreements'), (snapshot) => {
+    const unsubAgreements = listen('agreements', (snapshot) => {
       const fbAgreements: Agreement[] = [];
       snapshot.forEach((d) => {
         const a = d.data() as Agreement;
@@ -467,7 +567,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 5b. Sync agreementTemplates live from Firestore
-    const unsubTemplates = onSnapshot(collection(db, 'agreementTemplates'), (snapshot) => {
+    const unsubTemplates = listen('agreementTemplates', (snapshot) => {
       const fbTemplates: AgreementTemplate[] = [];
       snapshot.forEach((d) => {
         const t = d.data() as AgreementTemplate;
@@ -479,7 +579,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 6. Sync tenancy requests live from Firestore
-    const unsubRequests = onSnapshot(scoped('tenancyRequests'), (snapshot) => {
+    const unsubRequests = listen('tenancyRequests', (snapshot) => {
       const fbRequests: TenancyRequest[] = [];
       snapshot.forEach((d) => {
         const r = d.data() as TenancyRequest;
@@ -561,7 +661,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 7. Sync maintenance tickets live from Firestore
-    const unsubTickets = onSnapshot(scoped('tickets'), (snapshot) => {
+    const unsubTickets = listen('tickets', (snapshot) => {
       const fbTickets: Ticket[] = [];
       snapshot.forEach((d) => {
         const t = d.data() as Ticket;
@@ -583,7 +683,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 8. Sync move-outs live from Firestore
-    const unsubMoveouts = onSnapshot(scoped('moveouts'), (snapshot) => {
+    const unsubMoveouts = listen('moveouts', (snapshot) => {
       const fbMoveouts: MoveOut[] = [];
       snapshot.forEach((d) => {
         const m = d.data() as MoveOut;
@@ -620,7 +720,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 9. Sync rental invoices live from Firestore (Owner <-> Tenant)
-    const unsubInvoices = onSnapshot(scoped('invoices'), (snapshot) => {
+    const unsubInvoices = listen('invoices', (snapshot) => {
       const fbInvoices: Invoice[] = [];
       snapshot.forEach((d) => {
         const inv = d.data() as any;
@@ -649,7 +749,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 9a. Sync payments ledger live from Firestore
-    const unsubPayments = onSnapshot(scoped('payments'), (snapshot) => {
+    const unsubPayments = listen('payments', (snapshot) => {
       const fbPayments: PaymentTransaction[] = [];
       snapshot.forEach((d) => {
         const pay = d.data() as any;
@@ -685,7 +785,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 9b. Sync platform invoices live from Firestore (Admin <-> Owner)
-    const unsubPlatformInvoices = onSnapshot(collection(db, 'platformInvoices'), (snapshot) => {
+    const unsubPlatformInvoices = listen('platformInvoices', (snapshot) => {
       const fbPINVs: PlatformInvoice[] = [];
       snapshot.forEach((d) => {
         const inv = d.data() as PlatformInvoice;
@@ -936,7 +1036,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 13. Sync owner settings & trial data live from Firestore
-    const unsubOwners = onSnapshot(collection(db, 'owners'), (snapshot) => {
+    const handleOwners = (snapshot: { forEach: (cb: (d: any) => void) => void }) => {
       const fbOwnerSettings: Record<string, OwnerSettings> = {};
       const currentDays = loadCachedTrialDays() ?? 14;
       snapshot.forEach((d) => {
@@ -959,12 +1059,23 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
           },
         }));
       }
-    }, (err) => {
-      console.warn('Firestore owners listener warning:', err);
-    });
+    };
+    const ownersErr = (err: any) => console.warn('Firestore owners listener warning:', err);
+    // Owner settings carry gateway secret keys, so only the owner (and superadmin) can read them. Residents and
+    // team members read ownerPublic/{ownerId}: the same shape with every secret removed, maintained by the server.
+    const singleDoc = (snap: any) => ({ forEach: (cb: (d: any) => void) => { if (snap.exists()) cb(snap); } });
+    const unsubOwners: () => void =
+      !scopeRole || !scopeUid ? NOOP
+      : scopeRole === 'superadmin' || scopeRole === 'admin'
+        ? onSnapshot(collection(db, 'owners'), handleOwners, ownersErr)
+        : scopeRole === 'owner'
+          ? onSnapshot(doc(db, 'owners', scopeUid), (snap) => handleOwners(singleDoc(snap)), ownersErr)
+          : scopeTreeOwner
+            ? onSnapshot(doc(db, 'ownerPublic', scopeTreeOwner), (snap) => handleOwners(singleDoc(snap)), ownersErr)
+            : NOOP;
 
     // 14. Sync staff live from Firestore
-    const unsubStaff = onSnapshot(collection(db, 'staff'), (snapshot) => {
+    const unsubStaff = listen('staff', (snapshot) => {
       const fbStaff: StaffMember[] = [];
       snapshot.forEach((d) => {
         const s = d.data() as StaffMember;
@@ -979,7 +1090,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 15. Sync propertyManagers live from Firestore
-    const unsubManagers = onSnapshot(collection(db, 'propertyManagers'), (snapshot) => {
+    const unsubManagers = listen('propertyManagers', (snapshot) => {
       const fbPMs: any[] = [];
       snapshot.forEach((d) => {
         const pm = d.data();
@@ -1026,7 +1137,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 18. Sync renewals live from Firestore
-    const unsubRenewals = onSnapshot(collection(db, 'renewals'), (snapshot) => {
+    const unsubRenewals = listen('renewals', (snapshot) => {
       const fbRenewals: RenewalItem[] = [];
       snapshot.forEach((d) => {
         const r = d.data() as RenewalItem;
@@ -1054,7 +1165,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 19. Sync notifications live from Firestore
-    const unsubNotifications = onSnapshot(collection(db, 'notifications'), (snapshot) => {
+    const unsubNotifications = listen('notifications', (snapshot) => {
       const fbNotifs: InAppNotification[] = [];
       snapshot.forEach((d) => {
         const n = d.data() as InAppNotification;
@@ -1073,7 +1184,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 20. Sync manager payouts live from Firestore
-    const unsubManagerPayouts = onSnapshot(collection(db, 'managerPayouts'), (snapshot) => {
+    const unsubManagerPayouts = listen('managerPayouts', (snapshot) => {
       const fbPayouts: ManagerPayoutRecord[] = [];
       snapshot.forEach((d) => {
         const p = d.data() as ManagerPayoutRecord;
@@ -1124,7 +1235,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 23. Sync tenant payout profiles live from Firestore
-    const unsubPayoutProfiles = onSnapshot(collection(db, 'payoutProfiles'), (snapshot) => {
+    const unsubPayoutProfiles = listen('payoutProfiles', (snapshot) => {
       const fbProfiles: TenantPayoutProfile[] = [];
       snapshot.forEach((d) => {
         const p = d.data() as TenantPayoutProfile;
@@ -1143,7 +1254,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 24. Sync deposit settlements live from Firestore
-    const unsubSettlements = onSnapshot(scoped('depositSettlements'), (snapshot) => {
+    const unsubSettlements = listen('depositSettlements', (snapshot) => {
       const fbSettlements: DepositSettlement[] = [];
       snapshot.forEach((d) => {
         const s = d.data() as DepositSettlement;
@@ -1193,7 +1304,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 25. Sync cash handover claims live from Firestore
-    const unsubCashClaims = onSnapshot(collection(db, 'cashClaims'), (snapshot) => {
+    const unsubCashClaims = listen('cashClaims', (snapshot) => {
       const fbClaims: CashHandoverClaim[] = [];
       snapshot.forEach((d) => {
         const c = d.data() as CashHandoverClaim;
@@ -1212,7 +1323,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 26. Sync communication logs live from Firestore
-    const unsubCommunicationLogs = onSnapshot(collection(db, 'communicationLogs'), (snapshot) => {
+    const unsubCommunicationLogs = listen('communicationLogs', (snapshot) => {
       const fbLogs: CommunicationLog[] = [];
       snapshot.forEach((d) => {
         const item = d.data() as CommunicationLog;
@@ -1241,8 +1352,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
         unsubAuditLog();
       } catch (_) {}
 
-      unsubAuditLog = onSnapshot(
-        collection(db, 'auditLog'),
+      unsubAuditLog = listen('auditLog',
         (snapshot) => {
           const fbLogs: any[] = [];
           snapshot.forEach((d) => {
@@ -1308,7 +1418,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
 
     // 28. Sync platform support tickets live from Firestore
-    const unsubPlatformSupport = onSnapshot(collection(db, 'platformSupport'), (snapshot) => {
+    const unsubPlatformSupport = listen('platformSupport', (snapshot) => {
       const fbTickets: any[] = [];
       snapshot.forEach((d) => {
         const item = d.data();
@@ -1327,7 +1437,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 29. Sync announcements live from Firestore
-    const unsubAnnouncements = onSnapshot(collection(db, 'announcements'), (snapshot) => {
+    const unsubAnnouncements = listen('announcements', (snapshot) => {
       const fbAnnouncements: Announcement[] = [];
       snapshot.forEach((d) => {
         const item = d.data() as Announcement;
@@ -1366,8 +1476,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
 
     // 30. Sync announcement acknowledgments live from Firestore
-    const unsubAcks = onSnapshot(
-      collection(db, 'announcementAcknowledgments'),
+    const unsubAcks = listen('announcementAcknowledgments',
       (snapshot) => {
         const acksByAnnId = new Map<string, AnnouncementAcknowledgment[]>();
         snapshot.forEach((d) => {
@@ -1420,8 +1529,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     );
 
     // 31. Sync public listing enquiries live from Firestore
-    const unsubEnquiries = onSnapshot(
-      collection(db, 'enquiries'),
+    const unsubEnquiries = listen('enquiries',
       (snapshot) => {
         const fbEnquiries: PropertyEnquiry[] = [];
         snapshot.forEach((d) => {
@@ -1554,7 +1662,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
       unsubEnquiries();
       unsubReviews();
     };
-  }, [scopeOwnerId, scopeTenantLandlord, scopeTenantUid, scopeTenantEmail, scopeIsTenant, authLoading]);
+  }, [scopeRole, scopeUid, scopeEmail, scopeTreeOwner, authLoading]);
 
   // Cross-Tab / Cross-Platform real-time synchronization concurrency
   useEffect(() => {
@@ -7190,6 +7298,8 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
         setDoc(doc(db, 'announcementAcknowledgments', ackDocId), cleanFirestoreObject({
           announcementId,
           ...acknowledgment,
+          // files the acknowledgment in the owner's tree so the owner can see who has read it
+          ownerId: (target as any)?.ownerId || scopeTreeOwner || null,
         }), { merge: true }).catch(console.warn);
       }
 
@@ -7325,7 +7435,8 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
     if (isFirebaseConfigured) {
       try {
-        await setDoc(doc(db, 'auditLog', id), finalItem);
+        // ownerId files the entry in the right tree: an owner only ever reads their own tree's audit trail.
+        await setDoc(doc(db, 'auditLog', id), { ...finalItem, ownerId: scopeTreeOwner || null, actorId: scopeUid || null });
       } catch (err) {
         console.warn('Firestore logAuditEvent error:', err);
       }

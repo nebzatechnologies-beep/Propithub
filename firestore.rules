@@ -1,332 +1,368 @@
 rules_version = '2';
+// =====================================================================================
+// Propithub Firestore rules  -  ACCESS FOLLOWS THE ORGANISATION TREE
+//
+//   superadmin ........ everything
+//   owner ............. their own tree: their managers, staff, tenants and every record whose ownerId is theirs
+//   manager ........... their owner's residents, properties and day-to-day records; NOT the owner's private
+//                       settings, gateway keys, subscription or payouts
+//   staff ............. maintenance work for their owner (tickets, schedules, units, properties) only
+//   tenant ............ only records that are theirs (tenantId == their uid) plus the key-free ownerPublic
+//                       information of their landlord
+//
+// Rules are not filters: every client listener must use a query that is provably inside these rules
+// (where('ownerId','==',...) / where('tenantId','==',uid) ...). rules-tests/ replays each role's real queries.
+// =====================================================================================
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function isAuthenticated() {
+    // ---------------------------------------------------------------------------------
+    // Identity helpers. Roles come from the users/{uid} profile, which a client can NOT write a role into
+    // (see /users below), or from a server-issued custom claim.
+    // ---------------------------------------------------------------------------------
+    function signedIn() {
       return request.auth != null;
     }
-
+    function uid() {
+      return request.auth.uid;
+    }
+    function hasProfile() {
+      return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function role() {
+      return !signedIn() ? 'none' :
+        (hasProfile() ? profile().get('role', 'none') : request.auth.token.get('role', 'none'));
+    }
     function isSuperAdmin() {
-      return isAuthenticated() && (
-        request.auth.token.role == 'superadmin' ||
-        request.auth.token.role == 'admin' ||
-        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-         (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'superadmin' ||
-          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'))
+      return signedIn() && (
+        request.auth.token.get('role', '') in ['superadmin', 'admin'] ||
+        role() in ['superadmin', 'admin']
       );
     }
+    function isOwnerRole() { return role() == 'owner'; }
+    function isManagerRole() { return role() == 'manager'; }
+    function isStaffRole() { return role() == 'staff'; }
+    function isTenantRole() { return role() == 'tenant'; }
 
-    function isOwner() {
-      return isAuthenticated() && (
-        request.auth.token.role == 'owner' ||
-        exists(/databases/$(database)/documents/owners/$(request.auth.uid)) ||
-        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'owner') ||
-        isSuperAdmin()
-      );
+    // The owner whose tree the caller belongs to: an owner is their own root; a manager/staff member/tenant
+    // points at their owner through users/{uid}.ownerId, which a client cannot change (see /users).
+    function myOwnerId() {
+      return isOwnerRole() ? uid() : (hasProfile() ? profile().get('ownerId', null) : null);
     }
-
-    function isTenant() {
-      return isAuthenticated() && (
-        request.auth.token.role == 'tenant' ||
-        exists(/databases/$(database)/documents/tenants/$(request.auth.uid)) ||
-        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'tenant') ||
-        isSuperAdmin()
-      );
+    // The owner tree an owner / manager / staff member may work in. Tenants are never "in" a tree: they only
+    // ever see records that carry their own tenantId.
+    function scope() {
+      return (isOwnerRole() || isManagerRole() || isStaffRole()) ? myOwnerId() : null;
     }
-
-    function isManager() {
-      return isAuthenticated() && (
-        request.auth.token.role == 'manager' ||
-        exists(/databases/$(database)/documents/propertyManagers/$(request.auth.uid)) ||
-        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'manager') ||
-        isSuperAdmin()
-      );
+    function canManage() {            // owner or manager acting inside their tree
+      return scope() != null && (isOwnerRole() || isManagerRole());
     }
-
-    function isStaff() {
-      return isAuthenticated() && (
-        request.auth.token.role == 'staff' ||
-        exists(/databases/$(database)/documents/staff/$(request.auth.uid)) ||
-        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'staff') ||
-        isSuperAdmin()
-      );
+    function inTree(d) {              // d is a resource.data / request.resource.data map
+      return scope() != null && d.get('ownerId', null) == scope();
+    }
+    function inManageTree(d) {
+      return canManage() && d.get('ownerId', null) == scope();
+    }
+    function ownedByMe(d) {           // owner-only data (settings, payouts, billing)
+      return isOwnerRole() && d.get('ownerId', null) == uid();
+    }
+    function isMine(d) {              // a tenant's own record
+      return signedIn() && d.get('tenantId', null) == uid();
+    }
+    function sameOwner(d) {           // ownerId is not being moved to another tree
+      return request.resource.data.get('ownerId', null) == d.get('ownerId', null);
+    }
+    function emailIsMine(v) {
+      return signedIn() && v != '' && v == request.auth.token.get('email', '');
     }
 
-    function isUser(uid) {
-      return isAuthenticated() && (request.auth.uid == uid || isSuperAdmin());
-    }
-
-    // Platform Configuration
-    // Public non-sensitive configs (landing CMS, pricing plans, trial policy, public gateway IDs) are readable
-    // Sensitive raw configs ('gateways' containing legacy keys, 'comms') can only be read/written by SuperAdmin
-    match /platformConfig/landing {
-      allow read: if true;
-      allow write: if isSuperAdmin();
-    }
-    match /platformConfig/trialPolicy {
-      allow read: if true;
-      allow write: if isSuperAdmin();
-    }
-    match /platformConfig/gateways {
-      allow read: if true;
-      allow write: if isSuperAdmin();
-    }
-    match /platformConfig/comms {
-      allow read: if isAuthenticated();
-      allow write: if isSuperAdmin();
-    }
-    match /platformConfig/notifications {
-      allow read: if isAuthenticated();
-      allow write: if isSuperAdmin();
-    }
-    match /platformConfig/invoiceTemplate {
-      allow read: if isAuthenticated();
-      allow write: if isSuperAdmin();
-    }
+    // ---------------------------------------------------------------------------------
+    // Platform configuration (public / superadmin)
+    // ---------------------------------------------------------------------------------
+    match /platformConfig/landing { allow read: if true; allow write: if isSuperAdmin(); }
+    match /platformConfig/trialPolicy { allow read: if true; allow write: if isSuperAdmin(); }
+    match /platformConfig/gateways { allow read: if true; allow write: if isSuperAdmin(); }   // public gateway ids only
     match /platformConfig/{configId} {
-      allow read: if isAuthenticated();
+      allow read: if signedIn();
       allow write: if isSuperAdmin();
     }
+    // Server-only secrets (zero client access)
+    match /platformSecrets/{secretId} { allow read, write: if false; }
 
-    // Platform Secrets - Server-only storage (zero client read/write access)
-    match /platformSecrets/{secretId} {
-      allow read, write: if false;
-    }
+    match /plans/{planId} { allow read: if true; allow write: if isSuperAdmin(); }
+    match /listingBoostPlans/{planId} { allow read: if signedIn(); allow write: if isSuperAdmin(); }
 
-    // Subscription Plans (public to view, superadmin to manage)
-    match /plans/{planId} {
-      allow read: if true;
-      allow write: if isSuperAdmin();
-    }
-
-    // Master Users Directory
-    // SECURITY: `role` decides who is a superadmin (see isSuperAdmin above), so no client may ever
-    // create a profile with an admin role or change a role. Only a superadmin can do either.
-    function isPlainRole(r) {
-      return r in ['owner', 'tenant', 'manager', 'staff'];
-    }
+    // ---------------------------------------------------------------------------------
+    // Users. `role` decides who is a superadmin and which tree a person is in, so no client may create an
+    // admin profile, change a role, or move a person to another owner. The one exception: a resident with no
+    // owner yet may be attached to an owner once (by themself, or by the owner approving them).
+    // ---------------------------------------------------------------------------------
     match /users/{userId} {
-      allow read: if isAuthenticated();
+      allow read: if isSuperAdmin() ||
+        uid() == userId ||
+        (signedIn() && scope() != null &&
+         resource.data.get('ownerId', null) == scope() &&
+         (isOwnerRole() || (isManagerRole() && resource.data.get('role', '') == 'tenant')));
       allow create: if isSuperAdmin() ||
-        // Self sign-up / first-login profile
-        (isAuthenticated() && request.auth.uid == userId && isPlainRole(request.resource.data.role)) ||
-        // An owner or manager provisioning a tenant, staff member or manager
-        ((isOwner() || isManager()) && request.resource.data.role in ['tenant', 'staff', 'manager']);
+        // Self sign-up as an owner or a resident, not attached to anyone. Managers and staff are never
+        // self-created: an owner (or the server) provisions them.
+        (signedIn() && uid() == userId && request.resource.data.get('role', '') in ['owner', 'tenant'] &&
+         request.resource.data.get('ownerId', null) in [null, '', uid()]) ||
+        // An owner provisioning someone into their own tree; a manager provisioning a resident.
+        (isOwnerRole() && request.resource.data.get('role', '') in ['tenant', 'staff', 'manager'] &&
+         request.resource.data.get('ownerId', null) == uid()) ||
+        (isManagerRole() && request.resource.data.get('role', '') == 'tenant' &&
+         request.resource.data.get('ownerId', null) == scope());
       allow update: if isSuperAdmin() ||
-        (!(resource.data.role in ['superadmin', 'admin']) &&
+        (!(resource.data.get('role', '') in ['superadmin', 'admin']) &&
          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'deletionStatus', 'scheduledPermanentDeletionAt']) &&
-         (isUser(userId) || isOwner() || isManager()));
+         (request.resource.data.get('ownerId', null) == resource.data.get('ownerId', null) ||
+          (resource.data.get('role', '') == 'tenant' &&
+           resource.data.get('ownerId', null) in [null, ''] &&
+           (uid() == userId || request.resource.data.get('ownerId', null) == scope()))) &&
+         (uid() == userId ||
+          (signedIn() && scope() != null && resource.data.get('ownerId', null) == scope() &&
+           (isOwnerRole() || (isManagerRole() && resource.data.get('role', '') == 'tenant')))));
       allow delete: if isSuperAdmin();
     }
 
-    // User Claim Requests (triggers Cloud Function for role claims).
-    // Only for provisioning team members/residents; the function also refuses admin roles.
+    // Claim requests (triggers a Cloud Function). Only an owner/manager may request tenant/staff/manager claims;
+    // the function re-validates and never grants admin roles.
     match /userClaimRequests/{claimId} {
-      allow create, update: if (isOwner() || isManager()) &&
-        request.resource.data.role in ['tenant', 'staff', 'manager'];
+      allow create, update: if canManage() && request.resource.data.get('role', '') in ['tenant', 'staff', 'manager'];
       allow delete: if false;
       allow read: if isSuperAdmin();
     }
 
-    // Tenants Directory
-    match /tenants/{tenantId} {
-      allow read: if isAuthenticated();
-      allow write: if isUser(tenantId) || isOwner() || isManager() || isSuperAdmin() ||
-        (isTenant() && (request.auth.uid == tenantId || request.auth.uid == resource.data.userId || request.auth.uid == request.resource.data.userId));
-    }
-
-    // Staff Directory & Schedules
-    match /staff/{staffId} {
-      allow read: if isAuthenticated();
-      allow write: if isOwner() || isManager() || isSuperAdmin();
-    }
-    match /staffSchedules/{scheduleId} {
-      allow read: if isAuthenticated();
-      allow write: if isOwner() || isManager() || isStaff() || isSuperAdmin();
-    }
-
-    // Property Managers Directory
-    match /propertyManagers/{managerId} {
-      allow read: if isAuthenticated();
-      allow write: if isOwner() || isSuperAdmin();
-    }
-
-    // Tenancy Requests
-    match /tenancyRequests/{requestId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated();
-    }
-
-    // Owner Settings & Financial Credentials
+    // ---------------------------------------------------------------------------------
+    // Owner account: settings, subscription and gateway keys are readable ONLY by that owner (and superadmin).
+    // Residents and team members read ownerPublic/{ownerId}, a key-free copy written by a Cloud Function.
+    // ---------------------------------------------------------------------------------
     match /owners/{ownerId} {
-      allow read: if isAuthenticated();
-      allow write: if isUser(ownerId) || isSuperAdmin();
-
-      // Owner private secrets (payment gateway secret keys, webhooks - protected from tenants/staff)
+      allow read: if isSuperAdmin() || uid() == ownerId;
+      allow write: if isSuperAdmin() || (uid() == ownerId && !isTenantRole() && !isManagerRole() && !isStaffRole());
       match /privateSecrets/{secretDoc} {
-        allow read, write: if isUser(ownerId) || isSuperAdmin();
+        allow read, write: if isSuperAdmin() || uid() == ownerId;
       }
     }
+    match /ownerPublic/{ownerId} {
+      allow read: if isSuperAdmin() || uid() == ownerId || (signedIn() && myOwnerId() == ownerId);
+      allow write: if false;   // maintained by the server only
+    }
 
-    // Properties & Units
+    // ---------------------------------------------------------------------------------
+    // Directories inside an owner's tree
+    // ---------------------------------------------------------------------------------
+    match /tenants/{tenantId} {
+      allow read: if isSuperAdmin() ||
+        (inTree(resource.data) && !isStaffRole()) ||
+        (signedIn() && (uid() == tenantId || resource.data.get('id', null) == uid()));
+      allow create: if isSuperAdmin() || inManageTree(request.resource.data) ||
+        (signedIn() && uid() == tenantId);
+      allow update: if isSuperAdmin() ||
+        (inManageTree(resource.data) && sameOwner(resource.data)) ||
+        (signedIn() && uid() == tenantId);
+      allow delete: if isSuperAdmin() || inManageTree(resource.data);
+    }
+    match /staff/{staffId} {
+      allow read: if isSuperAdmin() || inTree(resource.data) || (signedIn() && uid() == staffId);
+      allow create: if isSuperAdmin() || (isOwnerRole() && inManageTree(request.resource.data));
+      allow update: if isSuperAdmin() || (isOwnerRole() && inManageTree(resource.data) && sameOwner(resource.data));
+      allow delete: if isSuperAdmin() || (isOwnerRole() && inManageTree(resource.data));
+    }
+    match /staffSchedules/{scheduleId} {
+      allow read: if isSuperAdmin() || inTree(resource.data);
+      allow create: if isSuperAdmin() || inTree(request.resource.data);
+      allow update: if isSuperAdmin() || (inTree(resource.data) && sameOwner(resource.data));
+      allow delete: if isSuperAdmin() || inManageTree(resource.data);
+    }
+    match /propertyManagers/{managerId} {
+      allow read: if isSuperAdmin() || inTree(resource.data) || (signedIn() && uid() == managerId);
+      allow create: if isSuperAdmin() || (isOwnerRole() && inManageTree(request.resource.data));
+      allow update: if isSuperAdmin() || (isOwnerRole() && inManageTree(resource.data) && sameOwner(resource.data));
+      allow delete: if isSuperAdmin() || (isOwnerRole() && inManageTree(resource.data));
+    }
+
+    // ---------------------------------------------------------------------------------
+    // Property portfolio. Property cards (name, address, photos) are marketplace-grade, so any signed-in user
+    // can read them; units are visible to their tree, to the resident living there and, when published, to all.
+    // ---------------------------------------------------------------------------------
     match /properties/{propertyId} {
-      allow read: if isAuthenticated();
-      allow write: if isOwner() || isManager() || isSuperAdmin();
+      allow read: if signedIn();
+      allow create: if isSuperAdmin() || inManageTree(request.resource.data);
+      allow update: if isSuperAdmin() ||
+        (inManageTree(resource.data) && sameOwner(resource.data)) ||
+        // a resident's deposit payment refreshes the occupancy counters
+        (isTenantRole() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['occupied', 'unitCount']));
+      allow delete: if isSuperAdmin() || inManageTree(resource.data);
     }
     match /units/{unitId} {
-      allow read: if isAuthenticated();
-      allow write: if isOwner() || isManager() || isSuperAdmin();
-      // A resident's deposit payment marks the unit occupied; nothing else about a unit.
-      allow update: if isTenant() &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'tenant', 'currentTenantId']);
+      allow read: if isSuperAdmin() || inTree(resource.data) ||
+        resource.data.get('currentTenantId', null) == uid() ||
+        resource.data.get('isListedPublicly', false) == true;
+      allow create: if isSuperAdmin() || inManageTree(request.resource.data);
+      allow update: if isSuperAdmin() ||
+        (inManageTree(resource.data) && sameOwner(resource.data)) ||
+        // a resident's deposit payment marks the unit occupied by themselves, nothing else
+        (isTenantRole() &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'tenant', 'currentTenantId']) &&
+         request.resource.data.get('currentTenantId', null) == uid());
+      allow delete: if isSuperAdmin() || inManageTree(resource.data);
     }
 
-    // Agreements
+    // ---------------------------------------------------------------------------------
+    // Leases and money. A resident only ever touches records carrying their own tenantId.
+    // ---------------------------------------------------------------------------------
     match /agreements/{agreementId} {
-      allow read: if isAuthenticated();
-      allow write: if isOwner() || isManager() || isSuperAdmin() ||
-        (isTenant() && (request.auth.uid == resource.data.tenantId || request.auth.uid == request.resource.data.tenantId));
+      allow read: if isSuperAdmin() || inManageTree(resource.data) || isMine(resource.data) ||
+        emailIsMine(resource.data.get('tenantEmail', ''));
+      allow create: if isSuperAdmin() || inManageTree(request.resource.data) || isMine(request.resource.data);
+      allow update: if isSuperAdmin() ||
+        (inManageTree(resource.data) && sameOwner(resource.data)) ||
+        (isMine(resource.data) && isMine(request.resource.data));
+      allow delete: if isSuperAdmin() || inManageTree(resource.data);
     }
-
-    // Payments & Invoices
-    // A resident may only create/change their own payments and invoices.
     match /payments/{paymentId} {
-      allow read: if isAuthenticated();
-      allow write: if isOwner() || isManager() || isSuperAdmin();
-      allow create: if isTenant() && request.resource.data.tenantId == request.auth.uid;
-      allow update: if isTenant() && resource.data.tenantId == request.auth.uid &&
-        request.resource.data.tenantId == request.auth.uid;
+      allow read: if isSuperAdmin() || inManageTree(resource.data) || isMine(resource.data);
+      allow create: if isSuperAdmin() || inManageTree(request.resource.data) ||
+        (isTenantRole() && isMine(request.resource.data));
+      allow update: if isSuperAdmin() ||
+        (inManageTree(resource.data) && sameOwner(resource.data)) ||
+        (isTenantRole() && isMine(resource.data) && isMine(request.resource.data));
+      allow delete: if isSuperAdmin() || inManageTree(resource.data);
     }
     match /invoices/{invoiceId} {
-      allow read: if isAuthenticated();
-      allow write: if isOwner() || isManager() || isSuperAdmin();
-      allow create: if isTenant() && request.resource.data.tenantId == request.auth.uid;
-      allow update: if isTenant() && resource.data.tenantId == request.auth.uid &&
-        request.resource.data.tenantId == request.auth.uid;
+      allow read: if isSuperAdmin() || inManageTree(resource.data) || isMine(resource.data);
+      allow create: if isSuperAdmin() || inManageTree(request.resource.data) ||
+        (isTenantRole() && isMine(request.resource.data));
+      allow update: if isSuperAdmin() ||
+        (inManageTree(resource.data) && sameOwner(resource.data)) ||
+        (isTenantRole() && isMine(resource.data) && isMine(request.resource.data));
+      allow delete: if isSuperAdmin() || inManageTree(resource.data);
     }
-
-    // Maintenance Tickets
-    match /tickets/{ticketId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated();
-    }
-
-    // Move-Outs
-    match /moveouts/{moveoutId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated();
-    }
-
-    // Reviews & Reputation
-    match /reviews/{reviewId} {
-      allow read: if true;
-      allow write: if isAuthenticated();
-    }
-
-    // In-App Notifications
-    match /notifications/{notifId} {
-      allow read: if isAuthenticated();
-      allow create: if true;
-      allow update, delete: if isAuthenticated();
-    }
-
-    // Public Listing & Prospective Tenant Enquiries
-    match /enquiries/{enquiryId} {
-      allow read: if true;
-      allow create: if true;
-      allow update: if isAuthenticated();
-      allow delete: if isOwner() || isSuperAdmin();
-    }
-
-    // Lease Renewals
-    match /renewals/{renewalId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated();
-    }
-
-    // Manager Compensation & Payouts
-    match /managerPayouts/{payoutId} {
-      allow read: if isAuthenticated();
-      allow write: if isOwner() || isSuperAdmin();
-    }
-
-    // Platform Invoices (Superadmin <-> Owner SaaS billing)
-    match /platformInvoices/{invoiceId} {
-      allow read: if isAuthenticated();
-      // Owners record their own plan purchase; only the platform admin can edit or delete invoices.
-      allow create: if isSuperAdmin() ||
-        (isOwner() && request.resource.data.ownerId == request.auth.uid);
-      allow update, delete: if isSuperAdmin();
-    }
-
-    // Tenant Payout Profiles
-    match /payoutProfiles/{profileId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated();
-    }
-
-    // Deposit Settlements
-    match /depositSettlements/{settlementId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated();
-    }
-
-    // Cash Handover Claims (Strictly scoped to participants)
     match /cashClaims/{claimId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated() && (
-        isOwner() || isManager() || isSuperAdmin() ||
-        request.resource.data.tenantId == request.auth.uid
-      );
-      allow update, delete: if isAuthenticated() && (
-        isOwner() || isManager() || isSuperAdmin() ||
-        resource.data.tenantId == request.auth.uid
-      );
+      allow read: if isSuperAdmin() || inManageTree(resource.data) || isMine(resource.data);
+      allow create: if isSuperAdmin() || inManageTree(request.resource.data) ||
+        (isTenantRole() && isMine(request.resource.data));
+      allow update, delete: if isSuperAdmin() || inManageTree(resource.data) ||
+        (isTenantRole() && isMine(resource.data));
+    }
+    match /depositSettlements/{settlementId} {
+      allow read: if isSuperAdmin() || inManageTree(resource.data) || isMine(resource.data);
+      allow create: if isSuperAdmin() || inManageTree(request.resource.data) || (isTenantRole() && isMine(request.resource.data));
+      allow update, delete: if isSuperAdmin() || inManageTree(resource.data) || (isTenantRole() && isMine(resource.data));
+    }
+    match /payoutProfiles/{profileId} {
+      allow read: if isSuperAdmin() || inManageTree(resource.data) || isMine(resource.data);
+      allow create: if isSuperAdmin() || (isTenantRole() && isMine(request.resource.data));
+      allow update, delete: if isSuperAdmin() || (isTenantRole() && isMine(resource.data));
+    }
+    match /renewals/{renewalId} {
+      allow read: if isSuperAdmin() || inManageTree(resource.data) || isMine(resource.data);
+      allow create: if isSuperAdmin() || inManageTree(request.resource.data) || (isTenantRole() && isMine(request.resource.data));
+      allow update, delete: if isSuperAdmin() || inManageTree(resource.data) || (isTenantRole() && isMine(resource.data));
+    }
+    match /tenancyRequests/{requestId} {
+      allow read: if isSuperAdmin() || inManageTree(resource.data) || isMine(resource.data) ||
+        emailIsMine(resource.data.get('tenantEmail', ''));
+      allow create: if isSuperAdmin() || inManageTree(request.resource.data) || (isTenantRole() && isMine(request.resource.data));
+      allow update, delete: if isSuperAdmin() || inManageTree(resource.data) || (isTenantRole() && isMine(resource.data));
+    }
+    match /moveouts/{moveoutId} {
+      allow read: if isSuperAdmin() || inManageTree(resource.data) || isMine(resource.data);
+      allow create: if isSuperAdmin() || inManageTree(request.resource.data) || (isTenantRole() && isMine(request.resource.data));
+      allow update, delete: if isSuperAdmin() || inManageTree(resource.data) || (isTenantRole() && isMine(resource.data));
+    }
+    match /managerPayouts/{payoutId} {
+      allow read: if isSuperAdmin() || ownedByMe(resource.data) || (signedIn() && resource.data.get('managerId', null) == uid());
+      allow create: if isSuperAdmin() || ownedByMe(request.resource.data);
+      allow update, delete: if isSuperAdmin() || ownedByMe(resource.data);
+    }
+    match /agreementTemplates/{templateId} {
+      allow read: if isSuperAdmin() || (signedIn() && resource.data.get('ownerId', null) == myOwnerId());
+      allow create: if isSuperAdmin() || ownedByMe(request.resource.data);
+      allow update, delete: if isSuperAdmin() || ownedByMe(resource.data);
     }
 
-    // Communication Logs
-    match /communicationLogs/{logId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated();
+    // ---------------------------------------------------------------------------------
+    // Maintenance
+    // ---------------------------------------------------------------------------------
+    match /tickets/{ticketId} {
+      allow read: if isSuperAdmin() || inTree(resource.data) || isMine(resource.data);
+      allow create: if isSuperAdmin() || inTree(request.resource.data) || (isTenantRole() && isMine(request.resource.data));
+      allow update: if isSuperAdmin() || (inTree(resource.data) && sameOwner(resource.data)) ||
+        (isTenantRole() && isMine(resource.data) && isMine(request.resource.data));
+      allow delete: if isSuperAdmin() || inManageTree(resource.data) || (isTenantRole() && isMine(resource.data));
     }
 
-    // System Audit Logs (Tamper-proof: append-only, delete/update restricted to superadmin)
-    match /auditLog/{logId} {
-      allow read: if isSuperAdmin() || isOwner();
-      allow create: if isAuthenticated();
-      allow update, delete: if isSuperAdmin();
-    }
-
-    // Platform Support Tickets
-    match /platformSupport/{ticketId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated();
-    }
-
-    // Direct Messages & In-App Comms
-    match /messages/{messageId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated();
-    }
-
-    // Announcements & Acknowledgments
+    // ---------------------------------------------------------------------------------
+    // Communication
+    // ---------------------------------------------------------------------------------
     match /announcements/{announcementId} {
-      allow read: if isAuthenticated();
-      allow create, delete: if isOwner() || isSuperAdmin();
-      allow update: if isOwner() || isSuperAdmin() || isAuthenticated();
+      allow read: if isSuperAdmin() || (signedIn() && resource.data.get('ownerId', null) == myOwnerId());
+      allow create: if isSuperAdmin() || ownedByMe(request.resource.data);
+      allow update, delete: if isSuperAdmin() || ownedByMe(resource.data);
     }
     match /announcementAcknowledgments/{ackId} {
-      allow read, write: if isAuthenticated();
+      allow read: if isSuperAdmin() || inManageTree(resource.data) || isMine(resource.data);
+      allow create, update: if signedIn() && isMine(request.resource.data);
+      allow delete: if isSuperAdmin();
+    }
+    match /notifications/{notifId} {
+      // Anyone signed in can notify someone (a resident notifies their owner); only the recipient reads or clears it.
+      allow read: if isSuperAdmin() || (signedIn() && resource.data.get('userId', null) == uid());
+      allow create: if signedIn();
+      allow update, delete: if isSuperAdmin() || (signedIn() && resource.data.get('userId', null) == uid());
+    }
+    match /communicationLogs/{logId} {
+      allow read: if isSuperAdmin() || inManageTree(resource.data) ||
+        (signedIn() && resource.data.get('recipientId', null) == uid());
+      allow create: if signedIn();
+      allow update, delete: if isSuperAdmin();
+    }
+    match /messages/{messageId} { allow read, write: if isSuperAdmin(); }   // not used by any client
+
+    // ---------------------------------------------------------------------------------
+    // Prospective tenants. Anyone may submit an enquiry on a public listing; only the owner/manager it was sent to
+    // (and the prospect themself) can read it.
+    // ---------------------------------------------------------------------------------
+    match /enquiries/{enquiryId} {
+      allow read: if isSuperAdmin() || inManageTree(resource.data) ||
+        (signedIn() && resource.data.get('tenantId', null) == uid()) ||
+        emailIsMine(resource.data.get('prospectEmail', ''));
+      allow create: if true;
+      allow update: if isSuperAdmin() || (inManageTree(resource.data) && sameOwner(resource.data));
+      allow delete: if isSuperAdmin() || ownedByMe(resource.data);
+    }
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if signedIn();
+      allow update, delete: if isSuperAdmin() || (signedIn() && resource.data.get('authorId', resource.data.get('tenantId', null)) == uid());
     }
 
-    // Agreement Templates
-    match /agreementTemplates/{templateId} {
-      allow read: if isAuthenticated();
-      allow write: if isOwner() || isSuperAdmin();
+    // ---------------------------------------------------------------------------------
+    // Platform billing and support
+    // ---------------------------------------------------------------------------------
+    match /platformInvoices/{invoiceId} {
+      allow read: if isSuperAdmin() || ownedByMe(resource.data);
+      allow create: if isSuperAdmin() || ownedByMe(request.resource.data);
+      allow update, delete: if isSuperAdmin();
+    }
+    match /platformSupport/{ticketId} {
+      allow read: if isSuperAdmin() || (signedIn() && resource.data.get('ownerId', null) == uid());
+      allow create: if signedIn() && request.resource.data.get('ownerId', null) == uid();
+      allow update: if isSuperAdmin() || (signedIn() && resource.data.get('ownerId', null) == uid() && request.resource.data.get('ownerId', null) == uid());
+      allow delete: if isSuperAdmin();
+    }
+
+    // System audit log: append-only. Owners read only the entries of their own tree.
+    match /auditLog/{logId} {
+      allow read: if isSuperAdmin() || ownedByMe(resource.data);
+      allow create: if signedIn();
+      allow update, delete: if isSuperAdmin();
     }
   }
 }

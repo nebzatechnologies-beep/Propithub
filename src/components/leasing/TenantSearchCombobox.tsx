@@ -1,8 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useAppData } from '../../context/AppDataContext';
 import { Search, UserCheck, UserPlus, X, Mail, Phone, Home } from 'lucide-react';
-import { collection, getDocs } from 'firebase/firestore';
-import { db, isFirebaseConfigured } from '../../lib/firebase';
 import { UserProfile, TenantRecord } from '../../types';
 
 export interface SelectedTenantInfo {
@@ -43,36 +41,8 @@ export const TenantSearchCombobox: React.FC<TenantSearchComboboxProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Sync fresh users & tenants from Firestore on mount so recently registered users appear immediately
-  useEffect(() => {
-    if (isFirebaseConfigured) {
-      getDocs(collection(db, 'users'))
-        .then((snap) => {
-          const freshUsers: UserProfile[] = [];
-          snap.forEach((d) => {
-            const u = d.data() as UserProfile;
-            if (u && u.email) freshUsers.push({ ...u, id: u.id || d.id });
-          });
-          if (freshUsers.length > 0) {
-            updateState((prev) => ({ ...prev, users: freshUsers }));
-          }
-        })
-        .catch(console.warn);
-
-      getDocs(collection(db, 'tenants'))
-        .then((snap) => {
-          const freshTenants: TenantRecord[] = [];
-          snap.forEach((d) => {
-            const t = d.data() as TenantRecord;
-            if (t && t.id) freshTenants.push(t);
-          });
-          if (freshTenants.length > 0) {
-            updateState((prev) => ({ ...prev, tenants: freshTenants }));
-          }
-        })
-        .catch(console.warn);
-    }
-  }, []);
+  // (No one-off fetch here: the live listeners in AppDataContext already keep the owner's residents fresh,
+  // and each role may only read its own tree.)
 
   // Close dropdown on outside click
   useEffect(() => {
