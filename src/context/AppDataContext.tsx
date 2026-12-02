@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useRef } from 'react';
 import { AppState, loadState, saveState, saveLandingConfigCache, saveTrialPolicyCache, loadCachedTrialDays, INITIAL_STATE, DEFAULT_BOOST_PLANS } from '../lib/store';
-import { collection, doc, onSnapshot, setDoc, getDoc, deleteDoc, query, where, or, type Query } from 'firebase/firestore';
+import { collection, doc, onSnapshot, setDoc, getDoc, deleteDoc, query, where, or, type Query, type QuerySnapshot, type DocumentData } from 'firebase/firestore';
 import { onAuthStateChanged } from 'firebase/auth';
 import { httpsCallable } from 'firebase/functions';
 import { useAuth } from './AuthContext';
@@ -332,7 +332,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
       }
     };
     const NOOP = () => {};
-    const listen = (name: string, next: (s: any) => void, err?: (e: any) => void): (() => void) => {
+    const listen = (name: string, next: (s: QuerySnapshot<DocumentData>) => void, err?: (e: any) => void): (() => void) => {
       const q = scopedQuery(name);
       return q ? onSnapshot(q, next, err) : NOOP;
     };
@@ -404,7 +404,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     };
     const toProfiles = (snapshot: any): UserProfile[] => {
     const fbUsers: UserProfile[] = [];
-    snapshot.forEach((d) => {
+    snapshot.forEach((d: any) => {
       const u = d.data() as UserProfile;
       if (u && u.email) {
         fbUsers.push({
