@@ -7,6 +7,7 @@ const { buildOwnerPublic } = require('../functions/lib/ownerPublic.js');
 process.env.FIRESTORE_EMULATOR_HOST ||= '127.0.0.1:8080';
 process.env.FIREBASE_AUTH_EMULATOR_HOST ||= '127.0.0.1:9099';
 admin.initializeApp({ projectId: 'demo-propithub' });
+admin.firestore().settings({ ignoreUndefinedProperties: true });
 const db = admin.firestore();
 const auth = admin.auth();
 import { ACCOUNTS, PASSWORD } from './accounts.mjs';
