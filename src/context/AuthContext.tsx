@@ -915,6 +915,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const tSnap = await getDocs(
             query(
               collection(db, 'tickets'),
+              where('ownerId', '==', (currentUser as any).ownerId || ''),
               where('assignedStaffId', '==', uid),
               where('status', 'in', ['assigned', 'in_progress'])
             )

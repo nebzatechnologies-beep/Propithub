@@ -68,3 +68,10 @@ jobs:
 
       - name: Deploy functions
         run: npx --yes firebase-tools@13 deploy --only functions --project propithub --non-interactive --force
+
+      # Residents and team members read ownerPublic/{owner}, a key-free copy of the owner account. New writes keep it
+      # in step automatically; this fills it for accounts that existed before. Safe to repeat.
+      - name: Backfill the key-free owner profiles
+        working-directory: functions
+        continue-on-error: true
+        run: GCLOUD_PROJECT=propithub node scripts/backfill-owner-public.js

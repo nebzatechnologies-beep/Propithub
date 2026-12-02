@@ -5,6 +5,7 @@ import Stripe from 'stripe';
 import Razorpay from 'razorpay';
 import twilio from 'twilio';
 import sgMail from '@sendgrid/mail';
+import { buildOwnerPublic } from './ownerPublic';
 
 admin.initializeApp();
 const auth = admin.auth();
@@ -8243,3 +8244,45 @@ export const processScheduledAccountDeletions = functions.pubsub
     }
   });
 
+
+
+// ---------------------------------------------------------------------------------------------
+// ownerPublic/{ownerId}: the key-free copy of an owner account that their residents, managers and
+// staff read. owners/{ownerId} (gateway secrets, subscription ids) is readable only by the owner.
+// ---------------------------------------------------------------------------------------------
+async function writeOwnerPublic(ownerId: string): Promise<void> {
+  const [ownerSnap, userSnap] = await Promise.all([
+    db.collection('owners').doc(ownerId).get(),
+    db.collection('users').doc(ownerId).get(),
+  ]);
+  if (!ownerSnap.exists && !userSnap.exists) return;
+  await db.collection('ownerPublic').doc(ownerId).set(
+    buildOwnerPublic(ownerId, ownerSnap.exists ? ownerSnap.data() : undefined, userSnap.exists ? userSnap.data() : undefined)
+  );
+}
+
+export const syncOwnerPublicOnOwnerWrite = functions.firestore
+  .document('owners/{ownerId}')
+  .onWrite(async (change, context) => {
+    if (!change.after.exists) {
+      await db.collection('ownerPublic').doc(context.params.ownerId).delete().catch(() => {});
+      return;
+    }
+    await writeOwnerPublic(context.params.ownerId);
+  });
+
+export const syncOwnerPublicOnUserWrite = functions.firestore
+  .document('users/{uid}')
+  .onWrite(async (change, context) => {
+    const after = change.after.exists ? change.after.data() : null;
+    if (after && after.role === 'owner') await writeOwnerPublic(context.params.uid);
+  });
+
+/** An owner signing in refreshes their own public copy (covers accounts that existed before this feature). */
+export const ensureOwnerPublic = functions.https.onCall(async (_data, context) => {
+  if (!context.auth) throw new functions.https.HttpsError('unauthenticated', 'Sign in first.');
+  const role = await resolveCallerRole(context);
+  if (role !== 'owner') return { ok: false };
+  await writeOwnerPublic(context.auth.uid);
+  return { ok: true };
+});
