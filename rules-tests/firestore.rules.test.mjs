@@ -272,6 +272,15 @@ describe('a tenant only sees their own records', () => {
   });
 });
 
+describe('sign-up shapes the apps really use', () => {
+  legit('mobile first sign-in creates an owner profile whose ownerId is itself', () =>
+    setDoc(doc(as('NEWOWN'), 'users/NEWOWN'), { id: 'NEWOWN', role: 'owner', ownerId: 'NEWOWN', email: 'n@x.com' }));
+  legit('web owner sign-up (no ownerId)', () =>
+    setDoc(doc(as('NEWOWN2'), 'users/NEWOWN2'), { id: 'NEWOWN2', role: 'owner', email: 'n2@x.com' }));
+  attack('a self-made owner profile that claims to belong to another owner', () =>
+    setDoc(doc(as('NEWOWN3'), 'users/NEWOWN3'), { id: 'NEWOWN3', role: 'owner', ownerId: 'OWNER', email: 'n3@x.com' }));
+});
+
 describe('visitors and prospects', () => {
   legit('anyone can read published listings', () => q(anon(), 'units', where('isListedPublicly', '==', true)));
   attack('anyone reads every unit', () => getDocs(collection(anon(), 'units')));
