@@ -309,7 +309,7 @@ export const ManagerRepairDispatchScreen: React.FC<ManagerRepairDispatchScreenPr
         {activeSubTab === 'tickets' ? (
           <>
             {/* Filter Chips */}
-            <ScrollView
+            <ScrollView style={{ flexGrow: 0 }}
               horizontal
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={styles.chipsRow}

@@ -1361,7 +1361,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
 
           {/* 7-Tab Scrollable Capsule Bar (1-to-1 Web PaymentsPage.tsx Parity) */}
           <TourTarget id="payments-subtabs">
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tabScroll}>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, styles.tabScroll]}>
               <TouchableOpacity
                 style={[styles.tabButton, activeTab === 'due' && styles.tabButtonActive]}
                 onPress={() => setActiveTab('due')}
@@ -1507,7 +1507,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
               </View>
 
               {/* Filter Chips Scroll (All, Overdue, Due Soon, Paid, Pending Confirmation) */}
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.rentDueFilterScroll}>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, styles.rentDueFilterScroll]}>
                 <TouchableOpacity
                   style={[styles.rentDueChip, rentDueFilter === 'all' && styles.rentDueChipActive]}
                   onPress={() => setRentDueFilter('all')}
@@ -1938,7 +1938,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
-                style={styles.filterChipScroll}
+                style={[{ flexGrow: 0 }, styles.filterChipScroll]}
                 contentContainerStyle={{ paddingRight: 16 }}
               >
                 {(['all', 'inflow', 'outflow', 'reconciled', 'pending', 'disputed'] as const).map((dir) => {
@@ -2166,7 +2166,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
               </View>
 
               {/* Invoices Filter Chips */}
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.rentDueFilterScroll}>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, styles.rentDueFilterScroll]}>
                 <TouchableOpacity
                   style={[styles.rentDueChip, invoiceStatusFilter === 'all' && styles.rentDueChipActive]}
                   onPress={() => setInvoiceStatusFilter('all')}
@@ -2415,7 +2415,7 @@ export const FinancialLedgerScreen: React.FC<FinancialLedgerScreenProps> = ({
               </View>
 
               {/* Deposit Filter Chips */}
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.rentDueFilterScroll}>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, styles.rentDueFilterScroll]}>
                 <TouchableOpacity
                   style={[styles.rentDueChip, depositFilter === 'all' && styles.rentDueChipActive]}
                   onPress={() => setDepositFilter('all')}

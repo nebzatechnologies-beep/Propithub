@@ -900,7 +900,7 @@ export const OwnerTeamManagersScreen: React.FC<OwnerTeamManagersScreenProps> = (
 
             <ScrollView showsVerticalScrollIndicator={false}>
               <Text style={styles.fieldLabel}>Select Property Manager *</Text>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginVertical: 6 }}>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, { marginVertical: 6 }]}>
                 {myManagers.map((mgr) => {
                   const isSelected = payingManager?.id === mgr.id;
                   const assignedProp = state.properties.find(

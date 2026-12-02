@@ -1704,7 +1704,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
-                style={styles.tabContainer}
+                style={[{ flexGrow: 0 }, styles.tabContainer]}
                 contentContainerStyle={{ gap: 8, paddingRight: 4 }}
               >
                 {/* Leases */}
@@ -1862,7 +1862,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                   </TouchableOpacity>
                 </TourTarget>
 
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.filterChipScroll}>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, styles.filterChipScroll]}>
                   {[
                     { key: 'all', label: 'All' },
                     { key: 'active', label: 'Active' },
@@ -4345,7 +4345,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
                       <ScrollView
                         horizontal
                         showsHorizontalScrollIndicator={false}
-                        style={{ marginBottom: 8 }}
+                        style={[{ flexGrow: 0 }, { marginBottom: 8 }]}
                         contentContainerStyle={{ gap: 6 }}
                         nestedScrollEnabled
                       >
@@ -5314,7 +5314,7 @@ export const LeasingHubScreen: React.FC<LeasingHubScreenProps> = ({
 
               {/* Associated Property */}
               <Text style={styles.modalFieldLabel}>Associated Property</Text>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }}>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0 }, { marginBottom: 12 }]}>
                 <View style={{ flexDirection: 'row', gap: 6 }}>
                   <TouchableOpacity
                     style={[
