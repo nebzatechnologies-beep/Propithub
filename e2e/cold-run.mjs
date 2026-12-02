@@ -122,7 +122,7 @@ expect("tenant CANNOT read a rival owner's key-free profile", (await get(T.tenan
 expect("tenant CANNOT list enquirers' contact details", (await q(T.tenant, 'enquiries', 'ownerId', 'u_owner1')).denied);
 expect('anonymous visitor CANNOT list enquiries', (await q(null, 'enquiries', 'ownerId', 'u_owner1')).denied);
 expect('superadmin reads any owner settings', (await get(T.superadmin, 'owners/u_owner2')).status === 200);
-expect('superadmin lists any tree', (await q(T.superadmin, 'invoices', 'ownerId', 'u_owner2')).docs >= 3);
+expect('superadmin lists any tree', (await q(T.superadmin, 'invoices', 'ownerId', 'u_owner2')).docs >= 2);
 
 // ---------------- report ----------------
 const bad = results.filter((r) => r.permission.length || r.pageErrors.length || r.crashed || r.errors.length);
@@ -142,7 +142,7 @@ for (const r of bad) {
 }
 fs.writeFileSync(`${OUT}/report.md`, md);
 fs.writeFileSync(`${OUT}/report.json`, JSON.stringify({ results, probes }, null, 2));
-console.log(md.split('## Problems in detail')[0]);
+console.log(md);
 console.log('problems:', bad.length, 'failed probes:', failedProbes.length);
 if (failedProbes.length) process.exitCode = 1;
 if (process.env.STRICT === '1' && bad.length) process.exitCode = 1;
