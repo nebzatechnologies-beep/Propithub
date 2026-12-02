@@ -3,7 +3,7 @@ import { reconcilePortfolio } from '../lib/portfolioReconcile';
 import { normalizeCurrencyCode } from '../lib/currencyService';
 import { Platform, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { collection, doc, onSnapshot, setDoc, deleteDoc, getDocs, query, where } from 'firebase/firestore';
+import { collection, doc, onSnapshot, setDoc, deleteDoc, getDocs, query, where, or, type Query } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
 import { db, functions, isFirebaseConfigured, createSecondaryAuthUser } from '../lib/firebase';
 import { useMobileAuth } from './MobileAuthContext';
@@ -446,19 +446,94 @@ export const MobileAppDataProvider: React.FC<{ children: React.ReactNode }> = ({
   useEffect(() => {
     if (!isFirebaseConfigured || !isAuthenticated || !user) return;
 
-    const unsubProps = onSnapshot(collection(db, 'properties'), (snap) => {
+    // ACCESS FOLLOWS THE ORGANISATION TREE (mirrors firestore.rules and the web app - keep all three in step).
+    // Rules are not filters, so each listener asks only for what this role may read.
+    const scopeRole = String(role || (user as any).role || '');
+    const scopeUid = String(user.id);
+    const scopeEmail = String((user as any).email || '').toLowerCase();
+    const O: string | null =
+      scopeRole === 'owner' ? scopeUid : ['manager', 'staff', 'tenant'].includes(scopeRole) ? ((user as any).ownerId || null) : null;
+    const isSA = scopeRole === 'superadmin' || scopeRole === 'admin';
+    const manage = scopeRole === 'owner' || scopeRole === 'manager';
+    const isTenant = scopeRole === 'tenant';
+    const ownedBy = (n: string): Query | null => (O ? query(collection(db, n), where('ownerId', '==', O)) : null);
+    const mineOnly = (n: string): Query => query(collection(db, n), where('tenantId', '==', scopeUid));
+    const mineOrEmail = (n: string, emailField: string): Query =>
+      scopeEmail ? query(collection(db, n), or(where('tenantId', '==', scopeUid), where(emailField, '==', scopeEmail))) : mineOnly(n);
+    const scopedQuery = (name: string): Query | null => {
+      if (isSA) return collection(db, name);
+      switch (name) {
+        case 'tenants':
+          if (manage) return ownedBy(name);
+          return isTenant ? query(collection(db, name), where('id', '==', scopeUid)) : null;
+        case 'properties':
+          if (isTenant) return O ? ownedBy(name) : collection(db, name);
+          return ownedBy(name);
+        case 'units':
+          if (isTenant) return query(collection(db, name), or(where('currentTenantId', '==', scopeUid), where('isListedPublicly', '==', true)));
+          return ownedBy(name);
+        case 'tickets':
+          return isTenant ? mineOnly(name) : ownedBy(name);
+        case 'staff':
+        case 'staffSchedules':
+        case 'propertyManagers':
+          return isTenant ? null : ownedBy(name);
+        case 'agreements':
+        case 'tenancyRequests':
+          return manage ? ownedBy(name) : isTenant ? mineOrEmail(name, 'tenantEmail') : null;
+        case 'invoices':
+        case 'payments':
+        case 'cashClaims':
+        case 'depositSettlements':
+        case 'payoutProfiles':
+        case 'renewals':
+        case 'moveouts':
+        case 'announcementAcknowledgments':
+          return manage ? ownedBy(name) : isTenant ? mineOnly(name) : null;
+        case 'enquiries':
+          return manage ? ownedBy(name) : isTenant ? mineOrEmail(name, 'prospectEmail') : null;
+        case 'announcements':
+          return ownedBy(name);
+        case 'agreementTemplates':
+          return manage ? ownedBy(name) : null;
+        case 'notifications':
+          return query(collection(db, name), where('userId', '==', scopeUid));
+        case 'communicationLogs':
+          return manage && O
+            ? query(collection(db, name), or(where('ownerId', '==', O), where('recipientId', '==', scopeUid)))
+            : query(collection(db, name), where('recipientId', '==', scopeUid));
+        case 'managerPayouts':
+          return scopeRole === 'owner'
+            ? ownedBy(name)
+            : scopeRole === 'manager'
+              ? query(collection(db, name), where('managerId', '==', scopeUid))
+              : null;
+        case 'platformInvoices':
+        case 'platformSupport':
+          return scopeRole === 'owner' ? query(collection(db, name), where('ownerId', '==', scopeUid)) : null;
+        default:
+          return collection(db, name);
+      }
+    };
+    const NOOP = () => {};
+    const listen = (name: string, next: (s: any) => void, err?: (e: any) => void): (() => void) => {
+      const q = scopedQuery(name);
+      return q ? onSnapshot(q, next, err) : NOOP;
+    };
+
+    const unsubProps = listen('properties', (snap) => {
       const items: MobileProperty[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobileProperty));
       setState((prev) => ({ ...prev, properties: items }));
     }, (err) => handleSyncError('properties', err));
 
-    const unsubUnits = onSnapshot(collection(db, 'units'), (snap) => {
+    const unsubUnits = listen('units', (snap) => {
       const items: MobileUnit[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobileUnit));
       setState((prev) => ({ ...prev, units: items }));
     }, (err) => handleSyncError('units', err));
 
-    const unsubTenants = onSnapshot(collection(db, 'tenants'), (snap) => {
+    const unsubTenants = listen('tenants', (snap) => {
       const items: MobileTenantRecord[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobileTenantRecord));
       // Deduplicate by email and unit
@@ -479,7 +554,7 @@ export const MobileAppDataProvider: React.FC<{ children: React.ReactNode }> = ({
       setState((prev) => ({ ...prev, tenants: dedupedTenants }));
     }, (err) => handleSyncError('tenants', err));
 
-    const unsubAgreements = onSnapshot(collection(db, 'agreements'), (snap) => {
+    const unsubAgreements = listen('agreements', (snap) => {
       const items: MobileAgreement[] = [];
       snap.forEach((d) => {
         const item = { id: d.id, ...docData(d) } as MobileAgreement;
@@ -516,19 +591,19 @@ export const MobileAppDataProvider: React.FC<{ children: React.ReactNode }> = ({
       setState((prev) => ({ ...prev, agreements: items }));
     }, (err) => handleSyncError('agreements', err));
 
-    const unsubTemplates = onSnapshot(collection(db, 'agreementTemplates'), (snap) => {
+    const unsubTemplates = listen('agreementTemplates', (snap) => {
       const items: MobileAgreementTemplate[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobileAgreementTemplate));
       setState((prev) => ({ ...prev, agreementTemplates: items }));
     }, (err) => handleSyncError('agreementTemplates', err));
 
-    const unsubInvoices = onSnapshot(collection(db, 'invoices'), (snap) => {
+    const unsubInvoices = listen('invoices', (snap) => {
       const items: MobileInvoice[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobileInvoice));
       setState((prev) => ({ ...prev, invoices: items }));
     }, (err) => handleSyncError('invoices', err));
 
-    const unsubPayments = onSnapshot(collection(db, 'payments'), (snap) => {
+    const unsubPayments = listen('payments', (snap) => {
       const items: MobilePaymentTransaction[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobilePaymentTransaction));
       // Deduplicate by invoiceId and id
@@ -547,19 +622,19 @@ export const MobileAppDataProvider: React.FC<{ children: React.ReactNode }> = ({
       setState((prev) => ({ ...prev, payments: Array.from(payMap.values()) }));
     }, (err) => handleSyncError('payments', err));
 
-    const unsubTickets = onSnapshot(collection(db, 'tickets'), (snap) => {
+    const unsubTickets = listen('tickets', (snap) => {
       const items: MobileTicket[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobileTicket));
       setState((prev) => ({ ...prev, tickets: items }));
     }, (err) => handleSyncError('tickets', err));
 
-    const unsubStaff = onSnapshot(collection(db, 'staff'), (snap) => {
+    const unsubStaff = listen('staff', (snap) => {
       const items: MobileStaffMember[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobileStaffMember));
       setState((prev) => ({ ...prev, staff: items }));
     }, (err) => handleSyncError('staff', err));
 
-    const unsubAnnouncements = onSnapshot(collection(db, 'announcements'), (snap) => {
+    const unsubAnnouncements = listen('announcements', (snap) => {
       const items: MobileAnnouncement[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobileAnnouncement));
       setState((prev) => {
@@ -574,7 +649,7 @@ export const MobileAppDataProvider: React.FC<{ children: React.ReactNode }> = ({
       });
     }, (err) => handleSyncError('announcements', err));
 
-    const unsubAcks = onSnapshot(collection(db, 'announcementAcknowledgments'), (snap) => {
+    const unsubAcks = listen('announcementAcknowledgments', (snap) => {
       const acksByAnnId = new Map<string, string[]>();
       snap.forEach((d) => {
         const data = docData(d);
@@ -609,7 +684,7 @@ export const MobileAppDataProvider: React.FC<{ children: React.ReactNode }> = ({
       });
     }, (err) => handleSyncError('announcementAcknowledgments', err));
 
-    const unsubTenancyRequests = onSnapshot(collection(db, 'tenancyRequests'), (snap) => {
+    const unsubTenancyRequests = listen('tenancyRequests', (snap) => {
       const items: MobileTenancyRequest[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobileTenancyRequest));
       setState((prev) => ({
@@ -618,7 +693,7 @@ export const MobileAppDataProvider: React.FC<{ children: React.ReactNode }> = ({
       }));
     }, (err) => handleSyncError('tenancyRequests', err));
 
-    const unsubEnquiries = onSnapshot(collection(db, 'enquiries'), (snap) => {
+    const unsubEnquiries = listen('enquiries', (snap) => {
       const items: MobilePropertyEnquiry[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobilePropertyEnquiry));
       setState((prev) => ({
@@ -627,7 +702,7 @@ export const MobileAppDataProvider: React.FC<{ children: React.ReactNode }> = ({
       }));
     }, (err) => handleSyncError('enquiries', err));
 
-    const unsubRenewals = onSnapshot(collection(db, 'renewals'), (snap) => {
+    const unsubRenewals = listen('renewals', (snap) => {
       const items: MobileRenewalItem[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobileRenewalItem));
       const getRenewalTs = (item: MobileRenewalItem) => {
@@ -644,7 +719,7 @@ export const MobileAppDataProvider: React.FC<{ children: React.ReactNode }> = ({
       setState((prev) => ({ ...prev, renewals: Array.from(map.values()) }));
     }, (err) => handleSyncError('renewals', err));
 
-    const unsubMoveouts = onSnapshot(collection(db, 'moveouts'), (snap) => {
+    const unsubMoveouts = listen('moveouts', (snap) => {
       const items: MobileMoveOut[] = [];
       snap.forEach((d) => {
         const data = docData(d) as any;
@@ -657,7 +732,7 @@ export const MobileAppDataProvider: React.FC<{ children: React.ReactNode }> = ({
       setState((prev) => ({ ...prev, moveOuts: items }));
     }, (err) => handleSyncError('moveouts', err));
 
-    const unsubSettlements = onSnapshot(collection(db, 'depositSettlements'), (snap) => {
+    const unsubSettlements = listen('depositSettlements', (snap) => {
       const items: MobileDepositSettlement[] = [];
       snap.forEach((d) => {
         const data = docData(d) as any;
@@ -666,44 +741,44 @@ export const MobileAppDataProvider: React.FC<{ children: React.ReactNode }> = ({
       setState((prev) => ({ ...prev, depositSettlements: items }));
     }, (err) => handleSyncError('depositSettlements', err));
 
-    const unsubManagers = onSnapshot(collection(db, 'propertyManagers'), (snap) => {
+    const unsubManagers = listen('propertyManagers', (snap) => {
       const items: MobilePropertyManager[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobilePropertyManager));
       setState((prev) => ({ ...prev, propertyManagers: items }));
     }, (err) => handleSyncError('propertyManagers', err));
 
-    const unsubManagerPayouts = onSnapshot(collection(db, 'managerPayouts'), (snap) => {
+    const unsubManagerPayouts = listen('managerPayouts', (snap) => {
       const items: MobileManagerPayout[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobileManagerPayout));
       setState((prev) => ({ ...prev, managerPayouts: items }));
     }, (err) => handleSyncError('managerPayouts', err));
 
-    const unsubStaffSchedules = onSnapshot(collection(db, 'staffSchedules'), (snap) => {
+    const unsubStaffSchedules = listen('staffSchedules', (snap) => {
       const items: MobileStaffScheduleItem[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as unknown as MobileStaffScheduleItem));
       setState((prev) => ({ ...prev, staffSchedules: items }));
     }, (err) => handleSyncError('staffSchedules', err));
 
-    const unsubCashClaims = onSnapshot(collection(db, 'cashClaims'), (snap) => {
+    const unsubCashClaims = listen('cashClaims', (snap) => {
       const items: MobileCashHandoverClaim[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobileCashHandoverClaim));
       setState((prev) => ({ ...prev, cashClaims: items }));
     }, (err) => handleSyncError('cashClaims', err));
 
 
-    const unsubNotifications = onSnapshot(collection(db, 'notifications'), (snap) => {
+    const unsubNotifications = listen('notifications', (snap) => {
       const items: MobileInAppNotification[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobileInAppNotification));
       setState((prev) => ({ ...prev, notifications: items }));
     }, (err) => handleSyncError('notifications', err));
 
-    const unsubPlatformSupport = onSnapshot(collection(db, 'platformSupport'), (snap) => {
+    const unsubPlatformSupport = listen('platformSupport', (snap) => {
       const items: MobilePlatformSupportTicket[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobilePlatformSupportTicket));
       setState((prev) => ({ ...prev, platformSupport: items }));
     }, (err) => handleSyncError('platformSupport', err));
 
-    const unsubPlatformInvoices = onSnapshot(collection(db, 'platformInvoices'), (snap) => {
+    const unsubPlatformInvoices = listen('platformInvoices', (snap) => {
       const items: MobilePlatformInvoice[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobilePlatformInvoice));
       setState((prev) => ({ ...prev, platformInvoices: items }));
@@ -715,7 +790,7 @@ export const MobileAppDataProvider: React.FC<{ children: React.ReactNode }> = ({
       }
     }, (err) => handleSyncError('platformInvoiceTemplate', err));
 
-    const unsubOwners = onSnapshot(collection(db, 'owners'), (snap) => {
+    const handleOwners = (snap: { forEach: (cb: (d: any) => void) => void }) => {
       const ownerMap: Record<string, MobileOwnerSettings> = {};
       snap.forEach((d) => {
         const data = docData(d);
@@ -734,15 +809,54 @@ export const MobileAppDataProvider: React.FC<{ children: React.ReactNode }> = ({
           .map((s) => s.paymentMethods)
           .find((m) => m && Object.keys(m).length > 0) || prev.paymentMethods,
       }));
-    }, (err) => handleSyncError('owners', err));
+    };
+    // Owner settings hold gateway secret keys, so only the owner (and superadmin) read them. Residents and team
+    // members read ownerPublic/{ownerId}: the same shape with every secret removed, maintained by the server.
+    const singleDoc = (snap: any) => ({ forEach: (cb: (d: any) => void) => { if (snap.exists()) cb(snap); } });
+    const unsubOwners: () => void = isSA
+      ? onSnapshot(collection(db, 'owners'), handleOwners, (err) => handleSyncError('owners', err))
+      : scopeRole === 'owner'
+        ? onSnapshot(doc(db, 'owners', scopeUid), (snap) => handleOwners(singleDoc(snap)), (err) => handleSyncError('owners', err))
+        : O
+          ? onSnapshot(doc(db, 'ownerPublic', O), (snap) => handleOwners(singleDoc(snap)), (err) => handleSyncError('owners', err))
+          : NOOP;
 
-    const unsubUsers = onSnapshot(collection(db, 'users'), (snap) => {
+    // Users this role may see: self always; an owner their whole tree; a manager their residents; everyone else in a
+    // tree gets their owner as a key-free profile built from ownerPublic.
+    const userParts: Record<string, MobileUserProfile[]> = {};
+    const pushUsers = (key: string, items: MobileUserProfile[]) => {
+      userParts[key] = items;
+      const merged = new Map<string, MobileUserProfile>();
+      Object.values(userParts).forEach((l) => l.forEach((u) => merged.set(u.id, u)));
+      setState((prev) => ({ ...prev, users: Array.from(merged.values()) }));
+    };
+    const toUsers = (snap: { forEach: (cb: (d: any) => void) => void }) => {
       const items: MobileUserProfile[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobileUserProfile));
-      setState((prev) => ({ ...prev, users: items }));
-    }, (err) => handleSyncError('users', err));
+      return items;
+    };
+    const userUnsubs: Array<() => void> = [];
+    if (isSA) {
+      userUnsubs.push(onSnapshot(collection(db, 'users'), (snap) => pushUsers('all', toUsers(snap)), (err) => handleSyncError('users', err)));
+    } else {
+      userUnsubs.push(onSnapshot(doc(db, 'users', scopeUid), (snap) => pushUsers('self', snap.exists() ? toUsers(singleDoc(snap)) : []), (err) => handleSyncError('users', err)));
+      if (scopeRole === 'owner') {
+        userUnsubs.push(onSnapshot(query(collection(db, 'users'), where('ownerId', '==', scopeUid)), (snap) => pushUsers('tree', toUsers(snap)), (err) => handleSyncError('users', err)));
+      } else if (scopeRole === 'manager' && O) {
+        userUnsubs.push(onSnapshot(query(collection(db, 'users'), where('ownerId', '==', O), where('role', '==', 'tenant')), (snap) => pushUsers('tree', toUsers(snap)), (err) => handleSyncError('users', err)));
+      }
+      if (scopeRole !== 'owner' && O) {
+        userUnsubs.push(onSnapshot(doc(db, 'ownerPublic', O), (snap) => {
+          const d: any = snap.exists() ? docData(snap) : null;
+          pushUsers('owner', d ? [{
+            id: O, role: 'owner', email: d.email || `${O}@owner.invalid`, displayName: d.displayName || 'Property Owner', phone: d.phone || '',
+          } as unknown as MobileUserProfile] : []);
+        }, (err) => handleSyncError('users', err)));
+      }
+    }
+    const unsubUsers = () => userUnsubs.forEach((f) => f());
 
-    const unsubCommLogs = onSnapshot(collection(db, 'communicationLogs'), (snap) => {
+    const unsubCommLogs = listen('communicationLogs', (snap) => {
       const items: MobileCommunicationLog[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...docData(d) } as MobileCommunicationLog));
       if (items.length > 0) {
@@ -795,7 +909,7 @@ export const MobileAppDataProvider: React.FC<{ children: React.ReactNode }> = ({
       unsubCommLogs();
       unsubComms();
     };
-  }, [isAuthenticated, user?.id, role]);
+  }, [isAuthenticated, user?.id, role, (user as any)?.ownerId]);
 
   // -------------------------------------------------------------
   // REAL-TIME CONCURRENCY & OFFLINE PERSISTENCE (AsyncStorage + localStorage)
@@ -3869,7 +3983,9 @@ export const MobileAppDataProvider: React.FC<{ children: React.ReactNode }> = ({
         console.warn('Firebase secondary user creation for tenant:', err?.message || err);
         if (err?.code === 'auth/email-already-in-use' && !existingUser?.id) {
           try {
-            const userSnap = await getDocs(query(collection(db, 'users'), where('email', '==', cleanEmail)));
+            // Only this owner's own residents can be reused; an account that belongs to someone else's tree is not visible.
+            const treeOwner = (role === 'owner' ? user?.id : (user as any)?.ownerId) || user?.id || '';
+            const userSnap = await getDocs(query(collection(db, 'users'), where('ownerId', '==', treeOwner), where('role', '==', 'tenant'), where('email', '==', cleanEmail)));
             if (!userSnap.empty) {
               uid = userSnap.docs[0].id;
             }

@@ -141,53 +141,14 @@ export const MobileAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
             setActiveRole(profile.role);
           } else {
             // Document doesn't exist yet: check if user was invited in propertyManagers, tenants or staff collections
-            let detectedRole: UserRole = 'owner';
-            let detectedOwnerId: string | null = fbUser.uid;
-            let detectedName = fbUser.displayName || fbUser.email?.split('@')[0] || 'User';
-            let detectedPhone = '';
-            let detectedAssignedProps: string[] = [];
+            const detectedRole: UserRole = 'owner';
+            const detectedOwnerId: string | null = fbUser.uid;
+            const detectedName = fbUser.displayName || fbUser.email?.split('@')[0] || 'User';
+            const detectedPhone = '';
+            const detectedAssignedProps: string[] = [];
 
-            try {
-              if (fbUser.email) {
-                const cleanEmail = fbUser.email.toLowerCase().trim();
-                const pmSnap = await getDocs(
-                  query(collection(db, 'propertyManagers'), where('email', '==', cleanEmail))
-                );
-                if (!pmSnap.empty) {
-                  const pmData = pmSnap.docs[0].data();
-                  detectedRole = 'manager';
-                  detectedOwnerId = pmData.ownerId || null;
-                  detectedName = pmData.name || detectedName;
-                  detectedPhone = pmData.phone || '';
-                  detectedAssignedProps = pmData.assignedProperties || (pmData.propertyId ? [pmData.propertyId] : []);
-                } else {
-                  const tenantSnap = await getDocs(
-                    query(collection(db, 'tenants'), where('email', '==', cleanEmail))
-                  );
-                  if (!tenantSnap.empty) {
-                    const tData = tenantSnap.docs[0].data();
-                    detectedRole = 'tenant';
-                    detectedOwnerId = tData.ownerId || null;
-                    detectedName = tData.name || detectedName;
-                    detectedPhone = tData.phone || '';
-                  } else {
-                    const staffSnap = await getDocs(
-                      query(collection(db, 'staff'), where('email', '==', cleanEmail))
-                    );
-                    if (!staffSnap.empty) {
-                      const sData = staffSnap.docs[0].data();
-                      const sRole = (sData.role || '').toLowerCase();
-                      detectedRole = sRole.includes('manager') ? 'manager' : 'staff';
-                      detectedOwnerId = sData.ownerId || null;
-                      detectedName = sData.name || detectedName;
-                      detectedPhone = sData.phone || '';
-                    }
-                  }
-                }
-              }
-            } catch (queryErr) {
-              console.warn('Role auto-detection error:', queryErr);
-            }
+            // No profile yet: a person who signs in without one is a new owner. Managers, staff and residents are
+            // always provisioned by their owner (which creates the profile), never guessed from their email.
 
             const fallbackProfile: MobileUserProfile = {
               id: fbUser.uid,

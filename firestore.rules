@@ -110,7 +110,7 @@ service cloud.firestore {
         // Self sign-up as an owner or a resident, not attached to anyone. Managers and staff are never
         // self-created: an owner (or the server) provisions them.
         (signedIn() && uid() == userId && request.resource.data.get('role', '') in ['owner', 'tenant'] &&
-         request.resource.data.get('ownerId', null) in [null, '']) ||
+         request.resource.data.get('ownerId', null) in [null, '', uid()]) ||
         // An owner provisioning someone into their own tree; a manager provisioning a resident.
         (isOwnerRole() && request.resource.data.get('role', '') in ['tenant', 'staff', 'manager'] &&
          request.resource.data.get('ownerId', null) == uid()) ||

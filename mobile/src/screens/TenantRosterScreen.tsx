@@ -15,7 +15,7 @@ import {
 import { Modal } from '../components/Modal';
 import { SafeAreaView } from '../components/SafeScreen';
 import { Ionicons, Feather, MaterialIcons, FontAwesome5 } from '@expo/vector-icons';
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, getDocs, query, where } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from '../lib/firebase';
 import { Header } from '../components/Header';
 import { ScreenStatusBar } from '../components/ScreenStatusBar';
@@ -382,11 +382,12 @@ export const TenantRosterScreen: React.FC<TenantRosterScreenProps> = ({
       const fetchedMap = new Map<string, { id: string; name: string; email: string; phone: string; unit?: string }>();
 
       Promise.all([
-        getDocs(collection(db, 'users')).catch((err) => {
+        // Only the residents of this owner's own tree.
+        getDocs(query(collection(db, 'users'), where('ownerId', '==', ((user as any)?.role === 'owner' ? user?.id : (user as any)?.ownerId) || user?.id || ''), where('role', '==', 'tenant'))).catch((err) => {
           console.warn('[TenantRosterScreen] users fetch note:', err?.message);
           return null;
         }),
-        getDocs(collection(db, 'tenants')).catch((err) => {
+        getDocs(query(collection(db, 'tenants'), where('ownerId', '==', ((user as any)?.role === 'owner' ? user?.id : (user as any)?.ownerId) || user?.id || ''))).catch((err) => {
           console.warn('[TenantRosterScreen] tenants fetch note:', err?.message);
           return null;
         }),
